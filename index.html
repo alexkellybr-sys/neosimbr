@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,10 +14,10 @@
    PICTURE: um ND desenhado com a rota CAD → PAG → TEO → QUIZ → SIM → CERT e o avião percorrendo a rota.
    COLOUR and TYPE: azul-marinho profundo dominante, branco de apoio, ciano/verde/âmbar das telas ECAM como acentos; Saira + Inter.
    LAYOUT: faixa marinho de ponta a ponta com o ND; abas tipo seletor de página do MCDU; telas interativas abaixo. */
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#f3f6fb,#07111f);--card:light-dark(#ffffff,#0e1c31);--ink:light-dark(#0b1d3a,#e7eef9);--mut:light-dark(#4d5d78,#9fb0c9);
 --line:light-dark(#d6dfec,#22344f);--navy:#0a1c3a;--navy2:#0f2a55;--cy:#22c8ec;--gr:#2fd47a;--amb:#ffb020;--mag:#e45bd6;--acc:light-dark(#00843d,#ffd21f);--yl:#ffd21f;--bgr:#00a14b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Saira,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
