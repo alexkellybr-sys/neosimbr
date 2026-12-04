@@ -20,7 +20,7 @@ blocks:[
    {n:{pt:'Pneumático',en:'Pneumatic'},neo:'pneu',quiz:[
     Q('Quais são as fontes de ar sangrado (bleed)?','What are the bleed air sources?',[['Só os motores','Engines only'],['Motores, APU e fonte externa em solo','Engines, APU and ground air supply'],['Só o APU','APU only']],1),
     Q('Com a crossbleed em AUTO, ela abre quando:','With crossbleed in AUTO, it opens when:',[['O APU fornece bleed','APU bleed is in use'],['Os dois motores estão ligados','Both engines are running'],['O avião está em cruzeiro','The aircraft is in cruise']],0)]},
-   {n:{pt:'APU',en:'APU'},quiz:[
+   {n:{pt:'APU',en:'APU'},neo:'apu',quiz:[
     Q('O APU pode fornecer:','The APU can supply:',[['Só energia elétrica','Electrical power only'],['Energia elétrica e ar sangrado','Electrical power and bleed air'],['Só pressão hidráulica','Hydraulic pressure only']],1),
     Q('Depois que o APU MASTER é desligado com bleed em uso, o APU:','After the APU MASTER is switched off with bleed in use, the APU:',[['Para imediatamente','Stops immediately'],['Continua girando por um período de resfriamento','Keeps running for a cool-down period'],['Só para quando o motor é desligado','Stops only when an engine is shut down']],1)]},
    {n:{pt:'Elétrico',en:'Electrical'},quiz:[
