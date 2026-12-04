@@ -26,7 +26,7 @@ blocks:[
    {n:{pt:'Elétrico',en:'Electrical'},neo:'elec',quiz:[
     Q('Para ler a tensão correta das baterias na preparação, as baterias devem estar:','To read correct battery voltage during preparation, the batteries must be:',[['Ligadas','ON'],['Desligadas','OFF'],['Em carga pela fonte externa','Charging from external power']],1),
     Q('Qual a ordem de prioridade dos geradores?','What is the generator priority order?',[['APU, fonte externa, motores','APU, external power, engines'],['Motores, fonte externa, APU','Engines, external power, APU'],['Fonte externa, motores, APU','External power, engines, APU']],1)]},
-   {n:{pt:'Combustível',en:'Fuel'},quiz:[
+   {n:{pt:'Combustível',en:'Fuel'},neo:'fuel',quiz:[
     Q('Por que cada motor é alimentado normalmente pelo seu próprio lado?','Why is each engine normally fed from its own side?',[['Para baixar o centro de gravidade','To lower the center of gravity'],['Para que um problema não afete os dois motores','So one problem cannot affect both engines'],['Para gastar menos combustível','To burn less fuel']],1),
     Q('O combustível do tanque externo passa para o interno quando:','Outer tank fuel transfers to the inner tank when:',[['O avião decola','The aircraft takes off'],['O tanque interno atinge nível baixo','The inner tank reaches low level'],['O piloto aciona a crossfeed','The pilot opens the crossfeed']],1)]},
    {n:{pt:'Hidráulico',en:'Hydraulic'},neo:'hyd',quiz:[
