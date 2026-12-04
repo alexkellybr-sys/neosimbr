@@ -17,7 +17,7 @@ blocks:[
    {n:{pt:'Pressurização',en:'Pressurization'},neo:'press',quiz:[
     Q('Quantos controladores de pressão de cabine existem?','How many cabin pressure controllers are there?',[['Um','One'],['Dois, um ativo e outro em reserva','Two, one active and one standby'],['Três, todos ativos','Three, all active']],1),
     Q('O botão DITCHING serve para:','The DITCHING pushbutton is used to:',[['Despressurizar rapidamente a cabine','Quickly depressurize the cabin'],['Fechar as válvulas abaixo da linha de flutuação','Close valves below the flotation line'],['Abrir a outflow valve totalmente','Fully open the outflow valve']],1)]},
-   {n:{pt:'Pneumático',en:'Pneumatic'},quiz:[
+   {n:{pt:'Pneumático',en:'Pneumatic'},neo:'pneu',quiz:[
     Q('Quais são as fontes de ar sangrado (bleed)?','What are the bleed air sources?',[['Só os motores','Engines only'],['Motores, APU e fonte externa em solo','Engines, APU and ground air supply'],['Só o APU','APU only']],1),
     Q('Com a crossbleed em AUTO, ela abre quando:','With crossbleed in AUTO, it opens when:',[['O APU fornece bleed','APU bleed is in use'],['Os dois motores estão ligados','Both engines are running'],['O avião está em cruzeiro','The aircraft is in cruise']],0)]},
    {n:{pt:'APU',en:'APU'},quiz:[
