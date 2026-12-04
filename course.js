@@ -33,7 +33,7 @@ blocks:[
     Q('Qual a pressão normal dos três sistemas hidráulicos?','What is the normal pressure of the three hydraulic systems?',[['1000 psi','1000 psi'],['2000 psi','2000 psi'],['3000 psi','3000 psi']],2),
     Q('Em emergência, a RAT pressuriza o sistema:','In an emergency, the RAT pressurizes the:',[['Verde','Green system'],['Azul','Blue system'],['Amarelo','Yellow system']],1),
     Q('A PTU transfere potência entre os sistemas:','The PTU transfers power between the:',[['Verde e amarelo, sem trocar fluido','Green and yellow, without fluid transfer'],['Azul e verde, trocando fluido','Blue and green, with fluid transfer'],['Azul e amarelo','Blue and yellow']],0)]},
-   {n:{pt:'Comandos de voo',en:'Flight controls'},quiz:[
+   {n:{pt:'Comandos de voo',en:'Flight controls'},neo:'fctl',quiz:[
     Q('Na lei normal, o avião tem proteções de:','In normal law, the aircraft has protections for:',[['Só velocidade','Speed only'],['Atitude, carga, alto ângulo de ataque e alta velocidade','Attitude, load factor, high AoA and high speed'],['Nenhuma, só manual','None, manual only']],1),
     Q('Pressionar o botão de prioridade do sidestick por mais de 40 segundos:','Pressing the sidestick priority button for more than 40 seconds:',[['Desliga o piloto automático só','Only disconnects the autopilot'],['Trava a prioridade para esse sidestick','Latches priority to that sidestick'],['Reinicia os computadores','Resets the computers']],1)]},
    {n:{pt:'Piloto automático e FMS',en:'Autoflight and FMS'},quiz:[
