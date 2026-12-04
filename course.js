@@ -23,7 +23,7 @@ blocks:[
    {n:{pt:'APU',en:'APU'},neo:'apu',quiz:[
     Q('O APU pode fornecer:','The APU can supply:',[['Só energia elétrica','Electrical power only'],['Energia elétrica e ar sangrado','Electrical power and bleed air'],['Só pressão hidráulica','Hydraulic pressure only']],1),
     Q('Depois que o APU MASTER é desligado com bleed em uso, o APU:','After the APU MASTER is switched off with bleed in use, the APU:',[['Para imediatamente','Stops immediately'],['Continua girando por um período de resfriamento','Keeps running for a cool-down period'],['Só para quando o motor é desligado','Stops only when an engine is shut down']],1)]},
-   {n:{pt:'Elétrico',en:'Electrical'},quiz:[
+   {n:{pt:'Elétrico',en:'Electrical'},neo:'elec',quiz:[
     Q('Para ler a tensão correta das baterias na preparação, as baterias devem estar:','To read correct battery voltage during preparation, the batteries must be:',[['Ligadas','ON'],['Desligadas','OFF'],['Em carga pela fonte externa','Charging from external power']],1),
     Q('Qual a ordem de prioridade dos geradores?','What is the generator priority order?',[['APU, fonte externa, motores','APU, external power, engines'],['Motores, fonte externa, APU','Engines, external power, APU'],['Fonte externa, motores, APU','External power, engines, APU']],1)]},
    {n:{pt:'Combustível',en:'Fuel'},quiz:[
