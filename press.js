@@ -2,7 +2,7 @@
 window.PRESS_NEO=(()=>{
 let L='pt';const T=(pt,en)=>({pt,en});const x=o=>typeof o==='string'?o:o?(o[L]??o.pt):'';
 const TXT={
- title:T('Pressurização — curso interativo NEOSIMBR','Pressurization — NEOSIMBR interactive course'),
+ title:T('ATA 21 · Pressurização — curso interativo NEOSIMBR','ATA 21 · Pressurization — NEOSIMBR interactive course'),
  listen:T('Ouvir','Listen'),stop:T('Parar','Stop'),auto:T('Narração automática','Auto narration'),prev:T('Anterior','Previous'),next:T('Próximo','Next'),
  subj:T('Assuntos','Subjects'),done:T('Módulo concluído','Module completed'),need:T('Sua vez: execute a ação no painel.','Your turn: perform the action on the panel.'),
  mP:T('Praticar livre (voo simulado)','Free practice (simulated flight)'),mE:T('Exercícios','Exercises'),mG:T('Glossário','Glossary'),mF:T('Manual NEOSIMBR (FCOM)','NEOSIMBR manual (FCOM)'),

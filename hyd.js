@@ -2,7 +2,7 @@
 window.HYD_NEO=(()=>{
 let L='pt';const T=(pt,en)=>({pt,en});const x=o=>o?(o[L]??o.pt):'';
 const TXT={
- title:T('Hidráulico — curso interativo NEOSIMBR','Hydraulic — NEOSIMBR interactive course'),
+ title:T('ATA 29 · Hidráulico — curso interativo NEOSIMBR','ATA 29 · Hydraulic — NEOSIMBR interactive course'),
  listen:T('Ouvir','Listen'),stop:T('Parar','Stop'),auto:T('Narração automática','Auto narration'),prev:T('Anterior','Previous'),next:T('Próximo','Next'),
  subj:T('Assuntos','Subjects'),done:T('Módulo concluído','Module completed'),
  mP:T('Praticar livre','Free practice'),mE:T('Exercícios','Exercises'),

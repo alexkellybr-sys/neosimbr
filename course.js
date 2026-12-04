@@ -96,3 +96,5 @@ blocks:[
 ],
 final:{pt:'Avaliação final — prova teórica e check no JetTrainer',en:'Final assessment — theory exam and JetTrainer check'}
 };
+
+(()=>{const A=["05-12", "21", "21", "21", "36", "49", "24", "28", "29", "27", "22", "70-80", "26", "30", "32", "33", "34", "31", "31", "23", "35", "52", "31", "25"];window.COURSE.blocks[0].lessons.forEach((l,i)=>{l.ata=A[i]})})();
