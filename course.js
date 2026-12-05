@@ -36,7 +36,7 @@ blocks:[
    {n:{pt:'Comandos de voo',en:'Flight controls'},neo:'fctl',quiz:[
     Q('Na lei normal, o avião tem proteções de:','In normal law, the aircraft has protections for:',[['Só velocidade','Speed only'],['Atitude, carga, alto ângulo de ataque e alta velocidade','Attitude, load factor, high AoA and high speed'],['Nenhuma, só manual','None, manual only']],1),
     Q('Pressionar o botão de prioridade do sidestick por mais de 40 segundos:','Pressing the sidestick priority button for more than 40 seconds:',[['Desliga o piloto automático só','Only disconnects the autopilot'],['Trava a prioridade para esse sidestick','Latches priority to that sidestick'],['Reinicia os computadores','Resets the computers']],1)]},
-   {n:{pt:'Piloto automático e FMS',en:'Autoflight and FMS'},quiz:[
+   {n:{pt:'Piloto automático e FMS',en:'Autoflight and FMS'},neo:'afs',quiz:[
     Q('No FCU, empurrar o botão (push) normalmente seleciona:','On the FCU, pushing a knob normally selects:',[['Modo selecionado','Selected mode'],['Modo gerenciado','Managed mode'],['Desconexão do AP','AP disconnect']],1),
     Q('O FMA mostra:','The FMA shows:',[['Os modos ativos do AP, FD e A/THR','Active AP, FD and A/THR modes'],['O combustível a bordo','Fuel on board'],['A pressão de cabine','Cabin pressure']],0)]},
    {n:{pt:'Motores',en:'Power plant'},quiz:[
