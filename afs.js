@@ -511,16 +511,11 @@ const mcLines=()=>{const L_=[];const ln=(segs)=>L_.push(segs);const lab=(l,r)=>l
  else{ln([[' '+p,W]]);for(let i=0;i<12;i++)ln([['',W]])}
  while(L_.length<13)ln([['',W]]);L_.length=13;
  ln([[st.sp||'',st.sp==='CLR'||st.sp==='PLEASE WAIT'||st.sp==='INDEPENDENT OPERATION'||st.sp==='OPP FMGC IN PROCESS'?(st.sp==='CLR'?W:A):W]]);return L_};
-const mcduH=()=>{const Ls=mcLines();const scr=Ls.map((segs,i)=>`<div class="mcl${i%2===1&&i<13?' sm':''}">${segs.map(([s,c])=>`<span style="color:${c}">${s.replace(/ /g,'&nbsp;')}</span>`).join('')||'&nbsp;'}</div>`).join('');
- const lsk=(s,n)=>`<button class="lsk${H('lsk-'+s+n)?' hl':''}" data-id="lsk-${s}${n}">${s==='L'?'—':'—'}</button>`;
- const K=(id,lab)=>`<button class="mk${H('mk-'+id)?' hl':''}" data-id="mk-${id}">${lab}</button>`;
- return `<div class="mcdu"><div class="mcw"><div class="lskc">${[1,2,3,4,5,6].map(n=>lsk('L',n)).join('')}</div><div class="mcs" data-id="mcdu">${scr}</div><div class="lskc">${[1,2,3,4,5,6].map(n=>lsk('R',n)).join('')}</div></div>
- <div class="mkk">${K('DIR','DIR')}${K('PROG','PROG')}${K('PERF','PERF')}${K('INIT','INIT')}${K('DATA','DATA')}${K('BLANK','')}${K('FPLN','F-PLN')}${K('RAD','RAD NAV')}${K('FUEL','FUEL PRED')}${K('SEC','SEC F-PLN')}${K('ATC','ATC COMM')}${K('MENU','MCDU MENU')}${K('AIRPORT','AIRPORT')}${K('BLANK2','')}${K('UP','↑')}${K('DN','↓')}${K('NEXT','NEXT PAGE')}${K('CLR','CLR')}</div></div>`};
 const mcdu=id=>{if(st.mcLock&&id!=='mk-MENU'){return}const P=plan();const k=id.slice(3);
  if(id.startsWith('mk-')){if(k==='INIT')st.mcp='INIT';else if(k==='FPLN'){st.mcp='FPLN';st.fpOff=0;st.fpB=0}else if(k==='PERF')st.mcp='PERF';else if(k==='PROG')st.mcp='PROG';else if(k==='MENU'){st.mcp='MENU';st.mcLock=0}
   else if(k==='NEXT'){if(st.mcp==='FPLN')st.fpB=st.fpB?0:1;else if(st.mcp==='INIT'&&st.gnd&&st.rte)st.mcp='INITB';else if(st.mcp==='INITB')st.mcp='INIT'}
   else if(k==='UP'&&st.mcp==='FPLN')st.fpOff=Math.max(0,st.fpOff-1);else if(k==='DN'&&st.mcp==='FPLN')st.fpOff=Math.min(P.length-2,st.fpOff+1);
-  else if(k==='AIRPORT'){st.mcp='FPLN';st.fpOff=st.fpOff>=P.length-4?0:Math.max(0,P.length-4)}else if(k==='CLR')st.sp=st.sp?'':'CLR';return}
+  else if(k==='AIRPORT'){st.mcp='FPLN';st.fpOff=st.fpOff>=P.length-4?0:Math.max(0,P.length-4)}else if(k==='CLR'){if(st.sp&&st.sp!=='CLR'&&!/PLEASE|OPERATION|PROCESS/.test(st.sp))st.sp=st.sp.slice(0,-1);else st.sp=st.sp==='CLR'?'':'CLR'}else if(k==='PREV'&&st.mcp==='FPLN')st.fpB=st.fpB?0:1;return}
  const side=id[4],n=+id[5];
  if(st.mcp==='MENU'&&side==='L'&&n===1)st.mcp='STATUS';
  else if(st.mcp==='INIT'){if(side==='L'&&n===1&&st.sp){st.rte=1;st.sp=''}if(side==='R'&&n===3&&st.rte)st.irs=1}
@@ -549,20 +544,88 @@ const locSVG=()=>{const bx=(x0,y,w,hh,lab,hi,c='#7b8a97')=>`<rect x="${x0}" y="$
 const win=(lab,val,dot,id)=>`<div class="fw${H(id)?' hlb':''}"><span class="fwl">${lab}</span><span class="fwv">${val}${dot?'<b>●</b>':''}</span></div>`;
 const knob=(k)=>`<div class="kn4">${['dn','push','pull','up'].map(a=>`<button data-id="${k}-${a}" class="${H(k+'-'+a)?'hl':''}">${a==='dn'?'▼':a==='up'?'▲':a==='push'?'PUSH':'PULL'}</button>`).join('')}</div>`;
 const FPB=(id,lab,on)=>`<button class="fpb${on?' on':''}${H(id)?' hl':''}" data-id="${id}"><i></i>${lab}</button>`;
-const panel=()=>{calc();const dead=fcuDead();
+/* FCU e EFIS desenhados como no avião (desenho NEOSIMBR) */
+const PG='#5b6e7e',PGd='#46596a',LBL='#f2f5f8',LCDc='#ffb547';
+const scr=(x0,y0)=>`<circle cx="${x0}" cy="${y0}" r="6" fill="#8796a3" stroke="#2c3843"/><line x1="${x0-4}" y1="${y0-4}" x2="${x0+4}" y2="${y0+4}" stroke="#2c3843" stroke-width="1.6"/>`;
+const ztx=(x0,y0,s,sz=11,c=LBL,a='middle',w=600)=>`<text x="${x0}" y="${y0}" fill="${c}" font-size="${sz}" font-weight="${w}" text-anchor="${a}" ${F}>${s}</text>`;
+const gpb=(id,cx,cy,lab,on,w=46,h=34,labUp=false)=>{const hi=H(id);return `<g data-id="${id}" class="sym"><rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="3" fill="#1b2025" stroke="${hi?HL:'#0d1114'}" stroke-width="${hi?3:2}"/>${[-1,0,1].map(i=>`<rect x="${cx-w/2+8}" y="${cy-h/2+5+i*0+0}" width="${w-16}" height="0" fill="none"/>`).join('')}<rect x="${cx-w/2+8}" y="${cy-h/2+5}" width="${w-16}" height="4" rx="1" fill="${on?'#3dff8b':'#2a3a30'}" ${on?'filter="url(#af-glow)"':''}/><rect x="${cx-w/2+8}" y="${cy-h/2+11}" width="${w-16}" height="4" rx="1" fill="${on?'#3dff8b':'#2a3a30'}"/><rect x="${cx-w/2+8}" y="${cy-h/2+17}" width="${w-16}" height="4" rx="1" fill="${on?'#3dff8b':'#2a3a30'}"/>${ztx(cx,cy+h/2-4,lab,9.5,'#e8edf1')}</g>`};
+const rpb=(id,cx,cy,r=11)=>`<g data-id="${id}" class="sym"><circle cx="${cx}" cy="${cy}" r="${r+3}" fill="${PGd}" stroke="${H(id)?HL:'#2c3843'}" stroke-width="${H(id)?3:1.5}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#121619"/></g>`;
+const knobZ=(id,cx,cy,r,deco='')=>{const ring=(a0,a1,zid)=>{const p=(a,rr)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];const A0=a0*Math.PI/180,A1=a1*Math.PI/180;const [x1,y1]=p(A0,r+15),[x2,y2]=p(A1,r+15),[x3,y3]=p(A1,r+1),[x4,y4]=p(A0,r+1);return `<path d="M${x1} ${y1} A${r+15} ${r+15} 0 0 1 ${x2} ${y2} L${x3} ${y3} A${r+1} ${r+1} 0 0 0 ${x4} ${y4} Z" fill="${H(zid)?'#ffd21f55':'#ffffff00'}" stroke="${H(zid)?HL:'none'}" stroke-width="2.5"/>`};
+ return `<g>${deco}<circle cx="${cx}" cy="${cy}" r="${r+4}" fill="#2c3843"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#af-kn)" stroke="#9aa6b0"/>${[...Array(18)].map((_,i)=>{const a=i*20*Math.PI/180;return `<line x1="${cx+(r-2)*Math.cos(a)}" y1="${cy+(r-2)*Math.sin(a)}" x2="${cx+(r-6)*Math.cos(a)}" y2="${cy+(r-6)*Math.sin(a)}" stroke="#b9c3cb" stroke-width="1.2"/>`}).join('')}
+ <g data-id="${id}-dn" class="sym">${ring(95,265,id+'-dn')}<text x="${cx-r-9}" y="${cy+4}" fill="#cfd8df" font-size="10" text-anchor="middle">◂</text></g><g data-id="${id}-up" class="sym">${ring(-85,85,id+'-up')}<text x="${cx+r+9}" y="${cy+4}" fill="#cfd8df" font-size="10" text-anchor="middle">▸</text></g>
+ <g data-id="${id}-push" class="sym"><path d="M${cx-r+3} ${cy} A${r-3} ${r-3} 0 0 1 ${cx+r-3} ${cy} Z" fill="${H(id+'-push')?'#ffd21f66':'#ffffff00'}" stroke="${H(id+'-push')?HL:'none'}" stroke-width="2"/><text x="${cx}" y="${cy-r*.35}" fill="#4a5560" font-size="${Math.max(7,r*.28)}" text-anchor="middle" ${F}>PUSH</text></g>
+ <g data-id="${id}-pull" class="sym"><path d="M${cx-r+3} ${cy} A${r-3} ${r-3} 0 0 0 ${cx+r-3} ${cy} Z" fill="${H(id+'-pull')?'#ffd21f66':'#ffffff00'}" stroke="${H(id+'-pull')?HL:'none'}" stroke-width="2"/><text x="${cx}" y="${cy+r*.55}" fill="#4a5560" font-size="${Math.max(7,r*.28)}" text-anchor="middle" ${F}>PULL</text></g></g>`};
+const DEFS=`<defs><radialGradient id="af-kn" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".7" stop-color="#cfd6dc"/><stop offset="1" stop-color="#9aa6b0"/></radialGradient><filter id="af-glow"><feGaussianBlur stdDeviation="1.5"/></filter></defs>`;
+const lcdT=(x0,y0,s,sz=26,a='start')=>`<text x="${x0}" y="${y0}" fill="${LCDc}" font-size="${sz}" font-weight="700" text-anchor="${a}" font-family="'Courier New',monospace" letter-spacing="2">${s}</text>`;
+const fcuSVG=()=>{calc();const dead=fcuDead();
  const sv=dead?'':st.spdMan&&st.spdPre==null?'---':st.mach?'.'+String(Math.round((st.spdPre??st.spdTgt)/360*100)).padStart(2,'0'):String(Math.round(st.spdPre??st.spdTgt)).padStart(3,'0');
  const hv=dead?'':st.hdgMan&&st.hdgPre==null?'---':String(Math.round(st.hdgPre??st.hdgTgt)).padStart(3,'0');
  const vsOn=st.vm==='V/S'||st.vm==='FPA';const vv=dead?'':!vsOn?'-----':st.trkfpa||st.vm==='FPA'?((st.vsTgt<0?'-':'+')+Math.abs(st.vsTgt).toFixed(1)):((st.vsTgt<0?'-':'+')+String(Math.abs(Math.round(st.vsTgt/100))).padStart(2,'0')+'oo');
  const av=dead?'':String(st.fcuAlt).padStart(5,'0');const mngV=['CLB','DES'].includes(st.vm)||st.vmAm;
- const fcu=`<div class="fcu${H('fcu')?' hlb':''}"><div class="fcr">${win(st.mach?'MACH':'SPD',sv,!dead&&st.spdMan,'spd')}${win(st.trkfpa?'TRK':'HDG',hv,!dead&&(st.hdgMan||st.lmA==='NAV'),'hdg')}${win('ALT',av,!dead&&mngV,'alt')}${win(st.trkfpa?'FPA':'V/S',vv,0,'vs')}</div>
- <div class="fcr">${knob('spd')}${knob('hdg')}${knob('alt')}${knob('vs')}</div>
- <div class="fcr">${FPB('spdmach','SPD/MACH',0)}${FPB('trkfpa','HDG-V/S / TRK-FPA',0)}${FPB('alt-inc',st.altInc+' FT',0)}${FPB('metric','METRIC ALT',0)}</div>
- <div class="fcr">${FPB('loc','LOC',st.lmA==='LOC'||st.lm==='LOC'||st.lm==='LOC*')}${FPB('ap1','AP 1',st.ap1)}${FPB('ap2','AP 2',st.ap2)}${FPB('athr','A/THR',st.athr!=='off')}${FPB('exped','EXPED',st.vm.startsWith('EXP'))}${FPB('appr','APPR',st.appr)}</div></div>`;
- const efis=n=>`<div class="efp"><span class="cgl">${t('efis'+n)}</span><div class="row" style="gap:4px;flex-wrap:wrap;justify-content:center">${FPB('fd'+n,'FD',st['fd'+n])}${FPB('ils'+n,'LS',st['ils'+n])}</div>${n===1?`<div class="sel">${['ROSE','ARC','PLAN'].map(m=>`<button data-id="nd-${m}" class="${st.nd===m?'on':''}${H('nd-'+m)?' hl':''}">${m}</button>`).join('')}</div><div class="kn"><button data-id="rng-dn">−</button><span class="lcd">${st.rng}</span><button data-id="rng-up" class="${H('rng-up')?'hl':''}">+</button></div>`:''}</div>`;
+ let g=DEFS+`<rect x="2" y="2" width="816" height="246" rx="8" fill="${PG}" stroke="#2c3843" stroke-width="3"/>`+scr(16,16)+scr(804,16)+scr(16,234)+scr(804,234);
+ /* LCD esquerdo: SPD / HDG */
+ g+=`<rect x="34" y="18" width="300" height="62" rx="4" fill="#120d06" stroke="#05070a" stroke-width="2"/>`;
+ g+=ztx(56,34,st.mach?'':'SPD',10,LCDc,'start')+ztx(86,34,st.mach?'MACH':'',10,LCDc,'start')+lcdT(50,68,sv)+(!dead&&st.spdMan?`<circle cx="${50+sv.length*17+8}" cy="58" r="6" fill="${LCDc}"/>`:'');
+ g+=ztx(180,34,st.trkfpa?'':'HDG',10,LCDc,'start')+ztx(208,34,st.trkfpa?'TRK':'',10,LCDc,'start')+ztx(238,34,'LAT',10,LCDc,'start')+lcdT(176,68,hv)+(!dead&&(st.hdgMan||st.lmA==='NAV')?`<circle cx="${176+hv.length*17+8}" cy="58" r="6" fill="${LCDc}"/>`:'')+ztx(312,46,st.trkfpa?'':'HDG',10,LCDc,'end')+ztx(312,60,st.trkfpa?'TRK':'',10,LCDc,'end')+ztx(312,74,st.trkfpa?'':'V/S',10,LCDc,'end');
+ /* LCD direito: ALT / V/S */
+ g+=`<rect x="472" y="18" width="326" height="62" rx="4" fill="#120d06" stroke="#05070a" stroke-width="2"/>`;
+ g+=ztx(488,46,st.trkfpa?'':'V/S',10,LCDc,'start')+ztx(488,60,st.trkfpa?'FPA':'',10,LCDc,'start')+ztx(560,32,'ALT',10,LCDc,'start')+`<line x1="590" y1="28" x2="604" y2="28" stroke="${LCDc}"/>`+ztx(630,32,'LVL/CH',9,LCDc)+`<line x1="656" y1="28" x2="670" y2="28" stroke="${LCDc}"/>`+ztx(700,32,st.trkfpa?'FPA':'V/S',10,LCDc)+lcdT(520,68,av)+(!dead&&mngV?`<circle cx="${520+av.length*17+8}" cy="58" r="6" fill="${LCDc}"/>`:'')+lcdT(790,68,vv,24,'end');
+ /* área SPD */
+ g+=rpb('spdmach',60,128)+ztx(60,158,'SPD',9.5)+ztx(60,170,'MACH',9.5);
+ g+=knobZ('spd',130,135,26);
+ /* área HDG */
+ g+=knobZ('hdg',238,135,26,'')+`<path d="M238 122 l10 18 l-20 0 Z" fill="none" stroke="#4aa3d8" stroke-width="2" pointer-events="none"/>`;
+ g+=gpb('loc',238,212,'LOC',st.lmA==='LOC'||st.lm==='LOC'||st.lm==='LOC*');
+ /* área AP */
+ g+=ztx(372,104,'HDG',9.5)+ztx(372,116,'TRK',9.5)+rpb('trkfpa',403,108,10)+ztx(436,104,'V/S',9.5)+ztx(436,116,'FPA',9.5);
+ g+=gpb('ap1',372,152,'AP1',st.ap1)+gpb('ap2',434,152,'AP2',st.ap2)+gpb('athr',403,204,'A/THR',st.athr!=='off');
+ /* área ALT */
+ const inc=st.altInc===1000;g+=ztx(504,104,'100',10)+ztx(554,104,'1000',10)+`<g data-id="alt-inc" class="sym"><circle cx="530" cy="132" r="19" fill="#2c3843"/><circle cx="530" cy="132" r="15" fill="url(#af-kn)" stroke="${H('alt-inc')?HL:'#9aa6b0'}" stroke-width="${H('alt-inc')?3:1}"/><line x1="530" y1="132" x2="${530+(inc?11:-11)}" y2="${132-11}" stroke="#2c3843" stroke-width="3"/></g>`;
+ g+=rpb('metric',590,118,10)+ztx(590,146,'METRIC',9.5)+ztx(590,158,'ALT',9.5);
+ g+=knobZ('alt',662,138,28);g+=gpb('exped',530,206,'EXPED',st.vm.startsWith('EXP'));
+ /* área V/S */
+ g+=`<path d="M720 112 A32 32 0 0 1 760 112" fill="none" stroke="${LBL}" stroke-width="1.5"/>`+ztx(744,100,'UP',9.5)+ztx(744,186,'DN',9.5)+ztx(784,116,'PUSH',8.5,LBL,'start')+ztx(784,128,'TO',8.5,LBL,'start')+ztx(784,140,'LEVEL',8.5,LBL,'start')+ztx(784,152,'OFF',8.5,LBL,'start');
+ g+=knobZ('vs',744,140,24);g+=gpb('appr',662,212,'APPR',st.appr);
+ g+=`<line x1="346" y1="90" x2="346" y2="240" stroke="#3b4c5b" stroke-width="2"/><line x1="460" y1="90" x2="460" y2="240" stroke="#3b4c5b" stroke-width="2"/>`;
+ if(dead)g+=`<rect x="2" y="2" width="816" height="246" rx="8" fill="#00000055"/>`;
+ return `<svg viewBox="0 0 820 250" style="width:100%;display:block;touch-action:manipulation" role="img" aria-label="FCU" class="${H('fcu')?'hlb':''}">${g}</svg>`};
+const efisSVG=n=>{const R=n===2;let g=DEFS+`<rect x="2" y="2" width="416" height="236" rx="8" fill="${PG}" stroke="#2c3843" stroke-width="3"/>`+scr(16,16)+scr(404,16)+scr(16,224)+scr(404,224);
+ const bx=R?300:28;g+=`<rect x="${bx}" y="20" width="92" height="48" rx="4" fill="#120d06"/>`+ztx(bx+46,32,'QFE QNH',8.5,LCDc)+lcdT(bx+46,60,st.std?'Std':'1013',20,'middle');
+ g+=knobZ('baro'+n,R?346:74,108,20)+ztx(R?308:36,92,'in Hg',8.5)+ztx(R?384:112,92,'h Pa',8.5);
+ const pbs=['CSTR','WPT','VOR.D','NDB','ARPT'];const pbx=R?[40,82,124,166,208]:[150,192,234,276,318];(R?pbs.slice().reverse():pbs).forEach((k,i)=>{g+=gpb('efis-'+k+n,pbx[i],34,k,st['ef'+k+n],36,30)});
+ /* modo do ND */
+ const mx=R?215:250,my=118,modes=['LS','VOR','NAV','ARC','PLAN'],ang=[-130,-95,-60,-12,32],curM=st.nd==='ROSE'?(st.ndSub||'NAV'):st.nd,ci=Math.max(0,modes.indexOf(curM));
+ g+=`<path d="M${mx-46} ${my-30} A55 55 0 0 1 ${mx+6} ${my-55}" fill="none" stroke="${LBL}" stroke-width="1.2"/>`+ztx(mx-46,my-38,'ROSE',9);modes.forEach((m,i)=>{const a=(ang[i]-90)*Math.PI/180;const lx=mx+42*Math.cos(a),ly=my+42*Math.sin(a)+4;g+=`<g data-id="nd-${m}" class="sym"><text x="${lx}" y="${ly}" fill="${H('nd-'+(m==='ARC'||m==='PLAN'?m:'ROSE'))||H('nd-'+m)?HL:LBL}" font-size="10" font-weight="700" text-anchor="middle" ${F}>${m}</text><circle cx="${lx}" cy="${ly-4}" r="13" fill="#ffffff00"/></g>`});
+ const pa=(ang[ci]-90)*Math.PI/180;if(n===1)g+=`<circle cx="${mx}" cy="${my}" r="22" fill="url(#af-kn)" stroke="#9aa6b0"/><line x1="${mx}" y1="${my}" x2="${mx+18*Math.cos(pa)}" y2="${my+18*Math.sin(pa)}" stroke="#2c3843" stroke-width="4" stroke-linecap="round"/>`;else g+=`<circle cx="${mx}" cy="${my}" r="22" fill="url(#af-kn)" stroke="#9aa6b0"/><line x1="${mx}" y1="${my}" x2="${mx}" y2="${my-18}" stroke="#2c3843" stroke-width="4"/>`;
+ /* escala */
+ const rx=R?85:350,rngs=[10,20,40,80,160,320],ra=[-120,-80,-40,0,40,80];const ri=Math.max(0,rngs.indexOf(st.rng));
+ rngs.forEach((v,i)=>{const a=(ra[i]-90)*Math.PI/180;const lx=rx+42*Math.cos(a),ly=my+42*Math.sin(a)+4;g+=`<g data-id="${n===1?'rng-'+v:'x'}" class="sym"><text x="${lx}" y="${ly}" fill="${LBL}" font-size="10" font-weight="700" text-anchor="middle" ${F}>${v}</text><circle cx="${lx}" cy="${ly-4}" r="11" fill="#ffffff00"/></g>`});
+ const rp=(ra[n===1?ri:2]-90)*Math.PI/180;g+=`<g data-id="${n===1?'rng-up':'x'}" class="sym"><circle cx="${rx}" cy="${my}" r="22" fill="url(#af-kn)" stroke="${H('rng-up')&&n===1?HL:'#9aa6b0'}" stroke-width="${H('rng-up')&&n===1?3:1}"/><line x1="${rx}" y1="${my}" x2="${rx+18*Math.cos(rp)}" y2="${my+18*Math.sin(rp)}" stroke="#2c3843" stroke-width="4" stroke-linecap="round"/></g>`;
+ /* ADF/VOR */
+ [1,2].forEach(k=>{const sx=(R?[230,310]:[170,250])[k-1];const sv=st['vor'+k+n]||'OFF';g+=`<g data-id="vor${k}-${n}" class="sym">${ztx(sx-20,186,'ADF',8)}${ztx(sx+21,186,'VOR',8)}<circle cx="${sx}" cy="182" r="11" fill="#2c3843"/><circle cx="${sx}" cy="182" r="8" fill="url(#af-kn)"/><line x1="${sx}" y1="182" x2="${sx+(sv==='ADF'?-8:sv==='VOR'?8:0)}" y2="${sv==='OFF'?190:176}" stroke="#2c3843" stroke-width="3"/>${ztx(sx,206,'OFF',8.5)}${ztx(sx,166,k,9)}</g>`});
+ g+=gpb('fd'+n,R?380:40,206,'FD',st['fd'+n],38,30)+gpb('ils'+n,R?334:86,206,'LS',st['ils'+n],38,30);
+ if(fcuDead())g+=`<rect x="2" y="2" width="416" height="236" rx="8" fill="#00000055"/>`;
+ return `<svg viewBox="0 0 420 240" style="width:100%;display:block;touch-action:manipulation" role="img" aria-label="EFIS ${n}">${g}</svg>`};
+/* MCDU desenhado como no avião */
+const mcduH=()=>{const Ls=mcLines();const MB='#5e7389',MBd='#4b5f73';let g=`<defs><linearGradient id="af-mb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b8197"/><stop offset="1" stop-color="#53677b"/></linearGradient></defs><rect x="2" y="2" width="456" height="716" rx="18" fill="url(#af-mb)" stroke="#2a3644" stroke-width="3"/>`+[[22,22],[438,22],[22,698],[438,698]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="9" fill="#d9dee3" stroke="#2a3644"/>`).join('');
+ g+=[110,155,200,245,290,335].map(x0=>`<rect x="${x0}" y="14" width="34" height="10" rx="5" fill="#2a3644"/>`).join('');
+ g+=`<rect x="78" y="40" width="304" height="290" rx="10" fill="#1b2026" stroke="#2a3644" stroke-width="3"/><rect x="88" y="48" width="284" height="274" rx="4" fill="#020406" data-id="mcdu" class="sym"/>`;
+ const y=i=>66+i*19.4;Ls.forEach((segs,i)=>{const small=i%2===1&&i<13;let xx=94;segs.forEach(([s,c])=>{const t=String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');g+=`<text x="${xx}" y="${y(i)}" fill="${c}" font-size="${small?12:15.5}" font-family="'Courier New',monospace" font-weight="700" xml:space="preserve">${t}</text>`;xx+=String(s).length*(small?7.2:11.25)})});
+ [1,2,3,4,5,6].forEach(n=>{const yy=y(n*2)-6;['L','R'].forEach(sd=>{const id='lsk-'+sd+n,x0=sd==='L'?36:396;g+=`<g data-id="${id}" class="sym"><line x1="${sd==='L'?72:388}" y1="${yy}" x2="${sd==='L'?82:378}" y2="${yy}" stroke="#d9dee3" stroke-width="2"/><rect x="${x0}" y="${yy-11}" width="30" height="22" rx="3" fill="#20262c" stroke="${H(id)?HL:'#0c0f12'}" stroke-width="${H(id)?3:1.5}"/><line x1="${x0+8}" y1="${yy}" x2="${x0+22}" y2="${yy}" stroke="#e8edf1" stroke-width="2"/></g>`})});
+ const key=(id,x0,y0,w,h,lab,sz=10.5,two='')=>`<g data-id="${id}" class="sym"><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="5" fill="#20262c" stroke="${H(id)?HL:'#0c0f12'}" stroke-width="${H(id)?3:1.5}"/><text x="${x0+w/2}" y="${y0+h/2+(two?-1:4)}" fill="#eef2f5" font-size="${sz}" font-weight="700" text-anchor="middle" ${F}>${lab}</text>${two?`<text x="${x0+w/2}" y="${y0+h/2+11}" fill="#eef2f5" font-size="${sz}" font-weight="700" text-anchor="middle" ${F}>${two}</text>`:''}</g>`;
+ const fk=[[['DIR','DIR'],['PROG','PROG'],['PERF','PERF'],['INIT','INIT'],['DATA','DATA'],['BLANK','']],[['FPLN','F-PLN'],['RAD','RAD','NAV'],['FUEL','FUEL','PRED'],['SEC','SEC','F-PLN'],['ATC','ATC','COMM'],['MENU','MCDU','MENU']]];
+ fk.forEach((row,r)=>row.forEach(([id,a,b],c)=>{g+=key('mk-'+id,40+c*58,348+r*42,52,34,a,b?9.5:10.5,b||'')}));
+ g+=key('mk-BRT',394,348,46,34,'BRT')+key('mk-DIM',394,390,46,34,'DIM');
+ g+=key('mk-AIRPORT',40,432,52,34,'AIR',9.5,'PORT')+key('mk-BLANK2',98,432,52,34,'');
+ g+=key('mk-PREV',40,474,52,30,'←',16)+key('mk-UP',98,474,52,30,'↑',16)+key('mk-NEXT',40,510,52,30,'→',16)+key('mk-DN',98,510,52,30,'↓',16);
+ const num=['1','2','3','4','5','6','7','8','9','.','0','+/-'];num.forEach((k,i)=>{const c=i%3,r=Math.floor(i/3);const id='ky-'+(k==='+/-'?'PM':k);g+=`<g data-id="${id}" class="sym"><circle cx="${62+c*40}" cy="${568+r*38}" r="16" fill="#20262c" stroke="${H(id)?HL:'#0c0f12'}" stroke-width="1.5"/><text x="${62+c*40}" y="${573+r*38}" fill="#eef2f5" font-size="${k==='+/-'?11:14}" font-weight="700" text-anchor="middle" ${F}>${k}</text></g>`});
+ const al='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').concat(['/','SP','OVFY','CLR']);al.forEach((k,i)=>{const c=i%5,r=Math.floor(i/5);const id=k==='CLR'?'mk-CLR':k==='OVFY'?'mk-OVFY':'ky-'+k;g+=key(id,186+c*48,436+r*45,40,36,k==='OVFY'?'OVFY':k,k.length>2?10:14)});
+ return `<div class="mcdu" style="background:none;padding:0"><svg viewBox="0 0 460 720" style="width:100%;max-width:470px;display:block;margin:0 auto;touch-action:manipulation" role="img" aria-label="MCDU">${g}</svg><p class="note" style="text-align:center">${L==='en'?'Keys work: type in the scratchpad with letters and numbers; CLR erases.':'As teclas funcionam: digite no scratchpad com letras e números; CLR apaga.'}</p></div>`};
+const panel=()=>{calc();const dead=fcuDead();
  const lev=[['thr-TOGA','TOGA'],['thr-FLX','FLX/MCT'],['thr-CL','CL'],['thr-MAN',t('man')],['thr-IDLE','IDLE']];
  const ped=`<div class="ped2"><div class="prow"><div class="cg"><span class="cgl">${t('lev')}</span><div class="sel vsel" style="flex-direction:column">${lev.map(([id,l])=>`<button data-id="${id}" class="${st.lev===id.slice(4)?'on':''}${H(id)?' hl':''}">${l}</button>`).join('')}</div></div>
  <div class="cg"><span class="cgl">${t('disc')}</span><button data-id="disc" class="tob red${H('disc')?' hl':''}">A/THR DISC</button><span class="cgl" style="margin-top:10px">${t('to')}</span><button data-id="to" class="tob${H('to')?' hl':''}">AP DISC</button></div></div></div>`;
- return `<div class="ovh2" style="background:#3a4654"><div class="efr">${efis(1)}${efis(2)}</div>${fcu}</div><p class="note hl6" style="margin-top:12px">${t('ped')}</p>${ped}`};
+ return `<div class="ovh2" style="background:#2b3440;gap:8px">${fcuSVG()}<p class="note" style="margin:0;color:#cfd8e3">${L==='en'?'Knobs: left/right edge = TURN · top half = PUSH · bottom half = PULL':'Seletores: borda esquerda/direita = GIRAR · metade de cima = EMPURRAR · metade de baixo = PUXAR'}</p><div class="efr" style="grid-template-columns:1fr 1fr">${efisSVG(1)}${efisSVG(2)}</div></div><p class="note hl6" style="margin-top:12px">${t('ped')}</p>${ped}`};
 const ECPK=['ENG','BLEED','PRESS','ELEC','HYD','FUEL','APU','COND','DOOR','WHEEL','F/CTL','ALL'];
 const ecpH=()=>`<div class="ecp">${ECPK.map(k=>{const id=k==='F/CTL'?'FCTL':k;return `<button data-id="ecp-${id}" class="${H('ecp-'+id)?'hl':''}${st.sd===id?' on':''}">${k}</button>`}).join('')}<button data-id="ecp-CLR" class="clr${H('ecp-CLR')?' hl':''}">CLR</button><button data-id="ecp-STS" class="${H('ecp-STS')?'hl':''}${st.sd==='STS'?' on':''}">STS</button><button data-id="ecp-RCL">RCL</button><button data-id="ecp-CLR" class="clr">CLR</button></div>`;
 const sim=()=>{const sc=mode==='C'&&M[mi].scenes[si],need=sc&&sc.need||[];let h='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">';
@@ -605,11 +668,12 @@ const act=id=>{
  act0(id)};
 const act0=id=>{
  if(id==='mw'){crcStop();st.mw=0;render();return}if(id==='mc'){st.mc=0;render();return}if(id==='snd1'){single();return}if(id==='snd2'){crcStart();st.mw=1;render();return}if(id==='snd0'){crcStop();st.mw=0;render();return}
- if(mode==='S'){const k=({'spd-pull':'spd-push','spd-up':'spd-push','spd-dn':'spd-push','hdg-push':'spd-push','hdg-pull':'spd-push','alt-push':'spd-push','alt-pull':'spd-push','vs-push':'spd-push','vs-pull':'spd-push','thr-TOGA':'thr-CL','thr-FLX':'thr-CL','thr-IDLE':'thr-CL','thr-MAN':'thr-CL','disc':'athr','to':'ewd','fd1':'pfd-fd','fd2':'pfd-fd','trkfpa':'pfd-fd'})[id]||(id.startsWith('lsk-')||id.startsWith('mk-')?'mcdu':id);if(INFO[k])showInfo(k,0);return}
- const dead=fcuDead();const fcuIds=/^(spd|hdg|alt|vs)-|^(spdmach|trkfpa|loc|appr|exped|ap1|ap2|athr|metric|fd1|fd2|ils1|ils2|nd-|rng-)/;
+ if(mode==='S'){const k=({'spd-pull':'spd-push','spd-up':'spd-push','spd-dn':'spd-push','hdg-push':'spd-push','hdg-pull':'spd-push','alt-push':'spd-push','alt-pull':'spd-push','vs-push':'spd-push','vs-pull':'spd-push','thr-TOGA':'thr-CL','thr-FLX':'thr-CL','thr-IDLE':'thr-CL','thr-MAN':'thr-CL','disc':'athr','to':'ewd','fd1':'pfd-fd','fd2':'pfd-fd','trkfpa':'pfd-fd'})[id]||(id.startsWith('lsk-')||id.startsWith('mk-')||id.startsWith('ky-')?'mcdu':id);if(INFO[k])showInfo(k,0);return}
+ const dead=fcuDead();const fcuIds=/^(spd|hdg|alt|vs|baro\d)-|^(spdmach|trkfpa|loc|appr|exped|ap1|ap2|athr|metric|fd1|fd2|ils1|ils2|nd-|rng-|efis-|vor)/;
  if(dead&&fcuIds.test(id)){render();return}
  const climb=st.fcuAlt>st.alt;
- if(id.startsWith('mk-')||id.startsWith('lsk-'))mcdu(id);
+ if(id.startsWith('ky-')){if(!st.mcLock){let c=id.slice(3);c=c==='SP'?' ':c==='PM'?'-':c;if(st.sp==='CLR'||/PLEASE|OPERATION|PROCESS/.test(st.sp))st.sp='';if(st.sp.length<22)st.sp+=c}}
+ else if(id.startsWith('mk-')||id.startsWith('lsk-'))mcdu(id);
  else if(id==='spd-up'||id==='spd-dn'){const d=id==='spd-up'?(st.mach?3.6:10):(st.mach?-3.6:-10);if(st.spdMan)st.spdPre=Math.round((st.spdPre??st.spd)+d);else st.spdTgt=Math.max(100,Math.min(350,Math.round(st.spdTgt+d)))}
  else if(id==='spd-pull'){st.spdTgt=st.spdPre??Math.round(st.spd);st.spdMan=0;st.spdPre=null}else if(id==='spd-push'){st.spdMan=1;st.spdPre=null}
  else if(id==='spdmach')st.mach=st.mach?0:1;
@@ -632,7 +696,8 @@ const act0=id=>{
  else if(id==='athr'){if(st.athr==='on'){athrDisc()}else if(!st.gnd&&['CL','MAN','IDLE'].includes(st.lev)){st.athr='on';st.athrOff=0}}
  else if(id==='fd1'||id==='fd2'){const was=st.ap1||st.ap2||st.fd1||st.fd2;st[id]=st[id]?0:1;if(!was&&st[id])basic();if(!st.ap1&&!st.ap2&&!st.fd1&&!st.fd2){st.vm='';st.lm='';st.vmA='';st.lmA=''}}
  else if(id==='ils1'||id==='ils2')st[id]=st[id]?0:1;
- else if(id.startsWith('nd-'))st.nd=id.slice(3);else if(id==='rng-up')st.rng=Math.min(320,st.rng*2);else if(id==='rng-dn')st.rng=Math.max(10,st.rng/2);
+ else if(id.startsWith('nd-')){const m=id.slice(3);if(['LS','VOR','NAV'].includes(m)){st.nd='ROSE';st.ndSub=m}else st.nd=m}else if(id==='rng-up')st.rng=st.rng>=320?10:st.rng*2;else if(id==='rng-dn')st.rng=Math.max(10,st.rng/2);else if(/^rng-\d+$/.test(id))st.rng=+id.slice(4);
+ else if(id.startsWith('efis-')){const k='ef'+id.slice(5);st[k]=st[k]?0:1}else if(/^vor\d-\d$/.test(id)){const k='vor'+id[3]+id[5];st[k]=({OFF:'VOR',VOR:'ADF',ADF:'OFF'})[st[k]||'OFF']}else if(/^baro\d-(push|pull)$/.test(id)){st.std=id.endsWith('pull')?1:0}else if(/^baro\d-(up|dn)$/.test(id)){}
  else if(id.startsWith('thr-')){const l=id.slice(4);st.lev=l;if(l==='TOGA'||l==='FLX'){if(st.athr==='off'||st.gnd)st.athr='arm';if(!st.gnd&&(st.phase==='APP'||st.alt<3000)){st.vm='SRS';st.vmA='CLB';st.lm='GA TRK';st.lmA='';st.com='';st.appr=0;st.phase='SRS'}if(st.gnd){st.vm='SRS';st.lm='RWY'}}
   else if(l==='CL'||l==='MAN'){if(st.athr==='arm'&&!st.gnd)st.athr='on';if(l==='CL')st.lk=0}else if(l==='IDLE'){if(st.athr==='on'&&!st.gnd){st.athr='off';st.thrM=''}if(st.gnd)st.athr='off'}
   if(st.gnd&&(l==='TOGA'||l==='FLX'))st.thrM=l==='TOGA'?'MAN TOGA':'MAN FLX 49';else if(st.gnd)st.thrM='';else st.thrM=thrFor()}
