@@ -42,7 +42,7 @@ blocks:[
    {n:{pt:'Motores',en:'Power plant'},neo:'eng',quiz:[
     Q('Quem controla o motor em todas as fases?','What controls the engine in all phases?',[['O piloto diretamente por cabos','The pilot through cables'],['O FADEC','The FADEC'],['O ECAM','The ECAM']],1),
     Q('Com o autothrust ativo, as manetes ficam normalmente em:','With autothrust active, thrust levers normally sit at:',[['TOGA','TOGA'],['CL (climb)','CL (climb)'],['IDLE','IDLE']],1)]},
-   {n:{pt:'Proteção contra fogo',en:'Fire protection'},quiz:[
+   {n:{pt:'Proteção contra fogo',en:'Fire protection'},neo:'fire',quiz:[
     Q('Qual área não tem sistema de extinção de fogo?','Which area has no fire extinguishing system?',[['Motores','Engines'],['APU','APU'],['Compartimento aviônico','Avionics compartment']],2),
     Q('O teste de fogo do APU e dos motores pode ser feito só com bateria?','Can the APU and engine fire test be done on battery power only?',[['Sim','Yes'],['Não','No']],0)]},
    {n:{pt:'Gelo e chuva',en:'Ice and rain'},quiz:[
