@@ -244,31 +244,13 @@ const ovhSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="696" height="246" rx="8" 
  g+=`<rect x="488" y="20" width="200" height="222" rx="6" fill="none" stroke="${H('p-gpws')?HL:'#46596a'}" stroke-width="${H('p-gpws')?3:1.5}"/>`+zt(588,34,'GPWS',11);
  g+=pb('terr',528,82,'TERR','FAULT',0,A,'OFF',!st.terr,'#fff')+pb('gpws',588,82,'SYS','FAULT',0,A,'OFF',!st.gpws,'#fff')+pb('gs',648,82,'G/S MODE','',0,A,'OFF',!st.gs,'#fff')+pb('flapm',548,170,'FLAP MODE','',0,A,'OFF',!st.flapm,'#fff')+pb('ldg3',628,170,'LDG FLAP 3','',0,A,'ON',st.ldg3,CY);
  return `<svg viewBox="0 0 700 250" style="width:100%;display:block" role="img" aria-label="ADIRS GPWS">${g}</svg>`};
-const pedSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="696" height="336" rx="8" fill="${PG}" stroke="#2c3843" stroke-width="3"/>`+scr(12,12)+scr(688,12)+scr(12,328)+scr(688,328);
- /* EFIS CP */
- g+=`<rect x="10" y="18" width="230" height="150" rx="6" fill="none" stroke="#46596a"/>`+zt(125,32,'EFIS',10);
- g+=`<g data-id="baro-std" class="sym"><circle cx="60" cy="78" r="20" fill="url(#nv-kn)" stroke="#2c3843"/>${zt(60,82,'PULL',7.5,'#2c3843')}</g>`+zt(60,48,'BARO',8.5)+`<rect x="88" y="66" width="62" height="24" rx="3" fill="#0b0f14"/>`+zt(119,83,st.std?'Std':String(st.baro),12,'#ffb547')+pm('baro-dn',102,112,'−')+pm('baro-up',136,112,'+');
- g+=`<g data-id="terrNd" class="sym"><rect x="168" y="62" width="58" height="30" rx="3" fill="#16191d" stroke="${H('terrNd')?HL:'#0d1114'}" stroke-width="2"/>${zt(197,74,'TERR ON ND',7)}${zt(197,87,'ON',9,st.terrNd?CY:'#3a3f47')}</g>`;
- g+=rot('s1',60,150,'ADF/VOR 1',[['ADF','ADF',-45],['OFF','OFF',0],['VOR','VOR',45]])+rot('s2',190,150,'ADF/VOR 2',[['ADF','ADF',-45],['OFF','OFF',0],['VOR','VOR',45]]);
- /* SWITCHING */
- g+=`<rect x="248" y="18" width="210" height="150" rx="6" fill="none" stroke="#46596a"/>`+zt(353,32,'SWITCHING',10);
- g+=rot('attHdg',300,110,'ATT HDG',[['CAPT3','CAPT 3',-45],['NORM','NORM',0],['FO3','F/O 3',45]])+rot('airData',406,110,'AIR DATA',[['CAPT3','CAPT 3',-45],['NORM','NORM',0],['FO3','F/O 3',45]]);
- /* MCDU (atalhos de treino) */
- g+=`<rect x="466" y="18" width="224" height="150" rx="6" fill="none" stroke="${H('p-mcdu')?HL:'#46596a'}" stroke-width="${H('p-mcdu')?3:1.5}"/>`+zt(578,32,L==='en'?'MCDU (training shortcuts)':'MCDU (atalhos de treino)',9);
- [['mc-align','ALIGN IRS',st.ppos?G:A],['mc-rad','RAD NAV',W],['mc-vor2',L==='en'?'VOR2 ← PCX (manual)':'VOR2 ← PCX (manual)',CY],['mc-prog','PROG BRG/DIST',W]].forEach(([id,l,c],i)=>{g+=`<g data-id="${id}" class="sym"><rect x="476" y="${42+i*30}" width="204" height="24" rx="4" fill="#0b0f14" stroke="${H(id)?HL:'#2c3843'}" stroke-width="${H(id)?3:1}"/>${zt(578,58+i*30,l,10,st.fmgcF?'#3a3f47':c)}</g>`});
- /* RMP */
- g+=`<rect x="10" y="176" width="300" height="154" rx="6" fill="none" stroke="#46596a"/>`+zt(160,190,'RMP 1',10);
- g+=`<rect x="24" y="198" width="110" height="28" rx="3" fill="#0b0f14"/><rect x="176" y="198" width="110" height="28" rx="3" fill="#0b0f14"/>`+zt(79,217,st.rmpNav&&st.rmpIls?st.ilsF:'121.800',13,'#ffb547')+zt(231,217,st.rmpNav&&st.rmpIls?(st.stbyMode==='C'?'C-'+String(st.ilsC).padStart(3,'0'):st.stbyF):'118.700',13,'#ffb547')+zt(79,240,'ACTIVE',7.5)+zt(231,240,'STBY/CRS',7.5);
- g+=`<g data-id="rmp-xfer" class="sym"><rect x="140" y="202" width="30" height="20" rx="3" fill="#16191d" stroke="${H('rmp-xfer')?HL:'#444c56'}"/>${zt(155,216,'⇆',11)}</g>`+pm('rmp-dn',232,262,'−')+pm('rmp-up',266,262,'+');
- g+=`<g data-id="rmpNav" class="sym"><rect x="24" y="250" width="44" height="30" rx="3" fill="#16191d" stroke="${H('rmpNav')?HL:'#0d1114'}" stroke-width="2"/>${zt(46,262,'NAV',8.5)}${zt(46,275,'●',9,st.rmpNav?G:'#3a3f47')}</g>`;
- [['VOR',80],['rmpIls',124],['ADF',168]].forEach(([k,cx])=>{const id=k==='rmpIls'?'rmpIls':'rmp-'+k;g+=`<g data-id="${id}" class="sym"><rect x="${cx-18}" y="290" width="36" height="28" rx="3" fill="#16191d" stroke="${H(id)?HL:'#0d1114'}" stroke-width="2"/>${zt(cx,302,k==='rmpIls'?'ILS':k,8.5)}${zt(cx,314,'●',8,k==='rmpIls'&&st.rmpIls?G:'#3a3f47')}</g>`});g+=zt(124,286,'STBY NAV',7.5);
- /* ATC/TCAS + WX */
- g+=`<rect x="318" y="176" width="180" height="154" rx="6" fill="none" stroke="#46596a"/>`+zt(408,190,'ATC / TCAS',10)+`<rect x="338" y="198" width="70" height="24" rx="3" fill="#0b0f14"/>`+zt(373,215,st.xpdr===1&&st.atc1F?'':st.code,13,'#ffb547')+zt(450,214,'ATC FAIL',8,st.xpdr===1&&st.atc1F?A:'#3a3326');
- g+=rot('xpdr',360,276,'XPDR',[[1,'1',-30],[2,'2',30]].map(([v,l,a])=>[v,l,a]))+rot('tcas',450,276,'TCAS',[['STBY','STBY',-45],['TA','TA',0],['TA/RA','TA/RA',45]]);
- g+=`<rect x="506" y="176" width="184" height="154" rx="6" fill="none" stroke="#46596a"/>`+zt(598,190,'WX RADAR',10)+pb('wx',540,232,'SYS','',0,A,st.wx?'ON':'OFF',1,st.wx?G:'#fff');
- g+=rot('wxm',630,240,'MODE',[['WX','WX',-45],['WX/TURB','TURB',0],['MAP','MAP',45]])+zt(560,290,'TILT',8.5)+pm('tilt-dn',540,310,'−')+pm('tilt-up',580,310,'+')+zt(640,300,'GAIN '+st.gain,8.5);
- return `<svg viewBox="0 0 700 340" style="width:100%;display:block" role="img" aria-label="EFIS SWITCHING RMP ATC WX">${g}</svg>`};
-const panel=()=>`<div class="ovh2" style="background:#2b3440">${ovhSVG()}<p class="note" style="margin:0;color:#cfd8e3">${t('tog')}</p></div><p class="note hl6" style="margin-top:12px">${t('ped')}</p><div class="ovh2" style="background:#2b3440">${pedSVG()}</div>`;
+const pedSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="356" height="156" rx="8" fill="${PG}" stroke="#2c3843" stroke-width="3"/>`+scr(12,12)+scr(348,12)+scr(12,148)+scr(348,148)+zt(180,22,'EFIS (CAPT)',10);
+ g+=`<g data-id="baro-std" class="sym"><circle cx="50" cy="70" r="20" fill="url(#nv-kn)" stroke="#2c3843"/>${zt(50,74,'PULL',7.5,'#2c3843')}</g>`+zt(50,42,'BARO',8.5)+`<rect x="78" y="58" width="62" height="24" rx="3" fill="#0b0f14"/>`+zt(109,75,st.std?'Std':String(st.baro),12,'#ffb547')+pm('baro-dn',92,104,'−')+pm('baro-up',126,104,'+');
+ g+=`<g data-id="terrNd" class="sym"><rect x="160" y="54" width="58" height="30" rx="3" fill="#16191d" stroke="${H('terrNd')?HL:'#0d1114'}" stroke-width="2"/>${zt(189,66,'TERR ON ND',7)}${zt(189,79,'ON',9,st.terrNd?CY:'#3a3f47')}</g>`;
+ g+=rot('s1',260,80,'ADF/VOR 1',[['ADF','ADF',-45],['OFF','OFF',0],['VOR','VOR',45]])+rot('s2',320,80,'ADF/VOR 2',[['ADF','ADF',-45],['OFF','OFF',0],['VOR','VOR',45]]);
+ return `<svg viewBox="0 0 360 160" style="width:100%;max-width:520px;display:block" role="img" aria-label="EFIS">${g}</svg>`};
+const pedFull=()=>window.NEO_PED?window.NEO_PED.svg(st,H,L,{mcdu1:[['mc-align','<ALIGN IRS',st.ppos?'#2fd47a':'#ffb020'],['mc-rad','RAD NAV>','#fff'],['mc-vor2','<VOR2 PCX','#22c8ec'],['mc-prog','PROG>','#fff']],rmp:1,wx:1,atc:1,ecp:0}):'';
+const panel=()=>`<div class="ovh2" style="background:#2b3440">${ovhSVG()}<p class="note" style="margin:0;color:#cfd8e3">${t('tog')}</p></div><p class="note hl6" style="margin-top:12px">${t('ped')}</p><div class="ovh2" style="background:#2b3440">${pedSVG()}${pedFull()}</div>`;
 const ECPK=['ENG','BLEED','PRESS','ELEC','HYD','FUEL','APU','COND','DOOR','WHEEL','F/CTL','ALL'];
 const ecpH=()=>`<div class="ecp">${ECPK.map(k=>{const id=k==='F/CTL'?'FCTL':k;return `<button data-id="ecp-${id}" class="${H('ecp-'+id)?'hl':''}${st.sd===id?' on':''}">${k}</button>`}).join('')}<button data-id="ecp-CLR" class="clr${H('ecp-CLR')?' hl':''}">CLR</button><button data-id="ecp-STS" class="${H('ecp-STS')?'hl':''}${st.sd==='STS'?' on':''}">STS</button><button data-id="ecp-RCL">RCL</button><button data-id="ecp-CLR" class="clr">CLR</button></div>`;
 const FL=[['irF2','IR 2 ATT ERROR'],['adr1F','ADR 1 FAULT'],['ra1F','RA 1 FAULT'],['ra2F','RA 2 FAULT'],['fmgcF','FMGC 1+2 FAULT'],['tcasF','TCAS FAULT'],['atc1F','ATC 1 FAIL'],['wxF','WXR FAULT']];
