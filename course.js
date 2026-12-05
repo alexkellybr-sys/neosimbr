@@ -45,7 +45,7 @@ blocks:[
    {n:{pt:'Proteção contra fogo',en:'Fire protection'},neo:'fire',quiz:[
     Q('Qual área não tem sistema de extinção de fogo?','Which area has no fire extinguishing system?',[['Motores','Engines'],['APU','APU'],['Compartimento aviônico','Avionics compartment']],2),
     Q('O teste de fogo do APU e dos motores pode ser feito só com bateria?','Can the APU and engine fire test be done on battery power only?',[['Sim','Yes'],['Não','No']],0)]},
-   {n:{pt:'Gelo e chuva',en:'Ice and rain'},quiz:[
+   {n:{pt:'Gelo e chuva',en:'Ice and rain'},neo:'ice',quiz:[
     Q('O anti-gelo dos motores usa:','Engine anti-ice uses:',[['Resistências elétricas','Electrical heating'],['Ar sangrado do próprio motor','Bleed air from that engine'],['Fluido químico','Chemical fluid']],1),
     Q('O aquecimento das sondas liga automaticamente quando:','Probe heating turns on automatically when:',[['Pelo menos um motor está funcionando','At least one engine is running'],['O avião decola','The aircraft takes off'],['A temperatura cai abaixo de zero','Temperature drops below zero']],0)]},
    {n:{pt:'Trem de pouso e freios',en:'Landing gear and brakes'},quiz:[
