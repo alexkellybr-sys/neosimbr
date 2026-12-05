@@ -73,7 +73,8 @@ blocks:[
     Q('Com o escorregadeiro armado, abrir a porta por dentro:','With the slide armed, opening the door from inside:',[['Desarma o escorregadeiro','Disarms the slide'],['Infla o escorregadeiro','Deploys the slide'],['Não abre a porta','Does not open the door']],1),
     Q('Abrir a porta por fora, com o escorregadeiro armado:','Opening the door from outside with the slide armed:',[['Infla o escorregadeiro','Deploys the slide'],['Desarma o escorregadeiro automaticamente','Automatically disarms the slide'],['Dispara um alarme de fogo','Triggers a fire alarm']],1)]},
    {n:{pt:'Gravadores (CVR e FDR)',en:'Recorders (CVR and FDR)'}},
-   {n:{pt:'Apresentação da cabine',en:'Cabin presentation'}}
+   {n:{pt:'Apresentação da cabine',en:'Cabin presentation'}},
+   {n:{pt:'A320neo / A321neo — motor LEAP-1A e diferenças',en:'A320neo / A321neo — LEAP-1A engine and differences'},neo:'neo',pk:['pk2','pk5']}
   ]},
  {id:'nor',code:'NOR',name:{pt:'Procedimentos normais',en:'Normal procedures'},
   desc:{pt:'O voo completo em ordem, do despacho ao pouso, com a divisão PF/PM.',en:'The full flight in order, from dispatch to landing, with PF/PM task sharing.'},
@@ -97,4 +98,4 @@ blocks:[
 final:{pt:'Avaliação final — prova teórica e check no JetTrainer',en:'Final assessment — theory exam and JetTrainer check'}
 };
 
-(()=>{const A=["05-12", "21", "21", "21", "36", "49", "24", "28", "29", "27", "22", "70-80", "26", "30", "32", "33", "34", "31", "31", "23", "35", "52", "31", "25"];window.COURSE.blocks[0].lessons.forEach((l,i)=>{l.ata=A[i]})})();
+(()=>{const A=["05-12", "21", "21", "21", "36", "49", "24", "28", "29", "27", "22", "70-80", "26", "30", "32", "33", "34", "31", "31", "23", "35", "52", "31", "25", "NEO"];window.COURSE.blocks[0].lessons.forEach((l,i)=>{l.ata=A[i]})})();
