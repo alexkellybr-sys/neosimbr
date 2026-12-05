@@ -51,7 +51,7 @@ blocks:[
    {n:{pt:'Trem de pouso e freios',en:'Landing gear and brakes'},neo:'lg',quiz:[
     Q('Na extensão por gravidade, a manivela é girada:','For gravity extension, the crank is turned:',[['3 voltas no sentido horário','3 turns clockwise'],['3 voltas no sentido anti-horário','3 turns counterclockwise'],['Até travar, sem contar voltas','Until it stops, no turn count']],0),
     Q('O autobrake MAX é usado em:','Autobrake MAX is used for:',[['Pouso normal','Normal landing'],['Decolagem (para RTO)','Takeoff (for RTO)'],['Taxi','Taxi']],1)]},
-   {n:{pt:'Luzes',en:'Lights'},quiz:[
+   {n:{pt:'Luzes',en:'Lights'},neo:'lt',quiz:[
     Q('Com a luz de strobe em AUTO, ela acende quando:','With strobe in AUTO, it comes on when:',[['O motor dá partida','An engine starts'],['O trem principal não está comprimido (em voo)','Main gear is not compressed (airborne)'],['A porta é fechada','The door is closed']],1),
     Q('As luzes de emergência em ARM acendem sozinhas quando:','Emergency lights in ARM come on automatically when:',[['Há perda da alimentação elétrica normal','Normal electrical supply is lost'],['O avião pousa','The aircraft lands'],['A cabine é despressurizada','The cabin depressurizes']],0)]},
    {n:{pt:'Navegação',en:'Navigation'},quiz:[
