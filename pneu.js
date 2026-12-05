@@ -166,7 +166,7 @@ const bleedPg=()=>{calc();let g=`<rect width="600" height="420" fill="#050b14" r
  if(st.wai&&!st.gnd){g+=`<g data-id="sym-wai" class="sym">${box('sym-wai',30,200,540,30)}${tx(80,222,'◄ ANTI ICE',st.waiL==='A'?A:G,12)}${tx(520,222,'ANTI ICE ►',st.waiR==='A'?A:G,12)}</g>`}
  if(st.gnd)g+=`<g data-id="sym-gnd" class="sym">${box('sym-gnd',190,246,60,30)}<path d="M206 268 L218 252 L230 268 Z" fill="none" stroke="${G}" stroke-width="2"/>${tx(220,284,'GND',G,11)}<line x1="218" y1="252" x2="218" y2="238" stroke="${G}" stroke-width="2"/></g>`;
  if(st.apu)g+=`<g data-id="sym-apu" class="sym">${box('sym-apu',250,250,100,80)}<line x1="300" y1="238" x2="300" y2="276" stroke="${G}" stroke-width="2"/>${vlv(300,288,st.apuO,0)}${tx(300,322,'APU',W,13)}</g>`;
- const side=(n,x0)=>{const p=st['p'+(n===1?'L':'R')],tt=st['t'+(n===1?'L':'R')],pA=!p,tA=tt>257;let s='';
+ const side=(n,x0)=>{const p=st['p'+(n===1?'L':'R')],tt=st['t'+(n===1?'L':'R')],pA=p<4||p>57,tA=tt>257;let s='';
   s+=`<g data-id="sym-pt${n}" class="sym">${box('sym-pt'+n,x0-46,244,92,46)}${tx(x0,262,p,pA?A:G,16)}${tx(x0+30,262,'PSI',CY,9,'start')}${tx(x0,284,Math.round(tt),tA?A:G,16)}${tx(x0+30,284,'°C',CY,9,'start')}</g>`;
   s+=`<g data-id="sym-pc${n}" class="sym">${box('sym-pc'+n,x0-24,292,48,26)}<rect x="${x0-14}" y="296" width="28" height="18" fill="none" stroke="${W}" stroke-width="1.5"/><line x1="${x0-14}" y1="296" x2="${x0+14}" y2="314" stroke="${W}"/><line x1="${x0+14}" y1="296" x2="${x0-14}" y2="314" stroke="${W}"/></g>`;
   s+=`<line x1="${x0}" y1="290" x2="${x0}" y2="296" stroke="${G}" stroke-width="2"/><line x1="${x0}" y1="314" x2="${x0}" y2="322" stroke="${G}" stroke-width="2"/>`;

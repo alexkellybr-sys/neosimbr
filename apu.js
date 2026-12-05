@@ -73,8 +73,8 @@ M.push({id:'nor',name:T('2. Operação normal','2. Normal operation'),base:{sd:'
  {t:T('Durante o resfriamento, dá para cancelar o corte apertando MASTER SW de novo, desde que AVAIL esteja aceso.','During cool-down, you can cancel the shutdown by pressing MASTER SW again, as long as AVAIL is shown.'),hl:['pb-mst']},
  {t:T('Terminado o resfriamento, o APU para e o AVAIL some.','After the cool-down, the APU stops and AVAIL disappears.'),s:{cool:0,avail:0,n:0,egt:120,ewd:[]},hl:['sym-n']},
  {t:T('A porta de admissão fecha e FLAP OPEN some da página. Corte concluído.','The intake flap closes and FLAP OPEN disappears from the page. Shutdown complete.'),s:{flap:0,egt:60},hl:['sym-flap']},
- {t:T('Limitações. APU BLEED com os dois packs: até 15 000 pés (valor do material original; conferir no seu FCOM).','Limitations. APU BLEED with both packs: up to 15 000 ft (original material value; check your FCOM).'),v:'R',hl:['l1']},
- {t:T('APU BLEED com um pack: até 20 000 pés.','APU BLEED with one pack: up to 20 000 ft.'),v:'R',hl:['l2']},
+ {t:T('Limitações. APU BLEED com os dois packs: até 15 000 pés.','Limitations. APU BLEED with both packs: up to 15 000 ft.'),v:'R',hl:['l1']},
+ {t:T('APU BLEED com um pack: até 20 000 pés no APU Hamilton (APS 3200) e 22 500 pés no Honeywell (131-9A). Para ajudar na partida de um motor em voo: até 20 000 pés.','APU BLEED with one pack: up to 20 000 ft on the Hamilton APU (APS 3200) and 22 500 ft on the Honeywell (131-9A). To assist an engine start in flight: up to 20 000 ft.'),v:'R',hl:['l2']},
  {t:T('Partida do APU só com baterias: até 25 000 pés.','APU start on batteries only: up to 25 000 ft.'),v:'R',hl:['l3']},
  {t:T('Operação, partida e energia elétrica do APU: até o teto do avião, 39 000 pés.','APU operation, start and electrical power: up to the aircraft ceiling, 39 000 ft.'),v:'R',hl:['l4'],end:1}
 ]});
@@ -182,8 +182,8 @@ const planeSVG=()=>{calc();const run=st.run,hot='#ff8a3d',cool='#3fd0f0';const l
 const limSVG=()=>{const Y=a=>370-a/40000*320;let g=`<rect width="600" height="420" fill="#0b1426" rx="12"/>`;
  [0,10000,20000,30000,39000].forEach(a=>{g+=`<line x1="80" y1="${Y(a)}" x2="570" y2="${Y(a)}" stroke="#1f2c44"/>`+tx(72,Y(a)+4,a===39000?'39 000':a/1000+' 000',W,10,'end')});
  const bar=(id,x0,top,c,lab)=>`<g>${H(id)?`<rect x="${x0-4}" y="${Y(top)-4}" width="98" height="${Y(0)-Y(top)+8}" fill="none" stroke="${HL}" stroke-width="2.5" rx="4"/>`:''}<rect x="${x0}" y="${Y(top)}" width="90" height="${Y(0)-Y(top)}" fill="${c}" fill-opacity=".55" rx="3"/>${tx(x0+45,Y(top)-8,top.toLocaleString('pt-BR')+' ft',W,11)}<text x="${x0+45}" y="${Y(0)+18}" fill="#9fb0c9" font-size="10" text-anchor="middle" ${F}>${lab[0]}</text><text x="${x0+45}" y="${Y(0)+30}" fill="#9fb0c9" font-size="10" text-anchor="middle" ${F}>${lab[1]}</text></g>`;
- g+=bar('l1',100,15000,'#22c8ec',L==='en'?['BLEED','2 packs']:['BLEED','2 packs'])+bar('l2',210,20000,'#2fd47a',L==='en'?['BLEED','1 pack']:['BLEED','1 pack'])+bar('l3',320,25000,'#ffb020',L==='en'?['START','batteries']:['PARTIDA','baterias'])+bar('l4',430,39000,'#b48cff',L==='en'?['OPERATION','start · ELEC']:['OPERAÇÃO','partida · ELEC']);
- g+=tx(300,30,L==='en'?'Values from the original material — check your FCOM':'Valores do material original — conferir no seu FCOM','#9fb0c9',11);
+ g+=bar('l1',100,15000,'#22c8ec',L==='en'?['BLEED','2 packs']:['BLEED','2 packs'])+bar('l2',210,20000,'#2fd47a',L==='en'?['BLEED','1 pack*']:['BLEED','1 pack*'])+bar('l3',320,25000,'#ffb020',L==='en'?['START','batteries']:['PARTIDA','baterias'])+bar('l4',430,39000,'#b48cff',L==='en'?['OPERATION','start · ELEC']:['OPERAÇÃO','partida · ELEC']);
+ g+=tx(300,30,L==='en'?'* 1 pack: 20 000 ft (APS 3200) · 22 500 ft (Honeywell 131-9A) · engine start assist: 20 000 ft':'* 1 pack: 20 000 ft (APS 3200) · 22 500 ft (Honeywell 131-9A) · ajuda na partida do motor: 20 000 ft','#9fb0c9',11);
  return `<svg viewBox="0 0 600 420" style="width:100%;display:block;border-radius:12px" role="img" aria-label="APU limitations">${g}</svg>`};
 let tickT=null;
 /* voz e sons */
