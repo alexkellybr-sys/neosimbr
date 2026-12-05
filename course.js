@@ -57,7 +57,7 @@ blocks:[
    {n:{pt:'Navegação',en:'Navigation'},neo:'nav',quiz:[
     Q('Quantas ADIRUs o A320 tem?','How many ADIRUs does the A320 have?',[['2','2'],['3','3'],['4','4']],1),
     Q('O alinhamento normal das IRs leva cerca de:','Normal IR alignment takes about:',[['1 minuto','1 minute'],['10 minutos','10 minutes'],['30 minutos','30 minutes']],1)]},
-   {n:{pt:'Telas EFIS',en:'EFIS displays'},quiz:[
+   {n:{pt:'Telas EFIS',en:'EFIS displays'},neo:'efis',quiz:[
     Q('Qual modo do ND mostra o plano de voo com o norte para cima?','Which ND mode shows the flight plan north-up?',[['ROSE NAV','ROSE NAV'],['ARC','ARC'],['PLAN','PLAN']],2),
     Q('O PFD mostra:','The PFD shows:',[['Atitude, velocidade, altitude e FMA','Attitude, speed, altitude and FMA'],['Só a página de motores','Engine page only'],['Mapa e rota','Map and route']],0)]},
    {n:{pt:'ECAM',en:'ECAM'},quiz:[
