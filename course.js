@@ -54,7 +54,7 @@ blocks:[
    {n:{pt:'Luzes',en:'Lights'},neo:'lt',quiz:[
     Q('Com a luz de strobe em AUTO, ela acende quando:','With strobe in AUTO, it comes on when:',[['O motor dá partida','An engine starts'],['O trem principal não está comprimido (em voo)','Main gear is not compressed (airborne)'],['A porta é fechada','The door is closed']],1),
     Q('As luzes de emergência em ARM acendem sozinhas quando:','Emergency lights in ARM come on automatically when:',[['Há perda da alimentação elétrica normal','Normal electrical supply is lost'],['O avião pousa','The aircraft lands'],['A cabine é despressurizada','The cabin depressurizes']],0)]},
-   {n:{pt:'Navegação',en:'Navigation'},quiz:[
+   {n:{pt:'Navegação',en:'Navigation'},neo:'nav',quiz:[
     Q('Quantas ADIRUs o A320 tem?','How many ADIRUs does the A320 have?',[['2','2'],['3','3'],['4','4']],1),
     Q('O alinhamento normal das IRs leva cerca de:','Normal IR alignment takes about:',[['1 minuto','1 minute'],['10 minutos','10 minutes'],['30 minutos','30 minutes']],1)]},
    {n:{pt:'Telas EFIS',en:'EFIS displays'},quiz:[
