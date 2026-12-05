@@ -39,7 +39,7 @@ blocks:[
    {n:{pt:'Piloto automático e FMS',en:'Autoflight and FMS'},neo:'afs',quiz:[
     Q('No FCU, empurrar o botão (push) normalmente seleciona:','On the FCU, pushing a knob normally selects:',[['Modo selecionado','Selected mode'],['Modo gerenciado','Managed mode'],['Desconexão do AP','AP disconnect']],1),
     Q('O FMA mostra:','The FMA shows:',[['Os modos ativos do AP, FD e A/THR','Active AP, FD and A/THR modes'],['O combustível a bordo','Fuel on board'],['A pressão de cabine','Cabin pressure']],0)]},
-   {n:{pt:'Motores',en:'Power plant'},quiz:[
+   {n:{pt:'Motores',en:'Power plant'},neo:'eng',quiz:[
     Q('Quem controla o motor em todas as fases?','What controls the engine in all phases?',[['O piloto diretamente por cabos','The pilot through cables'],['O FADEC','The FADEC'],['O ECAM','The ECAM']],1),
     Q('Com o autothrust ativo, as manetes ficam normalmente em:','With autothrust active, thrust levers normally sit at:',[['TOGA','TOGA'],['CL (climb)','CL (climb)'],['IDLE','IDLE']],1)]},
    {n:{pt:'Proteção contra fogo',en:'Fire protection'},quiz:[
