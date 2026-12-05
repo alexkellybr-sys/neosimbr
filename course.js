@@ -48,7 +48,7 @@ blocks:[
    {n:{pt:'Gelo e chuva',en:'Ice and rain'},neo:'ice',quiz:[
     Q('O anti-gelo dos motores usa:','Engine anti-ice uses:',[['Resistências elétricas','Electrical heating'],['Ar sangrado do próprio motor','Bleed air from that engine'],['Fluido químico','Chemical fluid']],1),
     Q('O aquecimento das sondas liga automaticamente quando:','Probe heating turns on automatically when:',[['Pelo menos um motor está funcionando','At least one engine is running'],['O avião decola','The aircraft takes off'],['A temperatura cai abaixo de zero','Temperature drops below zero']],0)]},
-   {n:{pt:'Trem de pouso e freios',en:'Landing gear and brakes'},quiz:[
+   {n:{pt:'Trem de pouso e freios',en:'Landing gear and brakes'},neo:'lg',quiz:[
     Q('Na extensão por gravidade, a manivela é girada:','For gravity extension, the crank is turned:',[['3 voltas no sentido horário','3 turns clockwise'],['3 voltas no sentido anti-horário','3 turns counterclockwise'],['Até travar, sem contar voltas','Until it stops, no turn count']],0),
     Q('O autobrake MAX é usado em:','Autobrake MAX is used for:',[['Pouso normal','Normal landing'],['Decolagem (para RTO)','Takeoff (for RTO)'],['Taxi','Taxi']],1)]},
    {n:{pt:'Luzes',en:'Lights'},quiz:[
