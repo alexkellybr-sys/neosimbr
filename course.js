@@ -63,7 +63,7 @@ blocks:[
    {n:{pt:'ECAM',en:'ECAM'},neo:'ecam',quiz:[
     Q('Um alerta em vermelho significa:','A red alert means:',[['Ação imediata necessária','Immediate action required'],['Só informação','Information only'],['Manutenção depois do voo','Maintenance after flight']],0),
     Q('Um alerta em âmbar significa:','An amber alert means:',[['Ação imediata','Immediate action'],['Atenção, sem ação imediata','Awareness, no immediate action'],['Sistema normal','System normal']],1)]},
-   {n:{pt:'Comunicações',en:'Communications'},quiz:[
+   {n:{pt:'Comunicações',en:'Communications'},neo:'comm',quiz:[
     Q('O RMP (Radio Management Panel) serve para:','The RMP (Radio Management Panel) is used to:',[['Sintonizar os rádios VHF/HF','Tune VHF/HF radios'],['Controlar o volume da cabine','Control cabin volume'],['Ligar o transponder','Switch on the transponder']],0),
     Q('O ACP (Audio Control Panel) serve para:','The ACP (Audio Control Panel) is used to:',[['Escolher o que ouvir e por onde transmitir','Choose what to listen to and transmit on'],['Programar o FMS','Program the FMS'],['Testar as luzes','Test the lights']],0)]},
    {n:{pt:'Oxigênio',en:'Oxygen'},quiz:[
