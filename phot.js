@@ -57,8 +57,20 @@ window.PHOT=(function(){
 
  /* ECP (ECAM control panel) com foto do pedestal */
  const ECPP=[['ENG',185,108],['BLEED',252,108],['PRESS',318,108],['ELEC',385,108],['HYD',452,108],['FUEL',518,108],['APU',185,152],['COND',252,152],['DOOR',318,152],['WHEEL',385,152],['FCTL',452,152],['ALL',518,152],['CLR',185,207],['STS',318,207],['RCL',385,202],['CLR',518,207]];
- function ecp(H,sd){let g='';ECPP.forEach(([k,cx,cy])=>{const id='ecp-'+k,on=sd===k||(k==='FCTL'&&sd==='F/CTL');
+ function ecp(H,sd,o={}){let g='';if(o.full){g+=`<g data-id="tocfg" class="sym"><rect x="226" y="20" width="50" height="42" fill="#ffffff01"/>${hl(H('tocfg'),224,18,54,46)}</g><g data-id="emer" class="sym"><rect x="412" y="8" width="68" height="56" fill="#ffffff01"/>${hl(H('emer'),410,6,72,60)}</g>`;[['brtU',68,60],['brtL',68,175]].forEach(([id,cx,cy])=>{g+=`<g data-id="${id}" class="sym"><circle cx="${cx}" cy="${cy}" r="32" fill="#ffffff01"/>${H(id)?`<circle class="hlp" cx="${cx}" cy="${cy}" r="34" fill="#ffd21f22" stroke="${YH}" stroke-width="5"/>`:''}</g>`});if(o.clr)[[185,207],[518,207]].forEach(([cx,cy])=>{g+=`<rect x="${cx-12}" y="${cy-14}" width="24" height="5" rx="1" fill="#fff" filter="url(#phglw)" pointer-events="none"/>`})}ECPP.forEach(([k,cx,cy])=>{const id='ecp-'+k,on=sd===k||(k==='FCTL'&&sd==='F/CTL');
   g+=`<g data-id="${id}" class="sym">${on?`<rect x="${cx-12}" y="${cy-14}" width="24" height="5" rx="1" fill="#3dff8b" filter="url(#phglw)"/><rect x="${cx-23}" y="${cy-16}" width="46" height="32" rx="3" fill="none" stroke="#3dff8b" stroke-width="2"/>`:''}<rect x="${cx-25}" y="${cy-18}" width="50" height="36" rx="4" fill="#ffffff01"/>${H(id)?`<rect class="hlp" x="${cx-28}" y="${cy-21}" width="56" height="42" rx="5" fill="#ffd21f33" stroke="${YH}" stroke-width="5" pointer-events="none"/>`:''}</g>`});
   return `<div style="max-width:620px">${svg('p_ecp.jpg',674,243,g,'ECP',0)}</div>`}
- return {ecp,btn,chip,tog,loc,still,pb,gpb,knob,sel,sw,zone,lcd,lamp,svg,cap,hl,YH,AMB};
+
+ /* alavanca de chave recortada da foto: gira em volta do soquete (up/mid/dn) */
+ const lev=(img,cx,cy,hw,ln,pos)=>{const tf=pos==='up'?`translate(0 ${2*cy}) scale(1 -1)`:pos==='mid'?`translate(0 ${cy*0.65}) scale(1 0.35)`:'';return `<image href="img/${img}" x="${cx-hw}" y="${cy-ln}" width="${2*hw}" height="${2*ln}" ${tf?`transform="${tf}"`:''} pointer-events="none"/>`};
+ /* manetes com a foto do quadrante: as empunhaduras deslizam até o batente */
+ const DTY={TOGA:197,FLX:228,CL:262,MAN:330,IDLE:410,REV:440,MREV:545};
+ function thr(H,l1,l2,keys,o={}){let g='';const gy=k=>DTY[k]-137;
+  [[1,152,l1],[2,286,l2]].forEach(([n,x,k])=>{if(o.single&&n===2)return;g+=`<image href="img/thr_${n===1?'L':'R'}.png" x="${x}" y="${gy(k)-58}" width="130" height="116" pointer-events="none"/>`;
+   keys.forEach(([kk])=>{const id=o.single?'thr-'+kk:'thr'+n+'-'+kk;g+=`<g data-id="${id}" class="sym"><rect x="${x}" y="${gy(kk)-18}" width="130" height="36" fill="#ffffff01"/>${H(id)?`<rect class="hlp" x="${x+4}" y="${gy(kk)-16}" width="122" height="32" rx="6" fill="#ffd21f33" stroke="${YH}" stroke-width="4" pointer-events="none"/>`:''}</g>`})});
+  if(o.single)g+=`<image href="img/thr_R.png" x="286" y="${gy(l1)-58}" width="130" height="116" pointer-events="none"/>`;
+  keys.forEach(([k,l])=>{const y=gy(k);g+=`<g data-id="thr-${k}" class="sym"><rect x="430" y="${y-14}" width="120" height="28" rx="5" fill="${H('thr-'+k)?'#ffd21f55':'#0a1c3ad9'}" stroke="${H('thr-'+k)?YH:(k===l1?'#7CFC9A':'#ffffff55')}" stroke-width="${H('thr-'+k)?4:2}"/><text x="490" y="${y+6}" fill="${k===l1?'#7CFC9A':'#e8edf1'}" font-size="15" font-weight="800" text-anchor="middle" ${F}>${l}</text></g>`});
+  if(o.disc!==false)g+=`<g data-id="disc" class="sym"><circle cx="150" cy="${gy(l1)}" r="14" fill="#c41e1e" stroke="${H('disc')?YH:'#400'}" stroke-width="${H('disc')?5:2}"/></g><g data-id="disc" class="sym"><circle cx="418" cy="${gy(o.single?l1:l2)}" r="14" fill="#c41e1e" stroke="${H('disc')?YH:'#400'}" stroke-width="${H('disc')?5:2}"/></g>`;
+  return `<div style="max-width:420px">${svg('thr_bg.jpg',555,691,g,'Thrust levers',0,';touch-action:manipulation')}</div>`}
+ return {lev,thr,ecp,btn,chip,tog,loc,still,pb,gpb,knob,sel,sw,zone,lcd,lamp,svg,cap,hl,YH,AMB};
 })();
