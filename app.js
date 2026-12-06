@@ -50,7 +50,7 @@ wmnote:["Repare na marca d'água com o nome do aluno ao fundo, e tente seleciona
 enroll:['Matrícula','Enrollment'],fn:['Nome completo','Full name'],fe:['E-mail','E-mail'],fc:['CPF','Tax ID (CPF)'],fw:['WhatsApp','WhatsApp'],fa:['Código ANAC (CANAC)','ANAC code (CANAC)'],
 terms:['Li e aceito os termos de uso e a confidencialidade do material','I accept the terms of use and material confidentiality'],topay:['Ir para o pagamento','Go to payment'],
 recv:['Cadastro recebido.','Registration received.'],payinfo:['Na versão real, aqui abre o pagamento (Pix, cartão ou boleto). Com o pagamento confirmado, o acesso é liberado automaticamente.','In the real version, payment opens here (Pix, card or bank slip). Once confirmed, access is granted automatically.'],
-goarea:['Entrar na área do aluno','Go to student area'],price:['Preço a definir','Price to be defined'],best:['Mais completo','Most complete'],enrollb:['Matricular','Enroll'],
+goarea:['Entrar na área do aluno','Go to student area'],price:['Preço a definir · 6 primeiros matriculados: 20% de desconto nos avulsos','Price to be defined · first 6 enrolled: 20% off single items'],best:['Mais completo','Most complete'],enrollb:['Matricular','Enroll'],
 pk1:['Teórico online','Online theory'],pk2:['Curso completo MCC','Full MCC course'],pk3:['Horas de simulador','Simulator hours'],pk5:['Pacote NEO — A320neo / A321neo','NEO package — A320neo / A321neo'],pk5i:[['Motor CFM LEAP-1A completo','Diferenças de cabine e sistemas A321neo','Comandos de voo e desempenho','Também incluído no Curso completo MCC'],['Full CFM LEAP-1A engine','A321neo cockpit and system differences','Flight controls and performance','Also included in the Full MCC course']],
 pk1i:[['3 blocos de teoria','Quizzes e prova teórica','Acesso por tempo definido'],['3 theory blocks','Quizzes and theory exam','Time-limited access']],
 pk2i:[['Teoria online completa','Módulo NEO (A321neo / LEAP-1A)','3 práticas em dupla no JetTrainer','Avaliação do instrutor','Certificado'],['Full online theory','NEO module (A321neo / LEAP-1A)','3 crew practices in the JetTrainer','Instructor assessment','Certificate']],
@@ -72,7 +72,14 @@ const t=k=>{const v=T[k];return v?v[L==='en'?1:0]:k};
 
 /* progresso */
 const qLessons=B[0].lessons.map((l,i)=>[l,i]).filter(([l])=>l.quiz);
-const pkOk=l=>{if(!l.pk)return true;const u=cur();if(!u)return false;if(u.role!=='aluno')return true;return l.pk.includes(u.pk)};
+const DAY=864e5,THEORY_DAYS=92,FREE_DAYS=183,DISC_N=6,DISC_PCT=20;
+/* regras: 3 meses para a teoria; ao terminar a teoria, 6 meses de acesso grátis; os 6 primeiros matriculados têm 20% nos avulsos */
+const ensureEnr=u=>{if(!u||u.role!=='aluno')return;let ch=0;if(!u.enr){u.enr=Date.now();S.enrN=(S.enrN||0)+1;u.enrNo=S.enrN;if(u.enrNo<=DISC_N)u.disc=DISC_PCT;ch=1}
+ const nb=blocksFor(u.id);if(nb!=null&&nb>=B.length&&!u.fin){u.fin=Date.now();ch=1}if(ch)save()};
+const acc=u=>{if(!u||u.role!=='aluno')return{ok:true};ensureEnr(u);let until=u.fin?u.fin+FREE_DAYS*DAY:u.enr+THEORY_DAYS*DAY;if(u.ext&&u.ext>until)until=u.ext;return{ok:Date.now()<until,until,fin:!!u.fin}};
+const fmtD=t=>new Date(t).toLocaleDateString(L==='en'?'en-GB':'pt-BR');
+const accTxt=u=>{if(!u||u.role!=='aluno')return'';const a=acc(u);return a.ok?(a.fin?(L==='en'?'Free access until ':'Acesso grátis até ')+fmtD(a.until):(L==='en'?'Theory until ':'Teoria até ')+fmtD(a.until)):(L==='en'?'Access expired ':'Acesso expirado ')+fmtD(a.until)};
+const pkOk=l=>{const u=cur();if(u&&u.role==='aluno'&&!acc(u).ok){alert(L==='en'?'Your access period has ended. Please contact NEOSIMBR.':'Seu período de acesso terminou. Fale com a NEOSIMBR.');return false}if(!l.pk)return true;if(!u)return false;if(u.role!=='aluno')return true;return l.pk.includes(u.pk)};
 const sisPassed=()=>qLessons.filter(([,i])=>PR().ok['sis-'+i]).length;
 const blockDone=bi=>!!PR().bd[B[bi].id]||(bi===0&&sisPassed()===qLessons.length);
 const blocksDone=()=>{let n=0;for(let i=0;i<B.length;i++){if(blockDone(i))n++;else break}return n};
@@ -262,25 +269,28 @@ const ta=k=>TA[k]?TA[k][L==='en'?1:0]:k;
 const PKS=['pk1','pk2','pk3','pk4','pk5'];
 const sha=async s=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('neosimbr:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'p:'+s}};
 const genPw=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'abcdefghjkmnpqrstuvwxyz23456789'[n%31]).join('');
-const seedUsers=async()=>{if(S.users)return;const P=[['Administrador NEOSIMBR','admin@neosimbr.com','admin','admin123',null,null,null],['Instrutor JetTrainer','instrutor@neosimbr.com','instr','instr123',null,null,null],
- ['Ana Souza','ana@exemplo.com','aluno','aluno123','pk2',1,'a'],['Bruno Lima','bruno@exemplo.com','aluno','aluno123','pk2',1,'b'],['Carla Dias','carla@exemplo.com','aluno','aluno123','pk2',2,'a'],['Diego Rocha','diego@exemplo.com','aluno','aluno123','pk2',2,'b'],['Eduardo Melo','eduardo@exemplo.com','aluno','aluno123','pk4',3,'a'],['Fernanda Reis','fernanda@exemplo.com','aluno','aluno123','pk4',3,'b']];
- S.users=[];let id=1;for(const[n,e,r,p,pk,pr,se] of P)S.users.push({id:id++,name:n,email:e,role:r,pk,pair:pr,seat:se,active:1,ph:await sha(p)});save()};
+const LOCALTEST=/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+const OWNER={name:'Alex Kelly',email:'alex.kelly.br@gmail.com',role:'admin',ph:'742fc0890e13033b036721db0ad074c8feac0ea9988ee17c0e96387dfda5f4d0'};
+const TESTMAILS=['admin@neosimbr.com','instrutor@neosimbr.com','ana@exemplo.com','bruno@exemplo.com','carla@exemplo.com','diego@exemplo.com','eduardo@exemplo.com','fernanda@exemplo.com'];
+const seedUsers=async()=>{
+ if(!S.users){S.users=[];if(LOCALTEST){const P=[['Administrador NEOSIMBR','admin@neosimbr.com','admin','admin123',null,null,null],['Instrutor JetTrainer','instrutor@neosimbr.com','instr','instr123',null,null,null],['Ana Souza','ana@exemplo.com','aluno','aluno123','pk2',1,'a'],['Bruno Lima','bruno@exemplo.com','aluno','aluno123','pk2',1,'b']];let id=1;for(const[n,e,r,p,pk,pr,se] of P)S.users.push({id:id++,name:n,email:e,role:r,pk,pair:pr,seat:se,active:1,ph:await sha(p)})}}
+ if(!LOCALTEST&&S.users.some(u=>TESTMAILS.includes(u.email.toLowerCase()))){const gone=S.users.filter(u=>TESTMAILS.includes(u.email.toLowerCase())).map(u=>u.id);S.users=S.users.filter(u=>!gone.includes(u.id));S.pairs=(S.pairs||[]).filter(p=>!(p.uids||[]).some(id=>gone.includes(id)));if(gone.includes(S.sess))S.sess=null}
+ if(!S.users.some(u=>u.email.toLowerCase()===OWNER.email))S.users.push({id:Math.max(0,...S.users.map(u=>u.id))+1,...OWNER,active:1,pk:null,pair:null,seat:null});
+ save()};
 const syncPairs=()=>{const us=(S.users||[]).filter(u=>u.role==='aluno'&&u.pair&&u.active);const ids=[...new Set(us.map(u=>u.pair))];
  ids.forEach(id=>{let p=pairBy(id);if(!p){p={id,a:'',b:'',pref:'morning',blk:0,done:0,dec:[]};S.pairs.push(p)}const A=us.find(u=>u.pair===id&&u.seat==='a'),Bb=us.find(u=>u.pair===id&&u.seat==='b');p.a=A?A.name:'—';p.b=Bb?Bb.name:'—';p.uids=[A&&A.id,Bb&&Bb.id].filter(Boolean)});
  S.pairs.sort((a,b)=>a.id-b.id)};
 const blocksFor=uid=>{const pr=S.prog[uid];if(!pr)return null;let n=0;for(let i=0;i<B.length;i++){const d=!!pr.bd[B[i].id]||(i===0&&qLessons.every(([,j])=>pr.ok['sis-'+j]));if(d)n++;else break}return n};
 const pctFor=uid=>{const pr=S.prog[uid];if(!pr)return 0;const s=qLessons.filter(([,j])=>pr.ok['sis-'+j]).length;const b0=pr.bd.sis||s===qLessons.length;return Math.round(((b0?1:s/qLessons.length)+(pr.bd.nor?1:0)+(pr.bd.abn?1:0))/3*100)};
 /* login */
-const renderWho=()=>{const u=cur();$('#who').innerHTML=u?`<span class="whoc"><b>${esc(u.name.split(' ')[0])}</b> <small>${ta('r_'+u.role)}</small></span><button id="lo" class="whob">${ta('logout')}</button>`:`<button id="li" class="whob pri">${ta('login')}</button>`;
+const renderWho=()=>{const u=cur();$('#who').innerHTML=u?`<span class="whoc"><b>${esc(u.name.split(' ')[0])}</b> <small>${ta('r_'+u.role)}${u.role==='aluno'?' · '+accTxt(u):''}</small></span><button id="lo" class="whob">${ta('logout')}</button>`:`<button id="li" class="whob pri">${ta('login')}</button>`;
  $$('[data-adm]').forEach(e=>e.hidden=!(u&&u.role==='admin'))};
 let gateTarget='aluno';
 const renderGate=()=>{$('#gate').innerHTML=`<div class="card" style="max-width:460px"><h2 style="margin-bottom:6px">${ta('gateT')}</h2><p class="note" style="margin-top:0">${ta('gateP')}</p>
  <form id="lf"><label for="le" style="font-weight:600;display:block;margin:10px 0 4px">${ta('email')}</label><input id="le" type="email" autocomplete="username" required>
  <label for="lp" style="font-weight:600;display:block;margin:10px 0 4px">${ta('pass')}</label><input id="lp" type="password" autocomplete="current-password" required>
  <button class="pri" style="width:100%;margin-top:16px">${ta('login')}</button><p id="lmsg" class="bad" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p></form>
- <button id="fg" style="border:0;background:none;padding:0;min-height:36px;text-decoration:underline;color:var(--acc)">${ta('forgot')}</button><p id="fgm" class="note"></p></div>
- <details class="card" style="max-width:460px;margin-top:14px"><summary style="cursor:pointer;font-weight:600">${ta('demoAcc')}</summary><ul class="note" style="margin:8px 0 0">
- <li>${ta('r_admin')}: admin@neosimbr.com · admin123</li><li>${ta('r_instr')}: instrutor@neosimbr.com · instr123</li><li>${ta('r_aluno')}: ana@exemplo.com · aluno123</li></ul></details>`;
+ <button id="fg" style="border:0;background:none;padding:0;min-height:36px;text-decoration:underline;color:var(--acc)">${ta('forgot')}</button><p id="fgm" class="note"></p></div>`;
  $('#lf').addEventListener('submit',async e=>{e.preventDefault();const em=$('#le').value.trim().toLowerCase(),h=await sha($('#lp').value);const u=(S.users||[]).find(u=>u.email.toLowerCase()===em&&u.ph===h&&u.active);
   if(!u){$('#lmsg').textContent=ta('badLogin');return}S.sess=u.id;if(u.role==='aluno'&&u.pair)S.me=u.pair;save();renderWho();renderAll();location.hash=gateTarget==='admin'&&u.role!=='admin'?'aluno':gateTarget;route()});
  $('#fg').addEventListener('click',()=>{$('#fgm').textContent=ta('forgotMsg')})};
@@ -293,12 +303,12 @@ const renderAdmin=()=>{const U=S.users||[],u=cur();if(!u||u.role!=='admin')retur
  const list=U.filter(x=>(!arole||x.role===arole)&&(!aq||(x.name+' '+x.email).toLowerCase().includes(aq)));
  $('#admstats').innerHTML=[[ta('stA'),U.filter(x=>x.role==='aluno'&&x.active).length],[ta('stI'),U.filter(x=>x.role==='instr'&&x.active).length],[ta('stD'),S.pairs.filter(p=>p.uids&&p.uids.length).length]].map(([k,v])=>`<div class="card" style="padding:14px 18px"><span class="note" style="margin:0">${k}</span><div style="font:700 28px Saira,sans-serif">${v}</div></div>`).join('');
  $('#admrole').innerHTML=`<option value="">${ta('all')}</option>`+roleSel(arole);
- $('#admtb').innerHTML=`<thead><tr><th>${ta('name')}</th><th>${ta('email')}</th><th>${ta('role')}</th><th>${ta('pkg')}</th><th>${ta('pair')}</th><th>${ta('prog')}</th><th>${ta('status')}</th><th></th></tr></thead><tbody>`+list.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.email)}</td><td>${ta('r_'+x.role)}</td><td>${x.pk?esc(t(x.pk)):'—'}</td><td>${x.pair?`D${x.pair} · ${x.seat==='a'?'PF':'PM'}`:'—'}</td><td>${x.role==='aluno'?pctFor(x.id)+'%':'—'}</td><td><span class="pill ${x.active?'p-ok':'p-of'}">${x.active?ta('active'):ta('inactive')}</span></td><td><span class="row" style="gap:6px;flex-wrap:nowrap"><button data-ue="${x.id}" class="sm">${ta('edit')}</button><button data-ut="${x.id}" class="sm">${ta('toggle')}</button><button data-ud="${x.id}" class="sm"${x.id===u.id?' disabled':''}>${delArm===x.id?'✓ '+ta('del'):ta('del')}</button></span></td></tr>`).join('')+'</tbody>'};
+ $('#admtb').innerHTML=`<thead><tr><th>${ta('name')}</th><th>${ta('email')}</th><th>${ta('role')}</th><th>${ta('pkg')}</th><th>${ta('pair')}</th><th>${ta('prog')}</th><th>${L==='en'?'Access':'Acesso'}</th><th>${ta('status')}</th><th></th></tr></thead><tbody>`+list.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.email)}</td><td>${ta('r_'+x.role)}</td><td>${x.pk?esc(t(x.pk)):'—'}</td><td>${x.pair?`D${x.pair} · ${x.seat==='a'?'PF':'PM'}`:'—'}</td><td>${x.role==='aluno'?pctFor(x.id)+'%':'—'}</td><td>${x.role==='aluno'?`<small>${accTxt(x)}${x.disc?` · <b style="color:var(--acc)">#${x.enrNo} −${x.disc}% avulsos</b>`:''}</small>`:'—'}</td><td><span class="pill ${x.active?'p-ok':'p-of'}">${x.active?ta('active'):ta('inactive')}</span></td><td><span class="row" style="gap:6px;flex-wrap:nowrap"><button data-ue="${x.id}" class="sm">${ta('edit')}</button><button data-ut="${x.id}" class="sm">${ta('toggle')}</button><button data-ud="${x.id}" class="sm"${x.id===u.id?' disabled':''}>${delArm===x.id?'✓ '+ta('del'):ta('del')}</button></span></td></tr>`).join('')+'</tbody>'};
 const userForm=x=>{const isNew=!x;x=x||{name:'',email:'',role:'aluno',pk:'pk2',pair:null,seat:'a',active:1};const pairs=[...new Set((S.users||[]).filter(u=>u.pair).map(u=>u.pair))].sort((a,b)=>a-b);
  openD(isNew?ta('newU'):ta('edit')+' — '+x.name,`<form id="uf"><label>${ta('name')}</label><input id="un" required value="${esc(x.name)}"><label>${ta('email')}</label><input id="uem" type="email" required value="${esc(x.email)}">
  <label>${ta('role')}</label><select id="ur">${roleSel(x.role)}</select><div id="ualu"><label>${ta('pkg')}</label><select id="upk"><option value="">—</option>${PKS.map(k=>`<option value="${k}"${k===x.pk?' selected':''}>${esc(t(k))}</option>`).join('')}</select>
  <label>${ta('pair')}</label><select id="upa"><option value="">—</option>${pairs.map(p=>`<option value="${p}"${p===x.pair?' selected':''}>D${p}</option>`).join('')}<option value="new">+ ${ta('newPair')}</option></select>
- <label>${ta('seat')}</label><select id="use"><option value="a"${x.seat!=='b'?' selected':''}>PF (${t('st1')})</option><option value="b"${x.seat==='b'?' selected':''}>PM (${t('st2')})</option></select></div>
+ <label>${L==='en'?'Extend access until (optional)':'Estender acesso até (opcional)'}</label><input id="uext" type="date" value="${x.ext?new Date(x.ext).toISOString().slice(0,10):''}"><label>${ta('seat')}</label><select id="use"><option value="a"${x.seat!=='b'?' selected':''}>PF (${t('st1')})</option><option value="b"${x.seat==='b'?' selected':''}>PM (${t('st2')})</option></select></div>
  <label>${isNew?ta('pass'):ta('resetpw')}</label><input id="upw" type="text" autocomplete="new-password" ${isNew?'required':''} value="${isNew?genPw():''}">${isNew?'':`<p class="note" style="margin:4px 0 0">${ta('pwHint')}</p>`}
  <button class="pri" style="width:100%;margin-top:16px">${ta('save')}</button><p id="umsg" class="bad" aria-live="polite"></p></form>`);
  const tg=()=>{$('#ualu').hidden=$('#ur').value!=='aluno'};tg();$('#ur').addEventListener('change',tg);
@@ -309,7 +319,7 @@ const userForm=x=>{const isNew=!x;x=x||{name:'',email:'',role:'aluno',pk:'pk2',p
   if(role==='aluno'){pk=$('#upk').value||null;seat=$('#use').value;const pv=$('#upa').value;pair=pv==='new'?Math.max(0,...S.pairs.map(p=>p.id),...U.map(u=>u.pair||0))+1:pv?+pv:null;
    if(pair&&U.some(u=>u.pair===pair&&u.seat===seat&&u.role==='aluno'&&u.active&&(isNew||u.id!==x.id))){$('#umsg').textContent=ta('seatTaken');return}}
   const rec=isNew?{id:Math.max(0,...U.map(u=>u.id))+1,active:1}:U.find(u=>u.id===x.id);
-  Object.assign(rec,{name:$('#un').value.trim(),email:em,role,pk,pair,seat});if(pw)rec.ph=await sha(pw);if(isNew)U.push(rec);
+  Object.assign(rec,{name:$('#un').value.trim(),email:em,role,pk,pair,seat});{const ev=$('#uext')&&$('#uext').value;rec.ext=ev?new Date(ev+'T23:59:59').getTime():null}if(role==='aluno')ensureEnr(rec);if(pw)rec.ph=await sha(pw);if(isNew)U.push(rec);
   syncPairs();save();closeD();renderAdmin();renderAgenda();renderWho()})};
 const toRows=()=>(S.users||[]).map(u=>({Nome:u.name,Email:u.email,Perfil:{aluno:'aluno',instr:'instrutor',admin:'admin'}[u.role],Pacote:u.pk?t(u.pk):'',Dupla:u.pair?'D'+u.pair:'',Assento:u.pair?(u.seat==='a'?'PF':'PM'):'',Ativo:u.active?'sim':'não',Progresso:u.role==='aluno'?pctFor(u.id)+'%':''}));
 const loadXLSX=()=>window.XLSX?Promise.resolve(window.XLSX):new Promise((res,rej)=>{const s=document.createElement('script');s.src='vendor/xlsx.full.min.js';s.onload=()=>res(window.XLSX);s.onerror=rej;document.head.appendChild(s)});
