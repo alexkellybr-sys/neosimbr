@@ -73,7 +73,7 @@ blocks:[
     Q('Com o escorregadeiro armado, abrir a porta por dentro:','With the slide armed, opening the door from inside:',[['Desarma o escorregadeiro','Disarms the slide'],['Infla o escorregadeiro','Deploys the slide'],['Não abre a porta','Does not open the door']],1),
     Q('Abrir a porta por fora, com o escorregadeiro armado:','Opening the door from outside with the slide armed:',[['Infla o escorregadeiro','Deploys the slide'],['Desarma o escorregadeiro automaticamente','Automatically disarms the slide'],['Dispara um alarme de fogo','Triggers a fire alarm']],1)]},
    {n:{pt:'Gravadores (CVR e FDR)',en:'Recorders (CVR and FDR)'},neo:'rec'},
-   {n:{pt:'Apresentação da cabine',en:'Cabin presentation'}},
+   {n:{pt:'Apresentação da cabine',en:'Cabin presentation'},neo:'cab'},
    {n:{pt:'A320neo / A321neo — motor LEAP-1A e diferenças',en:'A320neo / A321neo — LEAP-1A engine and differences'},neo:'neo',pk:['pk2','pk5']}
   ]},
  {id:'nor',code:'NOR',name:{pt:'Procedimentos normais',en:'Normal procedures'},
