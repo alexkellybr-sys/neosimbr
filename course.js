@@ -60,7 +60,7 @@ blocks:[
    {n:{pt:'Telas EFIS',en:'EFIS displays'},neo:'efis',quiz:[
     Q('Qual modo do ND mostra o plano de voo com o norte para cima?','Which ND mode shows the flight plan north-up?',[['ROSE NAV','ROSE NAV'],['ARC','ARC'],['PLAN','PLAN']],2),
     Q('O PFD mostra:','The PFD shows:',[['Atitude, velocidade, altitude e FMA','Attitude, speed, altitude and FMA'],['Só a página de motores','Engine page only'],['Mapa e rota','Map and route']],0)]},
-   {n:{pt:'ECAM',en:'ECAM'},quiz:[
+   {n:{pt:'ECAM',en:'ECAM'},neo:'ecam',quiz:[
     Q('Um alerta em vermelho significa:','A red alert means:',[['Ação imediata necessária','Immediate action required'],['Só informação','Information only'],['Manutenção depois do voo','Maintenance after flight']],0),
     Q('Um alerta em âmbar significa:','An amber alert means:',[['Ação imediata','Immediate action'],['Atenção, sem ação imediata','Awareness, no immediate action'],['Sistema normal','System normal']],1)]},
    {n:{pt:'Comunicações',en:'Communications'},quiz:[
