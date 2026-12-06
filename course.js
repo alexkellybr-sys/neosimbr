@@ -69,7 +69,7 @@ blocks:[
    {n:{pt:'Oxigênio',en:'Oxygen'},neo:'oxy',quiz:[
     Q('As máscaras de passageiros caem automaticamente quando a altitude de cabine passa de cerca de:','Passenger masks drop automatically when cabin altitude exceeds about:',[['8.000 ft','8,000 ft'],['14.000 ft','14,000 ft'],['25.000 ft','25,000 ft']],1),
     Q('O oxigênio dos passageiros vem de:','Passenger oxygen comes from:',[['Um cilindro grande','A large cylinder'],['Geradores químicos','Chemical generators'],['O sistema de bleed','The bleed system']],1)]},
-   {n:{pt:'Portas',en:'Doors'},quiz:[
+   {n:{pt:'Portas',en:'Doors'},neo:'door',quiz:[
     Q('Com o escorregadeiro armado, abrir a porta por dentro:','With the slide armed, opening the door from inside:',[['Desarma o escorregadeiro','Disarms the slide'],['Infla o escorregadeiro','Deploys the slide'],['Não abre a porta','Does not open the door']],1),
     Q('Abrir a porta por fora, com o escorregadeiro armado:','Opening the door from outside with the slide armed:',[['Infla o escorregadeiro','Deploys the slide'],['Desarma o escorregadeiro automaticamente','Automatically disarms the slide'],['Dispara um alarme de fogo','Triggers a fire alarm']],1)]},
    {n:{pt:'Gravadores (CVR e FDR)',en:'Recorders (CVR and FDR)'}},
