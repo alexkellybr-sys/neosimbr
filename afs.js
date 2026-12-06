@@ -722,7 +722,7 @@ const drawRight=()=>{const el=root&&root.querySelector('#af-right');if(!el)retur
  else if(vw==='M')body=`<p class="note hl6">${t('mcT')}</p>${mcduH()}`;
  else if(vw==='E')body=`<p class="note hl6">${t('ewd')}</p>${ewdSVG()}<p class="note hl6" style="margin-top:8px">${t('sd')}</p>${sdSVG()}`;
  else if(vw==='L')body=`<p class="note hl6">${t('locT')}</p>${locSVG()}`;
- else body=`<p class="note hl6">${t('illT')}</p><div class="ill"><img src="img/afs3d.jpg" alt="" draggable="false"></div><div class="ill" style="margin-top:10px"><img src="img/afsarch.jpg" alt="" draggable="false" style="animation:none"></div><p class="note">${t('illN')}</p>`;
+ else body=`<p class="note hl6">${t('illT')}</p><div class="ill"><img src="img/afs3d.jpg" alt="" draggable="false"></div><div class="ill" style="margin-top:10px"><img src="img/afsarch.jpg" alt="" draggable="false" style="animation:none"></div><p class="note" style="margin:6px 0 0">${L==='en'?'Note: in this illustration the YAW DAMPER / RUDDER TRIM arrow starts near the engine; on the aircraft these commands come from the FAC 1 & 2 to the rudder actuators.':'Nota: nesta ilustração a seta YAW DAMPER / RUDDER TRIM sai perto do motor; no avião esses comandos saem do FAC 1 e 2 para os atuadores do leme.'}</p><p class="note">${t('illN')}</p>`;
  el.innerHTML=tabs+body};
 const render=()=>{calc();const m=M[mi];
  root.querySelector('#af-mods').innerHTML=M.map((mm,i)=>`<button data-mod="${i}" aria-selected="${(mode==='C'||mode==='S')&&i===mi}">${x(mm.name)}</button>`).join('')+['P','E','G','F'].map(k=>`<button data-mod="${k}" aria-selected="${mode===k}">${t('m'+k)}</button>`).join('');
