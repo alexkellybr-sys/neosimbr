@@ -275,6 +275,7 @@ const TESTMAILS=['admin@neosimbr.com','instrutor@neosimbr.com','ana@exemplo.com'
 const seedUsers=async()=>{
  if(!S.users){S.users=[];if(LOCALTEST){const P=[['Administrador NEOSIMBR','admin@neosimbr.com','admin','admin123',null,null,null],['Instrutor JetTrainer','instrutor@neosimbr.com','instr','instr123',null,null,null],['Ana Souza','ana@exemplo.com','aluno','aluno123','pk2',1,'a'],['Bruno Lima','bruno@exemplo.com','aluno','aluno123','pk2',1,'b']];let id=1;for(const[n,e,r,p,pk,pr,se] of P)S.users.push({id:id++,name:n,email:e,role:r,pk,pair:pr,seat:se,active:1,ph:await sha(p)})}}
  if(!LOCALTEST&&S.users.some(u=>TESTMAILS.includes(u.email.toLowerCase()))){const gone=S.users.filter(u=>TESTMAILS.includes(u.email.toLowerCase())).map(u=>u.id);S.users=S.users.filter(u=>!gone.includes(u.id));S.pairs=(S.pairs||[]).filter(p=>!(p.uids||[]).some(id=>gone.includes(id)));if(gone.includes(S.sess))S.sess=null}
+ {const o=S.users.find(u=>u.email.toLowerCase()===OWNER.email);if(o){o.role='admin';o.active=1;if(!o.pwSet)o.ph=OWNER.ph}}
  if(!S.users.some(u=>u.email.toLowerCase()===OWNER.email))S.users.push({id:Math.max(0,...S.users.map(u=>u.id))+1,...OWNER,active:1,pk:null,pair:null,seat:null});
  save()};
 const syncPairs=()=>{const us=(S.users||[]).filter(u=>u.role==='aluno'&&u.pair&&u.active);const ids=[...new Set(us.map(u=>u.pair))];
@@ -319,7 +320,7 @@ const userForm=x=>{const isNew=!x;x=x||{name:'',email:'',role:'aluno',pk:'pk2',p
   if(role==='aluno'){pk=$('#upk').value||null;seat=$('#use').value;const pv=$('#upa').value;pair=pv==='new'?Math.max(0,...S.pairs.map(p=>p.id),...U.map(u=>u.pair||0))+1:pv?+pv:null;
    if(pair&&U.some(u=>u.pair===pair&&u.seat===seat&&u.role==='aluno'&&u.active&&(isNew||u.id!==x.id))){$('#umsg').textContent=ta('seatTaken');return}}
   const rec=isNew?{id:Math.max(0,...U.map(u=>u.id))+1,active:1}:U.find(u=>u.id===x.id);
-  Object.assign(rec,{name:$('#un').value.trim(),email:em,role,pk,pair,seat});{const ev=$('#uext')&&$('#uext').value;rec.ext=ev?new Date(ev+'T23:59:59').getTime():null}if(role==='aluno')ensureEnr(rec);if(pw)rec.ph=await sha(pw);if(isNew)U.push(rec);
+  Object.assign(rec,{name:$('#un').value.trim(),email:em,role,pk,pair,seat});{const ev=$('#uext')&&$('#uext').value;rec.ext=ev?new Date(ev+'T23:59:59').getTime():null}if(role==='aluno')ensureEnr(rec);if(pw){rec.ph=await sha(pw);rec.pwSet=1}if(isNew)U.push(rec);
   syncPairs();save();closeD();renderAdmin();renderAgenda();renderWho()})};
 const toRows=()=>(S.users||[]).map(u=>({Nome:u.name,Email:u.email,Perfil:{aluno:'aluno',instr:'instrutor',admin:'admin'}[u.role],Pacote:u.pk?t(u.pk):'',Dupla:u.pair?'D'+u.pair:'',Assento:u.pair?(u.seat==='a'?'PF':'PM'):'',Ativo:u.active?'sim':'não',Progresso:u.role==='aluno'?pctFor(u.id)+'%':''}));
 const loadXLSX=()=>window.XLSX?Promise.resolve(window.XLSX):new Promise((res,rej)=>{const s=document.createElement('script');s.src='vendor/xlsx.full.min.js';s.onload=()=>res(window.XLSX);s.onerror=rej;document.head.appendChild(s)});
