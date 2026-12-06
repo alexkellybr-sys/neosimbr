@@ -225,22 +225,15 @@ const scr=(x0,y0)=>`<circle cx="${x0}" cy="${y0}" r="5" fill="#8796a3" stroke="#
 const zt=(x0,y0,s,sz=11,c=LBL,a='middle',w=700)=>`<text x="${x0}" y="${y0}" fill="${c}" font-size="${sz}" font-weight="${w}" text-anchor="${a}" ${F}>${s}</text>`;
 const DEFS=`<defs><radialGradient id="lg-kn" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".7" stop-color="#cfd6dc"/><stop offset="1" stop-color="#9aa6b0"/></radialGradient></defs>`;
 const pb=(id,cx,cy,lab,top,topOn,topC,bot,botOn,botC)=>`<g data-id="${id}" class="sym">${zt(cx,cy-28,lab,9.5)}<rect x="${cx-24}" y="${cy-20}" width="48" height="40" rx="3" fill="#16191d" stroke="${H(id)?HL:'#0d1114'}" stroke-width="${H(id)?3.5:2}"/>${zt(cx,cy-4,top,10,topOn?topC:'#3a3f47')}${zt(cx,cy+13,bot,10,botOn?botC:'#3a3f47')}</g>`;
-const ctrSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="556" height="256" rx="8" fill="${PG}" stroke="#2c3843" stroke-width="3"/>`+scr(14,14)+scr(546,14)+scr(14,246)+scr(546,246);
- /* LDG GEAR indicador */
- g+=`<g data-id="ind" class="sym">${zt(110,24,'LDG GEAR',10.5)}<rect x="30" y="32" width="160" height="62" rx="4" fill="#16191d" stroke="${H('ind')?HL:'#0d1114'}" stroke-width="${H('ind')?3.5:2}"/>`;
- [['L',62],['N',110],['R',158]].forEach(([n,cx])=>{const u=unlk(n),dl=gear(n).s==='DL';g+=zt(cx,52,'UNLK',10,u?R:'#3a2626')+`<path d="M${cx-11} 64 L${cx+11} 64 L${cx} 84 Z" fill="${dl?G:'#1f3326'}"/>`});g+=`</g>`;
- g+=zt(110,108,'L        NOSE        R',8.5,'#cfd8df',600);
- /* AUTO BRK */
- g+=zt(300,24,'AUTO/BRK',10.5);['LO','MED','MAX'].forEach((k,i)=>{const cx=246+i*54;g+=pb('ab-'+k,cx,70,k,'DECEL',st.ab===k&&st.decel,G,'ON',st.ab===k,CY)});
- g+=pb('fan',460,70,'BRK FAN','HOT',bmax()>300,A,'ON',st.fan,'#fff');
- /* A/SKID */
- g+=`<g data-id="askid" class="sym">${zt(300,138,'A/SKID & N/W STRG',9.5)}<rect x="270" y="146" width="60" height="64" rx="6" fill="#2c3843" stroke="${H('askid')?HL:'#1b232c'}" stroke-width="${H('askid')?3:1.5}"/><rect x="280" y="${st.askid?150:180}" width="40" height="28" rx="5" fill="url(#lg-kn)" stroke="#7b8a97"/>${zt(345,160,'ON',9.5,LBL,'start')}${zt(345,204,'OFF',9.5,LBL,'start')}</g>`;
- /* alavanca do trem */
- const up=st.lev==='UP';g+=`<g data-id="lever" class="sym">${zt(470,132,'L/G',10.5)}<rect x="450" y="140" width="40" height="110" rx="6" fill="#2c3843" stroke="${H('lever')?HL:'#1b232c'}" stroke-width="${H('lever')?3:1.5}"/>${zt(510,156,'UP',9.5,LBL,'start')}${zt(510,240,'DOWN',9.5,LBL,'start')}<line x1="470" y1="195" x2="470" y2="${up?156:232}" stroke="#cfd6dc" stroke-width="7"/><circle cx="470" cy="${up?154:234}" r="15" fill="#e9eef2" stroke="#7b8a97" stroke-width="2"/><path d="M408 ${up?160:212} L426 ${up?160:212} L417 ${up?176:228} Z" fill="${arrow()?R:'#3a2626'}" ${arrow()?`style="filter:drop-shadow(0 0 5px ${R})"`:''}/></g>`;
- /* indicador triplo */
- const gauge=(cx,cy,v,max,lab)=>{const a=(-210+Math.min(v,max)/max*240)*Math.PI/180;return `<circle cx="${cx}" cy="${cy}" r="30" fill="#16191d" stroke="#2c3843" stroke-width="2"/><path d="M${cx+26*Math.cos(-120*Math.PI/180)} ${cy+26*Math.sin(-120*Math.PI/180)} A26 26 0 0 1 ${cx+26*Math.cos(-70*Math.PI/180)} ${cy+26*Math.sin(-70*Math.PI/180)}" stroke="${G}" stroke-width="4" fill="none"/><line x1="${cx}" y1="${cy}" x2="${cx+24*Math.cos(a)}" y2="${cy+24*Math.sin(a)}" stroke="#fff" stroke-width="2.5"/>${zt(cx,cy+46,lab,8.5)}`};
- g+=`<g data-id="tri" class="sym"><rect x="30" y="128" width="220" height="118" rx="6" fill="#1b232c" stroke="${H('tri')?HL:'#0d1114'}" stroke-width="${H('tri')?3.5:2}"/>${zt(140,144,'BRAKES  ·  ACCU PRESS',9,'#cfd8df',600)}`+gauge(80,190,bp(),3000,'L '+bp())+gauge(140,175,st.accu,4000,'ACCU')+gauge(200,190,bp(),3000,'R '+bp())+zt(140,240,'PSI ×1000',8,'#cfd8df',600)+`</g>`;
- return `<svg viewBox="0 0 560 260" style="width:100%;display:block" role="img" aria-label="Landing gear center panel">${g}</svg>`};
+const ctrSVG=()=>{const P=window.PHOT;let g=`<g data-id="ind" class="sym"><rect x="46" y="50" width="166" height="56" rx="3" fill="#0c0f11"/>`;
+ [['L',75],['N',129],['R',183]].forEach(([n,cx])=>{const u=unlk(n),dl=gear(n).s==='DL';g+=`<text x="${cx}" y="68" fill="${u?'#ff3b30':'#2a1d1d'}" font-size="13" font-weight="800" text-anchor="middle" font-family="Saira,Arial" ${u?'filter="url(#phglw)"':''}>UNLK</text><path d="M${cx-17} 74 L${cx+17} 74 L${cx} 100 Z" fill="${dl?'#2bff6a':'#13261a'}" ${dl?'filter="url(#phglw)"':''}/>`});
+ g+=`${P.hl(H('ind'),43,47,172,62)}</g>`;
+ ['LO','MED','MAX'].forEach((k,i)=>{g+=P.pb(H,'ab-'+k,[37,99,164][i],158,62,56,'DECEL',st.ab===k&&st.decel,'ON',st.ab===k,CY,{topCol:G})});
+ g+=P.pb(H,'fan',250,50,62,56,'HOT',bmax()>300,'ON',st.fan,'#fff');
+ g+=P.sw(H,'askid',255,150,70,80,st.askid?'ON':'OFF',{tx:290,ty:248});
+ const up=st.lev==='UP';g+=`<g data-id="lever" class="sym"><rect x="20" y="500" width="150" height="275" fill="#ffffff01"/>${P.hl(H('lever'),18,498,154,279)}</g>`+P.chip(95,490,up?'L/G UP':'L/G DOWN')+(arrow()?`<path d="M138 520 L162 520 L150 542 Z" fill="#ff3b30" filter="url(#phglw)"/>`:'');
+ g+=`<g data-id="tri" class="sym"><rect x="190" y="610" width="140" height="160" fill="#ffffff01"/>${P.hl(H('tri'),188,608,144,164)}</g>`+P.chip(262,600,'ACCU '+Math.round(st.accu)+' · BRK '+bp(),'#cfe8ff');
+ return `<div style="max-width:300px">${P.svg('mip_gear.jpg',360,780,g,'Landing gear center panel',0)}</div>`};
 const pedSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="556" height="166" rx="8" fill="${PG}" stroke="#2c3843" stroke-width="3"/>`+scr(14,14)+scr(546,14)+scr(14,156)+scr(546,156);
  /* tiller */
  g+=zt(90,22,L==='en'?'TILLER (side console)':'VOLANTE (console lateral)',9.5);const ang=st.til*1.2;g+=`<circle cx="90" cy="86" r="40" fill="#2c3843" stroke="#1b232c" stroke-width="2"/><g transform="rotate(${ang} 90 86)"><circle cx="90" cy="86" r="32" fill="none" stroke="#cfd6dc" stroke-width="8"/><line x1="90" y1="54" x2="90" y2="118" stroke="#cfd6dc" stroke-width="6"/><circle cx="90" cy="58" r="6" fill="#b11" data-id="disc" class="sym"/></g>`;
@@ -254,7 +247,7 @@ const pedSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="556" height="166" rx="8" 
  return `<svg viewBox="0 0 560 170" style="width:100%;display:block" role="img" aria-label="Pedestal and pedals">${g}</svg>`};
 const panel=()=>`<div class="ovh2" style="background:#2b3440">${ctrSVG()}<p class="note" style="margin:0;color:#cfd8e3">${t('lvh')}</p></div><p class="note hl6" style="margin-top:12px">${t('ped')}</p><div class="ovh2" style="background:#2b3440">${pedSVG()}<p class="note" style="margin:0;color:#cfd8e3">${t('ped2')}</p></div>`;
 const ECPK=['ENG','BLEED','PRESS','ELEC','HYD','FUEL','APU','COND','DOOR','WHEEL','F/CTL','ALL'];
-const ecpH=()=>`<div class="ecp">${ECPK.map(k=>{const id=k==='F/CTL'?'FCTL':k;return `<button data-id="ecp-${id}" class="${H('ecp-'+id)?'hl':''}${st.sd===id?' on':''}">${k}</button>`}).join('')}<button data-id="ecp-CLR" class="clr${H('ecp-CLR')?' hl':''}">CLR</button><button data-id="ecp-STS" class="${H('ecp-STS')?'hl':''}${st.sd==='STS'?' on':''}">STS</button><button data-id="ecp-RCL">RCL</button><button data-id="ecp-CLR" class="clr">CLR</button></div>`;
+const ecpH=()=>window.PHOT.ecp(H,st.sd);
 const FL=[['lgL','L MLG NOT DOWNLOCKED'],['askidF','A/SKID/NWS FAULT'],['hot','HOT BRAKES (on landing)'],['nwsF','N.W. STRG FAULT'],['upLock','UPLOCK FAULT']];
 const sim=()=>{const sc=mode==='C'&&M[mi].scenes[si],need=sc&&sc.need||[];let h='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">';
  if(mode==='P'||mode==='E'){const b=(id,lab,on)=>`<button data-id="${id}" class="${on?'pri':''}" style="min-height:36px">${lab}</button>`;h+=b('sw-gnd',st.gnd?t('gnd'):t('fl'),0)+b('sw-eng',t('engs')+(st.eng?' ON':' OFF'),st.eng)+(st.gnd?'':b('sw-land',t('land'),0))}

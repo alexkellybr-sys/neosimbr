@@ -227,7 +227,7 @@ const swSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="356" height="116" rx="8" f
  return `<svg viewBox="0 0 360 120" style="width:100%;max-width:420px;display:block" role="img" aria-label="SWITCHING AIR DATA">${g}</svg>`};
 const panel=()=>`<div class="ovh2" style="background:#2b3440">${ovhSVG()}${bleedSVG()}<p class="note" style="margin:0;color:#cfd8e3">${t('wip')}</p></div><p class="note hl6" style="margin-top:12px">${t('ped')}</p><div class="ovh2" style="background:#2b3440">${swSVG()}</div>`;
 const ECPK=['ENG','BLEED','PRESS','ELEC','HYD','FUEL','APU','COND','DOOR','WHEEL','F/CTL','ALL'];
-const ecpH=()=>`<div class="ecp">${ECPK.map(k=>{const id=k==='F/CTL'?'FCTL':k;return `<button data-id="ecp-${id}" class="${H('ecp-'+id)?'hl':''}${st.sd===id?' on':''}">${k}</button>`}).join('')}<button data-id="ecp-CLR" class="clr${H('ecp-CLR')?' hl':''}">CLR</button><button data-id="ecp-STS" class="${H('ecp-STS')?'hl':''}${st.sd==='STS'?' on':''}">STS</button><button data-id="ecp-RCL">RCL</button><button data-id="ecp-CLR" class="clr">CLR</button></div>`;
+const ecpH=()=>window.PHOT.ecp(H,st.sd);
 const FL=[['wsL','L WINDSHIELD HEAT'],['pitC','CAPT PITOT HEAT'],['iceDet','ICE DETECTED'],['sevIce','SEVERE ICE DETECTED'],['wFail','WING L VALVE FAIL (no open)'],['wStuck','WING L VALVE STUCK OPEN']];
 const sim=()=>{const sc=mode==='C'&&M[mi].scenes[si],need=sc&&sc.need||[];let h='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">';
  if(mode==='P'||mode==='E'){const b=(id,lab,on)=>`<button data-id="${id}" class="${on?'pri':''}" style="min-height:36px">${lab}</button>`;h+=b('sw-gnd',st.gnd?t('gnd'):t('fl'),0)+b('sw-eng',t('engs')+(st.m1?' ON':' OFF'),st.m1)+b('sw-ice',t('icing'),st.icing)+b('sw-rain',t('rain'),st.rain)}

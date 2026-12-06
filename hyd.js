@@ -213,7 +213,7 @@ const panel=()=>{calc();const fault1=(st.p1&&st.e1&&st.f1)||st.ovhG||st.airG,fau
  let g=P.pb(H,'pb-p1',203,155,70,72,'FAULT',fault1,'OFF',!st.p1,'#fff')+P.gpb(H,'guard-rat','pb-rat',st.guard,362,112,82,96,'ON',st.rat,'#22c8ec',{red:1})+P.pb(H,'pb-be',532,150,72,80,'FAULT',faultB,'OFF',!st.be,'#fff')+P.pb(H,'pb-ptu',705,72,73,76,'FAULT',faultP,'OFF',!st.ptu,'#fff')+P.pb(H,'pb-p2',870,150,70,75,'FAULT',fault2,'OFF',!st.p2,'#fff')+P.pb(H,'pb-ye',985,125,70,70,'FAULT',st.yeOvht,'ON',st.ye,'#22c8ec');
  return P.svg('ovh_hyd.jpg',1130,244,g,'HYD',H('ovh'))+P.cap(L==='en')};
 const ECPK=['ENG','BLEED','PRESS','ELEC','HYD','FUEL','APU','COND','DOOR','WHEEL','F/CTL','ALL'];
-const ecpH=()=>`<div class="ecp">${ECPK.map(k=>`<button data-id="ecp-${k==='F/CTL'?'FCTL':k}" class="${H('ecp-'+k)?'hl':''}${st.sd===(k==='F/CTL'?'FCTL':k)?' on':''}">${k}</button>`).join('')}<button data-id="ecp-CLR" class="clr${H('ecp-CLR')?' hl':''}">CLR</button><button data-id="ecp-STS" class="${H('ecp-STS')?'hl':''}${st.sd==='STS'?' on':''}">STS</button><button data-id="ecp-RCL">RCL</button><button data-id="ecp-CLR" class="clr">CLR</button></div>`;
+const ecpH=()=>window.PHOT.ecp(H,st.sd);
 const sim=()=>{const m=M[mi],sc=mode==='C'&&m.scenes[si],need=sc&&sc.need||[];
  const b=(id,lab,on)=>`<button data-id="${id}" class="${on?'pri':''}${H(id)?' hl':''}">${lab}</button>`;
  let h=`<div class="row" style="gap:8px;margin-top:10px">`;

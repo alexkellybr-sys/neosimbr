@@ -126,7 +126,7 @@ const panel=()=>{calc();const P=window.PHOT;
  let g=P.pb(H,'pb-blow',14,24,72,70,'FAULT',st.fB,'OVRD',st.ovB,'#fff')+P.pb(H,'pb-ext',148,24,72,70,'FAULT',st.fE,'OVRD',st.ovE,'#fff')+P.pb(H,'pb-fans',346,40,70,64,'',0,'OFF',!st.fans,'#fff');
  return `<div style="max-width:640px">${P.svg('ovh_vent.jpg',534,120,g,'VENTILATION',H('ovh'))}</div>`+P.cap(L==='en')};
 const ECPK=['ENG','BLEED','PRESS','ELEC','HYD','FUEL','APU','COND','DOOR','WHEEL','F/CTL','ALL'];
-const ecpH=()=>`<div class="ecp">${ECPK.map(k=>`<button data-id="ecp-${k==='F/CTL'?'FCTL':k}" class="${H('ecp-'+k)?'hl':''}${st.sd===k?' on':''}">${k}</button>`).join('')}<button data-id="ecp-CLR" class="clr${H('ecp-CLR')?' hl':''}">CLR</button><button data-id="ecp-STS" class="${H('ecp-STS')?'hl':''}${st.sd==='STS'?' on':''}">STS</button><button data-id="ecp-RCL">RCL</button><button data-id="ecp-CLR" class="clr">CLR</button></div>`;
+const ecpH=()=>window.PHOT.ecp(H,st.sd);
 const sim=()=>{const sc=mode==='C'&&M[mi].scenes[si],need=sc&&sc.need||[];const b=(id,lab,on)=>`<button data-id="${id}" class="${on?'pri':''}${H(id)?' hl':''}">${lab}</button>`;let h='<div class="row" style="gap:8px;margin-top:10px">';
  if(mode==='P'||mode==='E')h+=b('sw-gnd',st.gnd?t('gnd'):t('fl'),0)+b('sw-hot',st.hot?t('hotT'):t('coldT'),0);
  else if(need.includes('fwd'))h+=`<button class="pri${H('fwd')?' hl':''}" data-id="fwd">${t('fwd')} ›</button>`;

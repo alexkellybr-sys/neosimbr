@@ -551,38 +551,27 @@ const knobZ=(id,cx,cy,r,deco='')=>{const ring=(a0,a1,zid)=>{const p=(a,rr)=>[cx+
  <g data-id="${id}-pull" class="sym"><path d="M${cx-r+3} ${cy} A${r-3} ${r-3} 0 0 0 ${cx+r-3} ${cy} Z" fill="${H(id+'-pull')?'#ffd21f66':'#ffffff00'}" stroke="${H(id+'-pull')?HL:'none'}" stroke-width="2"/><text x="${cx}" y="${cy+r*.55}" fill="#4a5560" font-size="${Math.max(7,r*.28)}" text-anchor="middle" ${F}>PULL</text></g></g>`};
 const DEFS=`<defs><radialGradient id="af-kn" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".7" stop-color="#cfd6dc"/><stop offset="1" stop-color="#9aa6b0"/></radialGradient><filter id="af-glow"><feGaussianBlur stdDeviation="1.5"/></filter></defs>`;
 const lcdT=(x0,y0,s,sz=26,a='start')=>`<text x="${x0}" y="${y0}" fill="${LCDc}" font-size="${sz}" font-weight="700" text-anchor="${a}" font-family="'Courier New',monospace" letter-spacing="2">${s}</text>`;
-const fcuSVG=()=>{calc();const dead=fcuDead();
+const fcuSVG=()=>{calc();const dead=fcuDead(),P=window.PHOT;
  const sv=dead?'':st.spdMan&&st.spdPre==null?'---':st.mach?'.'+String(Math.round((st.spdPre??st.spdTgt)/360*100)).padStart(2,'0'):String(Math.round(st.spdPre??st.spdTgt)).padStart(3,'0');
  const hv=dead?'':st.hdgMan&&st.hdgPre==null?'---':String(Math.round(st.hdgPre??st.hdgTgt)).padStart(3,'0');
  const vsOn=st.vm==='V/S'||st.vm==='FPA';const vv=dead?'':!vsOn?'-----':st.trkfpa||st.vm==='FPA'?((st.vsTgt<0?'-':'+')+Math.abs(st.vsTgt).toFixed(1)):((st.vsTgt<0?'-':'+')+String(Math.abs(Math.round(st.vsTgt/100))).padStart(2,'0')+'oo');
  const av=dead?'':String(st.fcuAlt).padStart(5,'0');const mngV=['CLB','DES'].includes(st.vm)||st.vmAm;
- let g=DEFS+`<rect x="2" y="2" width="816" height="246" rx="8" fill="${PG}" stroke="#2c3843" stroke-width="3"/>`+scr(16,16)+scr(804,16)+scr(16,234)+scr(804,234);
- /* LCD esquerdo: SPD / HDG */
- g+=`<rect x="34" y="18" width="300" height="62" rx="4" fill="#120d06" stroke="#05070a" stroke-width="2"/>`;
- g+=ztx(56,34,st.mach?'':'SPD',10,LCDc,'start')+ztx(86,34,st.mach?'MACH':'',10,LCDc,'start')+lcdT(50,68,sv)+(!dead&&st.spdMan?`<circle cx="${50+sv.length*17+8}" cy="58" r="6" fill="${LCDc}"/>`:'');
- g+=ztx(180,34,st.trkfpa?'':'HDG',10,LCDc,'start')+ztx(208,34,st.trkfpa?'TRK':'',10,LCDc,'start')+ztx(238,34,'LAT',10,LCDc,'start')+lcdT(176,68,hv)+(!dead&&(st.hdgMan||st.lmA==='NAV')?`<circle cx="${176+hv.length*17+8}" cy="58" r="6" fill="${LCDc}"/>`:'')+ztx(312,46,st.trkfpa?'':'HDG',10,LCDc,'end')+ztx(312,60,st.trkfpa?'TRK':'',10,LCDc,'end')+ztx(312,74,st.trkfpa?'':'V/S',10,LCDc,'end');
- /* LCD direito: ALT / V/S */
- g+=`<rect x="472" y="18" width="326" height="62" rx="4" fill="#120d06" stroke="#05070a" stroke-width="2"/>`;
- g+=ztx(488,46,st.trkfpa?'':'V/S',10,LCDc,'start')+ztx(488,60,st.trkfpa?'FPA':'',10,LCDc,'start')+ztx(560,32,'ALT',10,LCDc,'start')+`<line x1="590" y1="28" x2="604" y2="28" stroke="${LCDc}"/>`+ztx(630,32,'LVL/CH',9,LCDc)+`<line x1="656" y1="28" x2="670" y2="28" stroke="${LCDc}"/>`+ztx(700,32,st.trkfpa?'FPA':'V/S',10,LCDc)+lcdT(520,68,av)+(!dead&&mngV?`<circle cx="${520+av.length*17+8}" cy="58" r="6" fill="${LCDc}"/>`:'')+lcdT(790,68,vv,24,'end');
- /* área SPD */
- g+=rpb('spdmach',60,128)+ztx(60,158,'SPD',9.5)+ztx(60,170,'MACH',9.5);
- g+=knobZ('spd',130,135,26);
- /* área HDG */
- g+=knobZ('hdg',238,135,26,'')+`<path d="M238 122 l10 18 l-20 0 Z" fill="none" stroke="#4aa3d8" stroke-width="2" pointer-events="none"/>`;
- g+=gpb('loc',238,212,'LOC',st.lmA==='LOC'||st.lm==='LOC'||st.lm==='LOC*');
- /* área AP */
- g+=ztx(372,104,'HDG',9.5)+ztx(372,116,'TRK',9.5)+rpb('trkfpa',403,108,10)+ztx(436,104,'V/S',9.5)+ztx(436,116,'FPA',9.5);
- g+=gpb('ap1',372,152,'AP1',st.ap1)+gpb('ap2',434,152,'AP2',st.ap2)+gpb('athr',403,204,'A/THR',st.athr!=='off');
- /* área ALT */
- const inc=st.altInc===1000;g+=ztx(504,104,'100',10)+ztx(554,104,'1000',10)+`<g data-id="alt-inc" class="sym"><circle cx="530" cy="132" r="19" fill="#2c3843"/><circle cx="530" cy="132" r="15" fill="url(#af-kn)" stroke="${H('alt-inc')?HL:'#9aa6b0'}" stroke-width="${H('alt-inc')?3:1}"/><line x1="530" y1="132" x2="${530+(inc?11:-11)}" y2="${132-11}" stroke="#2c3843" stroke-width="3"/></g>`;
- g+=rpb('metric',590,118,10)+ztx(590,146,'METRIC',9.5)+ztx(590,158,'ALT',9.5);
- g+=knobZ('alt',662,138,28);g+=gpb('exped',530,206,'EXPED',st.vm.startsWith('EXP'));
- /* área V/S */
- g+=`<path d="M720 112 A32 32 0 0 1 760 112" fill="none" stroke="${LBL}" stroke-width="1.5"/>`+ztx(744,100,'UP',9.5)+ztx(744,186,'DN',9.5)+ztx(784,116,'PUSH',8.5,LBL,'start')+ztx(784,128,'TO',8.5,LBL,'start')+ztx(784,140,'LEVEL',8.5,LBL,'start')+ztx(784,152,'OFF',8.5,LBL,'start');
- g+=knobZ('vs',744,140,24);g+=gpb('appr',662,212,'APPR',st.appr);
- g+=`<line x1="346" y1="90" x2="346" y2="240" stroke="#3b4c5b" stroke-width="2"/><line x1="460" y1="90" x2="460" y2="240" stroke="#3b4c5b" stroke-width="2"/>`;
- if(dead)g+=`<rect x="2" y="2" width="816" height="246" rx="8" fill="#00000055"/>`;
- return `<svg viewBox="0 0 820 250" style="width:100%;display:block;touch-action:manipulation" role="img" aria-label="FCU" class="${H('fcu')?'hlb':''}">${g}</svg>`};
+ const C='#ffa43a',lb=(x,y,t_,a='start',fs=19)=>t_?`<text x="${x}" y="${y}" fill="${C}" font-size="${fs}" font-weight="700" text-anchor="${a}" font-family="Saira,Arial">${t_}</text>`:'',big=(x,y,t_,a='start')=>`<text x="${x}" y="${y}" fill="${C}" font-size="46" font-weight="700" text-anchor="${a}" font-family="'Courier New',monospace" letter-spacing="3" filter="url(#phglw)">${t_}</text>`,dot=(x,on)=>on?`<circle cx="${x}" cy="70" r="9" fill="${C}"/>`:'';
+ let g=`<rect x="88" y="24" width="430" height="74" rx="4" fill="#0e0905"/><rect x="538" y="24" width="440" height="74" rx="4" fill="#0e0905"/>`;
+ g+=lb(108,46,st.mach?'':'SPD')+lb(150,46,st.mach?'MACH':'')+big(104,90,sv)+dot(104+sv.length*31+14,!dead&&st.spdMan);
+ g+=lb(272,46,st.trkfpa?'':'HDG')+lb(318,46,st.trkfpa?'TRK':'')+lb(365,46,'LAT')+big(270,90,hv)+dot(270+hv.length*31+14,!dead&&(st.hdgMan||st.lmA==='NAV'));
+ g+=lb(505,60,st.trkfpa?'TRK':'HDG','end',17)+lb(505,86,st.trkfpa?'FPA':'V/S','end',17);
+ g+=lb(552,60,st.trkfpa?'':'V/S','start',17)+lb(552,86,st.trkfpa?'FPA':'','start',17)+lb(700,44,'ALT')+`<line x1="738" y1="38" x2="760" y2="38" stroke="${C}" stroke-width="2"/>`+lb(805,44,'LVL/CH','middle')+`<line x1="850" y1="38" x2="872" y2="38" stroke="${C}" stroke-width="2"/>`+lb(905,44,st.trkfpa?'FPA':'V/S','middle')+big(640,90,av)+dot(640+av.length*31+14,!dead&&mngV)+big(970,90,vv,'end');
+ const kz=(id,cx,cy,r)=>{const ring=(a0,a1)=>{const p=(a,rr)=>[cx+rr*Math.cos(a*Math.PI/180),cy+rr*Math.sin(a*Math.PI/180)];const [x1,y1]=p(a0,r+22),[x2,y2]=p(a1,r+22),[x3,y3]=p(a1,r),[x4,y4]=p(a0,r);return `M${x1} ${y1} A${r+22} ${r+22} 0 0 1 ${x2} ${y2} L${x3} ${y3} A${r} ${r} 0 0 0 ${x4} ${y4} Z`};
+  const z=(zid,d)=>`<g data-id="${zid}" class="sym"><path d="${d}" fill="${H(zid)?'#ffd21f55':'#ffffff01'}" stroke="${H(zid)?P.YH:'none'}" stroke-width="4" ${H(zid)?'class="hlp"':''}/></g>`;
+  return z(id+'-dn',ring(95,265))+z(id+'-up',ring(-85,85))+z(id+'-push',`M${cx-r} ${cy} A${r} ${r} 0 0 1 ${cx+r} ${cy} Z`)+z(id+'-pull',`M${cx-r} ${cy} A${r} ${r} 0 0 0 ${cx+r} ${cy} Z`)};
+ g+=kz('spd',145,178,42)+kz('hdg',318,178,42)+kz('alt',715,178,42)+kz('vs',930,178,42);
+ const gp=(id,x,y,on)=>`<g data-id="${id}" class="sym"><rect x="${x+16}" y="${y+10}" width="34" height="8" rx="2" fill="${on?'#3dff8b':'#1e2a22'}" ${on?'filter="url(#phglw)"':''}/><rect x="${x}" y="${y}" width="66" height="60" fill="#ffffff01"/>${P.hl(H(id),x-3,y-3,72,66)}</g>`;
+ g+=gp('loc',290,282,st.lmA==='LOC'||st.lm==='LOC'||st.lm==='LOC*')+gp('ap1',450,182,st.ap1)+gp('ap2',540,182,st.ap2)+gp('athr',495,272,st.athr!=='off')+gp('exped',679,282,st.vm.startsWith('EXP'))+gp('appr',899,282,st.appr);
+ g+=P.btn(H,'spdmach',40,148,24,0)+P.btn(H,'trkfpa',528,140,26,0)+P.btn(H,'metric',815,140,26,0);
+ const inc=st.altInc===1000;g+=`<g data-id="alt-inc" class="sym"><rect x="650" y="118" width="130" height="26" fill="#ffffff01"/>${P.hl(H('alt-inc'),650,116,130,30)}</g>`+P.chip(715,112,inc?'1000':'100');
+ if(dead)g+=`<rect width="1080" height="364" fill="#00000066"/>`;
+ return `<div class="${H('fcu')?'hlb':''}">${P.svg('gs_fcu.jpg',1080,364,g,'FCU',0,';touch-action:manipulation')}</div>`};
 const efisSVG=n=>{const R=n===2;let g=DEFS+`<rect x="2" y="2" width="416" height="236" rx="8" fill="${PG}" stroke="#2c3843" stroke-width="3"/>`+scr(16,16)+scr(404,16)+scr(16,224)+scr(404,224);
  const bx=R?300:28;g+=`<rect x="${bx}" y="20" width="92" height="48" rx="4" fill="#120d06"/>`+ztx(bx+46,32,'QFE QNH',8.5,LCDc)+lcdT(bx+46,60,st.std?'Std':'1013',20,'middle');
  g+=knobZ('baro'+n,R?346:74,108,20)+ztx(R?308:36,92,'in Hg',8.5)+ztx(R?384:112,92,'h Pa',8.5);
@@ -621,7 +610,7 @@ const panel=()=>{calc();const dead=fcuDead();
  <div class="cg"><span class="cgl">${t('disc')}</span><button data-id="disc" class="tob red${H('disc')?' hl':''}">A/THR DISC</button><span class="cgl" style="margin-top:10px">${t('to')}</span><button data-id="to" class="tob${H('to')?' hl':''}">AP DISC</button></div></div></div>`;
  return `<div class="ovh2" style="background:#2b3440;gap:8px">${fcuSVG()}<p class="note" style="margin:0;color:#cfd8e3">${L==='en'?'Knobs: left/right edge = TURN · top half = PUSH · bottom half = PULL':'Seletores: borda esquerda/direita = GIRAR · metade de cima = EMPURRAR · metade de baixo = PUXAR'}</p><div class="efr" style="grid-template-columns:1fr 1fr">${efisSVG(1)}${efisSVG(2)}</div></div><p class="note hl6" style="margin-top:12px">${t('ped')}</p>${ped}`};
 const ECPK=['ENG','BLEED','PRESS','ELEC','HYD','FUEL','APU','COND','DOOR','WHEEL','F/CTL','ALL'];
-const ecpH=()=>`<div class="ecp">${ECPK.map(k=>{const id=k==='F/CTL'?'FCTL':k;return `<button data-id="ecp-${id}" class="${H('ecp-'+id)?'hl':''}${st.sd===id?' on':''}">${k}</button>`}).join('')}<button data-id="ecp-CLR" class="clr${H('ecp-CLR')?' hl':''}">CLR</button><button data-id="ecp-STS" class="${H('ecp-STS')?'hl':''}${st.sd==='STS'?' on':''}">STS</button><button data-id="ecp-RCL">RCL</button><button data-id="ecp-CLR" class="clr">CLR</button></div>`;
+const ecpH=()=>window.PHOT.ecp(H,st.sd);
 const sim=()=>{const sc=mode==='C'&&M[mi].scenes[si],need=sc&&sc.need||[];let h='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">';
  if(mode==='P'||mode==='E'){const b=(id,lab,on)=>`<button data-id="${id}" class="${on?'pri':''}" style="min-height:36px">${lab}</button>`;h+=(st.gnd?b('sw-tko',t('tko'),0):b('sw-run',st.run?t('pause'):t('run'),st.run))+b('sw-ils',t('ils'),0)+(!st.gnd?b('sw-afl',t('afl'),0):'')}
  else if(need.includes('fwd'))h+=`<button class="pri${H('fwd')?' hl':''}" data-id="fwd">${t('fwd')} ›</button>`;

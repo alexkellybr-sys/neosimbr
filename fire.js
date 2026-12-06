@@ -225,12 +225,11 @@ const cargoSVG=()=>{const P=window.PHOT,ctOn=st.ctst&&blink;let g=P.pb(H,'smk-F'
  return `<div style="max-width:520px">${P.svg('ovh_csmoke.jpg',534,300,g,'CARGO SMOKE panel',H('csmk'))}</div>`};
 const auxSVG=()=>{const P=window.PHOT;const a=P.pb(H,'gen1',160,70,72,72,'SMOKE',st.avi,'OFF',st.gen1line,'#fff');const b=P.pb(H,'blw',14,24,72,70,'FAULT',st.avi,'OVRD',0,'#fff')+P.pb(H,'blw2',148,24,72,70,'FAULT',st.avi,'OVRD',0,'#fff');
  return `<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px"><div><p class="note" style="margin:0 0 2px">EMER ELEC PWR</p>${P.svg('ovh_emerelec.jpg',490,200,a,'EMER ELEC',0,'',"130 30 260 140")}</div><div><p class="note" style="margin:0 0 2px">VENTILATION</p>${P.svg('ovh_vent.jpg',534,120,b,'VENTILATION',0,'',"0 0 260 120")}</div></div>`};
-const startSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="516" height="166" rx="8" fill="${PG}" stroke="#2c3843" stroke-width="3"/>`+scr(14,14)+scr(504,14)+scr(14,154)+scr(504,154);
- const mst=(n,cx)=>{const on=st['m'+n],id='m'+n;return `<g data-id="${id}" class="sym">${zt(cx,26,'ENG',10)}${zt(cx,40,n,13)}${zt(cx+40,62,'ON',10)}${zt(cx+40,132,'OFF',10)}<rect x="${cx-16}" y="52" width="32" height="88" rx="6" fill="#2c3843" stroke="${H(id)?HL:'#1b232c'}" stroke-width="${H(id)?3:1.5}"/><rect x="${cx-11}" y="${on?56:96}" width="22" height="40" rx="5" fill="url(#fi-kn)" stroke="#7b8a97"/><line x1="${cx-8}" y1="${on?66:106}" x2="${cx+8}" y2="${on?66:106}" stroke="#7b8a97"/></g>`};
- const ff=(n,cx)=>{const id='ff'+n,fire=lit(n);return `<g data-id="${id}" class="sym"><rect x="${cx-26}" y="56" width="52" height="56" rx="3" fill="#16191d" stroke="${H(id)?HL:'#0d1114'}" stroke-width="${H(id)?3:2}"/>${zt(cx,78,'FIRE',11,fire?R:'#3a2626')}${zt(cx,102,'FAULT',11,'#3a3326')}</g>`};
- g+=mst(1,60)+ff(1,140)+ff(2,380)+mst(2,460);
- const cx=260,cy=92;g+=zt(cx,26,'MODE',10)+zt(cx-50,60,'CRANK',9)+zt(cx,50,'NORM',9)+zt(cx+50,60,'IGN/START',9)+`<circle cx="${cx}" cy="${cy}" r="26" fill="#2c3843"/><circle cx="${cx}" cy="${cy}" r="22" fill="url(#fi-kn)" stroke="#9aa6b0"/><rect x="${cx-5}" y="${cy-22}" width="10" height="44" rx="4" fill="#cfd6dc" stroke="#7b8a97"/>`;
- return `<svg viewBox="0 0 520 170" style="width:100%;display:block" role="img" aria-label="ENG panel">${g}</svg>`};
+const startSVG=()=>{const P=window.PHOT;let g='';
+ [[1,100],[2,275]].forEach(([n,cx])=>{g+=P.sw(H,'m'+n,cx-40,30,80,95,st['m'+n]?'ON':'OFF',{tx:cx,ty:22})});
+ [[1,48,152],[2,260,155]].forEach(([n,x,y])=>{g+=P.pb(H,'ff'+n,x,y,68,62,'FIRE',(lit(n)),'FAULT',(0),P.AMB,{topCol:'#ff3b30',fs:14})});
+ g+=P.sel(H,'mode','mode','knob_emd.png',90,85,190,185,180,['CRANK','NORM','IGN'],st.mode||'NORM',[-45,0,45],[['CRANK',130,128,62],['NORM',185,112,56],['IGN',245,128,46]],44);
+ return `<div style="max-width:420px">${P.svg('ped_eng_bg.jpg',384,276,g,'ENG start panel',0)}</div>`};
 const DY={TOGA:44,FLX:84,CL:124,IDLE:176};
 const quadSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="516" height="216" rx="10" fill="${PG}" stroke="#2c3843" stroke-width="3"/>`+scr(14,14)+scr(504,14)+scr(14,206)+scr(504,206);
  const labs=[['TOGA','TO/GA'],['FLX','FLX/MCT'],['CL','CL'],['IDLE','IDLE']];
@@ -242,7 +241,7 @@ const quadSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="516" height="216" rx="10
  return `<svg viewBox="0 0 520 220" style="width:100%;display:block;touch-action:manipulation" role="img" aria-label="Thrust levers">${g}</svg>`};
 const panel=()=>`<div class="ovh2" style="background:#2b3440">${ovhSVG()}${cargoSVG()}${auxSVG()}</div><p class="note hl6" style="margin-top:12px">${t('ped')}</p><div class="ovh2" style="background:#2b3440;gap:8px">${startSVG()}<p class="note" style="margin:0;color:#cfd8e3">${t('lev')}</p>${quadSVG()}</div><p class="note" style="margin:6px 0 0">${t('guard')}</p>`;
 const ECPK=['ENG','BLEED','PRESS','ELEC','HYD','FUEL','APU','COND','DOOR','WHEEL','F/CTL','ALL'];
-const ecpH=()=>`<div class="ecp">${ECPK.map(k=>{const id=k==='F/CTL'?'FCTL':k;return `<button data-id="ecp-${id}" class="${H('ecp-'+id)?'hl':''}${st.sd===id?' on':''}">${k}</button>`}).join('')}<button data-id="ecp-CLR" class="clr${H('ecp-CLR')?' hl':''}">CLR</button><button data-id="ecp-STS" class="${H('ecp-STS')?'hl':''}${st.sd==='STS'?' on':''}">STS</button><button data-id="ecp-RCL">RCL</button><button data-id="ecp-CLR" class="clr">CLR</button></div>`;
+const ecpH=()=>window.PHOT.ecp(H,st.sd);
 const FL=[['fire1','ENG 1 FIRE'],['fire2','ENG 2 FIRE (2 agents)'],['fireA','APU FIRE'],['smkF','FWD CARGO SMOKE'],['smkA','AFT CARGO SMOKE'],['lpA1','ENG 1 LOOP A'],['lpB1','ENG 1 LOOP B'],['lav','LAVATORY SMOKE'],['avi','AVIONICS SMOKE']];
 const sim=()=>{const sc=mode==='C'&&M[mi].scenes[si],need=sc&&sc.need||[];let h='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">';
  if(mode==='P'||mode==='E'){const b=(id,lab,on)=>`<button data-id="${id}" class="${on?'pri':''}" style="min-height:36px">${lab}</button>`;h+=b('sw-gnd',st.gnd?t('gnd'):t('fl'),0)+b('sw-apu','APU'+(st.apu?' ON':' OFF'),st.apu)}

@@ -201,7 +201,7 @@ const pedSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="696" height="116" rx="8" 
  return `<svg viewBox="0 0 700 120" style="width:100%;display:block" role="img" aria-label="Main panel lighting">${g}</svg>`};
 const panel=()=>`<div class="ovh2" style="background:#2b3440">${ovhSVG()}<p class="note" style="margin:0;color:#cfd8e3">${t('tog')}</p></div><p class="note hl6" style="margin-top:12px">${t('ped')}</p><div class="ovh2" style="background:#2b3440">${pedSVG()}</div>`;
 const ECPK=['ENG','BLEED','PRESS','ELEC','HYD','FUEL','APU','COND','DOOR','WHEEL','F/CTL','ALL'];
-const ecpH=()=>`<div class="ecp">${ECPK.map(k=>{const id=k==='F/CTL'?'FCTL':k;return `<button data-id="ecp-${id}" class="${H('ecp-'+id)?'hl':''}${st.sd===id?' on':''}">${k}</button>`}).join('')}<button data-id="ecp-CLR" class="clr">CLR</button><button data-id="ecp-STS" class="${st.sd==='STS'?' on':''}">STS</button><button data-id="ecp-RCL">RCL</button><button data-id="ecp-CLR" class="clr">CLR</button></div>`;
+const ecpH=()=>window.PHOT.ecp(H,st.sd);
 const FL=[['nav1F','NAV 1 FAIL'],['elec','—'],['cabAlt','EXCESS CAB ALT']];
 const sim=()=>{const sc=mode==='C'&&M[mi].scenes[si],need=sc&&sc.need||[];let h='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">';
  if(mode==='P'||mode==='E'){const b=(id,lab,on_)=>`<button data-id="${id}" class="${on_?'pri':''}" style="min-height:36px">${lab}</button>`;h+=b('sw-gnd',st.gnd?t('gnd'):t('fl'),0)+b('sw-gear',t('gear')+(st.lgDn?' DOWN':' UP'),st.lgDn)+b('sw-elec',(L==='en'?'Normal power ':'Energia normal ')+(st.elec?'ON':'OFF'),st.elec)}
