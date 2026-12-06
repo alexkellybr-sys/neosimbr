@@ -434,7 +434,8 @@ const stickSVG=n=>{const p=n===1?st.sp1:st.sp2,r=n===1?st.sr1:st.sr2,dis=(st.pri
 const prioLt=(side)=>{const me=side==='C',lit=me?st.prio==='F':st.prio==='C';const grn=(me&&st.prio==='C'&&st.green)||(!me&&st.prio==='F'&&st.green)||(st.dual&&blink);const id=me?'prioC':'prioF';
  return `<div class="prl${H(id)?' hlb':''}" data-id="${id}"><span style="color:${grn?G:'#2c3a2f'}">${me?'CAPT':'F/O'}</span><span style="color:${lit?R:'#3a2626'};font-size:18px">${me?'▶':'◀'}</span></div>`};
 const panel=()=>{calc();
- const ov=`<div class="ovh2"><div style="display:grid;grid-template-columns:1fr 1.35fr;gap:10px"><div class="fpn"><span class="fpt">FLT CTL</span><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center">${cpb('E1','ELAC 1')}${cpb('S1','SEC 1')}${cpb('F1','FAC 1')}</div></div><div class="fpn"><span class="fpt">FLT CTL</span><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center">${cpb('E2','ELAC 2')}${cpb('S2','SEC 2')}${cpb('S3','SEC 3')}${cpb('F2','FAC 2')}</div></div></div></div>`;
+ const P=window.PHOT,cp=(k,x,y)=>P.pb(H,'pb-'+k,x,y,68,68,'FAULT',st[k+'F']&&st[k],'OFF',!st[k],'#fff');
+ const ov=`<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">${P.svg('ovh_fltL.jpg',540,174,cp('E1',200,68)+cp('S1',302,68)+cp('F1',405,68),'FLT CTL 1',0)}${P.svg('ovh_fltR.jpg',534,170,cp('E2',78,70)+cp('S2',180,70)+cp('S3',282,70)+cp('F2',388,70),'FLT CTL 2',0)}</div>`;
  const seg=(lab,items,cur)=>`<div class="cg"><span class="cgl">${lab}</span><div class="sel vsel">${items.map(([id,l,on])=>`<button data-id="${id}" class="${on?'on':''}${H(id)?' hl':''}">${l}</button>`).join('')}</div></div>`;
  const rtv=st.rt===0?'0.0':(st.rt<0?'L ':'R ')+Math.abs(st.rt).toFixed(1);
  const ped=`<div class="ped2">

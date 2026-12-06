@@ -108,14 +108,8 @@ const zt=(x0,y0,s,sz=11,c=LBL,a='middle',w=700)=>`<text x="${x0}" y="${y0}" fill
 const DEFS=`<defs><radialGradient id="ox-kn" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".7" stop-color="#cfd6dc"/><stop offset="1" stop-color="#9aa6b0"/></radialGradient><linearGradient id="ox-box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b434c"/><stop offset="1" stop-color="#1d2329"/></linearGradient><linearGradient id="ox-red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a1010"/><stop offset=".5" stop-color="#e03a2a"/><stop offset="1" stop-color="#8a1010"/></linearGradient><pattern id="ox-gd" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" fill="#c22"/><rect x="5" width="5" height="10" fill="#e8e8e8"/></pattern></defs>`;
 const flowing=()=>st.flowC||st.flow||(st.maskOut&&st.crew);
 /* painel OXYGEN (overhead) */
-const ovhSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="696" height="146" rx="8" fill="${PG}" stroke="${H('p-oxy')?HL:'#2c3843'}" stroke-width="${H('p-oxy')?4:3}"/>`+scr(12,12)+scr(688,12)+scr(12,138)+scr(688,138)+zt(350,24,'OXYGEN',10);
- const pb=(id,cx,l1,up,uc,lo,lc,guard)=>`<g data-id="${id}" class="sym">${zt(cx,48,l1,8.5)}<rect x="${cx-27}" y="56" width="54" height="50" rx="3" fill="#16191d" stroke="${H(id)?HL:'#0d1114'}" stroke-width="${H(id)?3:1.5}"/><rect x="${cx-21}" y="61" width="42" height="18" fill="#0d1013"/><rect x="${cx-21}" y="83" width="42" height="18" fill="#0d1013"/>${zt(cx,74,up,8.5,uc)}${zt(cx,96,lo,8.5,lc)}${guard?`<path d="M${cx-31} 54 h62 v-6 h-62 Z" fill="url(#ox-gd)" stroke="#600"/><path d="M${cx-31} 108 h62" stroke="#c22" stroke-width="3"/>`:''}</g>`;
- g+=pb('o-hal',120,'HIGH ALT LANDING','','#3a3f47',st.hal?'ON':'',CY)+zt(120,124,'(OPT)',7,'#dfe6ec');
- g+=pb('o-mask',270,'MASK MAN ON','','#3a3f47','','#3a3f47',1)+zt(270,124,'AUTO',8,'#dfe6ec');
- g+=`<g data-id="o-sys" class="sym">${zt(420,48,'PASSENGER',8.5)}<rect x="393" y="56" width="54" height="30" rx="3" fill="#16191d" stroke="${H('o-sys')?HL:'#0d1114'}" stroke-width="${H('o-sys')?3:1.5}"/><rect x="399" y="61" width="42" height="20" fill="#0d1013"/>${zt(420,75,'SYS ON',8.5,st.paxOn?W:'#3a3f47')}</g>`;
- g+=pb('o-crew',570,'CREW SUPPLY','','#3a3f47',st.crew?'':'OFF',W);
- return `<svg viewBox="0 0 700 150" style="width:100%;display:block" role="img" aria-label="OXYGEN">${g}</svg>`};
-/* caixa da máscara (console lateral) — desenho NEOSIMBR */
+const ovhSVG=()=>{const P=window.PHOT;let g=P.pb(H,'o-hal',112,655,83,80,'',0,'ON',st.hal,CY)+P.zone(H,'o-mask',216,628,92,116)+P.pb(H,'o-sys',350,655,68,67,'SYS ON',st.paxOn,'',0,'#fff',{topCol:'#fff'})+P.pb(H,'o-crew',460,645,70,70,'',0,'OFF',!st.crew,'#fff');
+ return P.svg('ovh_left.jpg',570,976,g,'OXYGEN',H('p-oxy'),'',"80 590 480 170")};
 const boxSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="696" height="326" rx="10" fill="#4a5864" stroke="${H('p-box')?HL:'#2c3843'}" stroke-width="${H('p-box')?4:3}"/>`+zt(350,22,L==='en'?'CREW OXYGEN MASK — STOWAGE BOX (side console)':'MÁSCARA DE OXIGÊNIO DO PILOTO — CAIXA (console lateral)',9,'#e3e9ee');
  /* caixa */
  g+=`<path d="M120 150 H580 L560 300 H140 Z" fill="url(#ox-box)" stroke="#11161b" stroke-width="2"/><path d="M120 150 H580" stroke="#5b6670" stroke-width="3"/>`;

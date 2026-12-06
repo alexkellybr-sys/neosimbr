@@ -6,7 +6,7 @@ window.PHOT=(function(){
  const lit=(x,y,w,h,txt,col,fs)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#101317"/><text x="${x+w/2}" y="${y+h/2+fs*0.36}" fill="${col}" font-size="${fs}" font-weight="800" text-anchor="middle" filter="url(#phglw)" ${F}>${txt}</text>`;
  /* botão iluminado: metade de cima (FAULT etc.) e metade de baixo (OFF/ON etc.) */
  function pb(H,id,x,y,w,h,top,topOn,bot,botOn,botCol,o={}){const ix=x+w*0.1,iw=w*0.8,iy=y+h*0.12,ih=h*0.76,hh=ih/2,fs=o.fs||Math.max(10,Math.min(17,iw/3.4));let g='';
-  if(topOn)g+=lit(ix,iy,iw,hh,top,o.topCol||AMB,top.length>5?fs*0.85:fs);else if(o.dimTop)g+=`<rect x="${ix}" y="${iy}" width="${iw}" height="${hh}" fill="#101317"/><text x="${ix+iw/2}" y="${iy+hh/2+fs*0.3}" fill="#3a3f47" font-size="${fs*0.85}" font-weight="800" text-anchor="middle" ${F}>${top}</text>`;
+  if(topOn)g+=(o.blinkTop?'<g class="blk">':'')+lit(ix,iy,iw,hh,top,o.topCol||AMB,top.length>5?fs*0.85:fs)+(o.blinkTop?'</g>':'');else if(o.dimTop)g+=`<rect x="${ix}" y="${iy}" width="${iw}" height="${hh}" fill="#101317"/><text x="${ix+iw/2}" y="${iy+hh/2+fs*0.3}" fill="#3a3f47" font-size="${fs*0.85}" font-weight="800" text-anchor="middle" ${F}>${top}</text>`;
   if(botOn)g+=lit(ix,iy+hh,iw,hh,bot,botCol||'#fff',bot.length>5?fs*0.8:fs);
   return `<g data-id="${id}" class="sym">${g}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#ffffff01"/>${hl(H(id)||(o.alt&&H(o.alt)),x-3,y-3,w+6,h+6)}</g>`}
  /* botão com guarda: fechado = foto; aberto = face do botão + guarda levantada */
@@ -52,5 +52,7 @@ window.PHOT=(function(){
 
  /* chave de alavanca com várias posições: etiquetas clicáveis ao lado (id = chave-POSIÇÃO) */
  function tog(H,key,cur,pos,x,y,labs,o={}){const lw=o.w||48,lh=17;let g='';pos.forEach((p,i)=>{const id=key+'-'+p,yy=y+i*(lh+2),on=cur===p;g+=`<g data-id="${id}" class="sym"><rect x="${x}" y="${yy}" width="${lw}" height="${lh}" rx="3" fill="${on?'#0a1c3a':'#0a1c3a99'}" stroke="${H(id)?YH:on?'#7CFC9A':'#ffffff40'}" stroke-width="${H(id)?3:on?2:1}" ${H(id)?'class="hlp"':''}/><text x="${x+lw/2}" y="${yy+12.5}" fill="${on?'#7CFC9A':'#cfd8df'}" font-size="11" font-weight="${on?800:600}" text-anchor="middle" ${F}>${(labs||pos)[i]}</text></g>`});return g}
- return {tog,loc,still,pb,gpb,knob,sel,sw,zone,lcd,lamp,svg,cap,hl,YH,AMB};
+ const btn=(H,id,cx,cy,r,on)=>`<g data-id="${id}" class="sym"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${on?'#ffffff66':'#ffffff01'}"/>${H(id)?`<circle class="hlp" cx="${cx}" cy="${cy}" r="${r+4}" fill="#ffd21f22" stroke="${YH}" stroke-width="5" pointer-events="none"/>`:''}</g>`;
+ const chip=(x,y,txt,col)=>`<rect x="${x-Math.max(24,txt.length*5)}" y="${y-13}" width="${Math.max(48,txt.length*10)}" height="19" rx="4" fill="#0a1c3ae6" stroke="${col||'#7CFC9A'}" stroke-width="1.5"/><text x="${x}" y="${y+1}" fill="${col||'#7CFC9A'}" font-size="12.5" font-weight="800" text-anchor="middle" ${F}>${txt}</text>`;
+ return {btn,chip,tog,loc,still,pb,gpb,knob,sel,sw,zone,lcd,lamp,svg,cap,hl,YH,AMB};
 })();

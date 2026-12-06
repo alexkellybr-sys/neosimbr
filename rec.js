@@ -82,9 +82,8 @@ const scr=(x0,y0)=>`<circle cx="${x0}" cy="${y0}" r="4" fill="#8796a3" stroke="#
 const zt=(x0,y0,s,sz=11,c=LBL,a='middle',w=700)=>`<text x="${x0}" y="${y0}" fill="${c}" font-size="${sz}" font-weight="${w}" text-anchor="${a}" ${F} pointer-events="none">${s}</text>`;
 const DEFS=`<defs><linearGradient id="rc-key" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f35"/><stop offset="1" stop-color="#121519"/></linearGradient><linearGradient id="rc-or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a2a"/><stop offset="1" stop-color="#d65a00"/></linearGradient></defs>`;
 const pb=(id,cx,cy,l1,lo,lc,guard)=>`<g data-id="${id}" class="sym">${zt(cx,cy-32,l1,8.5)}<rect x="${cx-27}" y="${cy-24}" width="54" height="50" rx="3" fill="#16191d" stroke="${H(id)?HL:'#0d1114'}" stroke-width="${H(id)?3:1.5}"/><rect x="${cx-21}" y="${cy-19}" width="42" height="18" fill="#0d1013"/><rect x="${cx-21}" y="${cy+3}" width="42" height="18" fill="#0d1013"/>${zt(cx,cy+16,lo,8.5,lc)}${guard?`<path d="M${cx-30} ${cy-24} h60 v-5 h-60 Z" fill="#c22"/>`:''}</g>`;
-const ovhSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="696" height="136" rx="8" fill="${PG}" stroke="${H('p-rcdr')?HL:'#2c3843'}" stroke-width="${H('p-rcdr')?4:3}"/>`+scr(12,12)+scr(688,12)+scr(12,128)+scr(688,128)+zt(350,24,'RCDR',10);
- g+=pb('r-gnd',200,82,'GND CTL',st.gnd?'ON':'',CY)+pb('r-erase',350,82,'CVR ERASE','',W,1)+pb('r-test',500,82,'CVR TEST',st.cvrT?'♪':'',G);
- return `<svg viewBox="0 0 700 140" style="width:100%;display:block" role="img" aria-label="RCDR">${g}</svg>`};
+const ovhSVG=()=>{const P=window.PHOT;let g=P.pb(H,'r-gnd',225,518,68,66,'',0,'ON',st.gnd,CY)+P.btn(H,'r-erase',372,540,30,0)+P.btn(H,'r-test',480,525,30,st.cvrT)+(st.cvrT?P.chip(480,575,'TEST ♪','#7CFC9A'):'');
+ return P.svg('ovh_left.jpg',570,976,g,'RCDR',H('p-rcdr'),'',"180 470 360 130")};
 const pedSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="696" height="236" rx="8" fill="${PG}" stroke="#2c3843" stroke-width="3"/>`+scr(12,12)+scr(688,12)+scr(12,228)+scr(688,228);
  g+=`<g data-id="r-event" class="sym">${zt(120,40,'DFDR',9)}<rect x="90" y="50" width="60" height="44" rx="4" fill="url(#rc-key)" stroke="${H('r-event')?HL:'#07090b'}" stroke-width="${H('r-event')?3:1.5}"/>${zt(120,77,'EVENT',10)}</g>`;
  g+=`<g data-id="r-aids" class="sym">${zt(120,130,'AIDS',9)}<rect x="90" y="140" width="60" height="44" rx="4" fill="url(#rc-key)" stroke="${H('r-aids')?HL:'#07090b'}" stroke-width="${H('r-aids')?3:1.5}"/>${zt(120,167,'PRINT',10)}</g>`;
@@ -119,7 +118,7 @@ const tailSVG=()=>{let g=`<rect width="700" height="320" rx="12" fill="#9fc3e6"/
  g+=`<rect x="80" y="246" width="250" height="60" rx="8" fill="url(#rc-or)" stroke="#7a3400"/>`+tx(205,270,'FLIGHT RECORDER','#1a0a00',14,'middle','font-weight="800"')+tx(205,290,'DO NOT OPEN','#1a0a00',12,'middle','font-weight="700"')+`<rect x="330" y="262" width="40" height="26" rx="6" fill="#2b2f33"/>`+tx(350,302,'ULB','#0a1c3a',11);
  g+=tx(420,280,L==='en'?'ULB: underwater beacon (~30 days)':'ULB: sinalizador subaquático (~30 dias)','#0a1c3a',12,'start');
  return `<svg viewBox="0 0 700 320" style="width:100%;display:block">${g}</svg>`};
-const locSVG=()=>window.PHOT.loc(['rcdr'],L==='en');
+const locSVG=()=>window.PHOT.loc(['ovh','ped'],L==='en',{ck:1,names:{ovh:'OVERHEAD: RCDR',ped:'PEDESTAL: DFDR EVENT · PRINTER'}});
 const FL=[['dfdrF','DFDR FAULT'],['cvrF','CVR FAULT']];
 const sim=()=>{const sc=mode==='C'&&M[mi].scenes[si],need=sc&&sc.need||[];let h='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">';
  if(mode==='P'||mode==='E'){h+=`<button data-id="sw-eng" style="min-height:36px">${L==='en'?'Engines ':'Motores '}${st.eng?'ON':'OFF'}</button><button data-id="sw-t" style="min-height:36px">${L==='en'?'+5 min':'Avançar 5 min'}</button><button data-id="sw-pk" style="min-height:36px">PARK BRK ${st.pk?'ON':'OFF'}</button>`}
