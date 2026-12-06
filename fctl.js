@@ -464,7 +464,7 @@ const hush=()=>{try{window.speechSynthesis&&window.speechSynthesis.cancel()}catc
 let AC=null,crcT=null,sndOn=true,lastAlert='';
 const ac=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
 const chime=(f=1060,dur=.9,vol=.22)=>{const c=ac();if(!c||!sndOn)return;if(c.state!=='running'){c.resume().then(()=>chime(f,dur,vol)).catch(()=>{});return}const t0=c.currentTime+.02,g=c.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.01);g.gain.exponentialRampToValueAtTime(.001,t0+dur);g.connect(c.destination);[[f,1],[f*2.01,.35],[f*2.98,.15]].forEach(([fr,a])=>{const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.value=fr;og.gain.value=a;o.connect(og);og.connect(g);o.start(t0);o.stop(t0+dur+.05)})};
-const single=()=>chime(1060,1.1,.25);const crcStart=()=>{crcStop();if(!sndOn)return;const k=()=>chime(1250,.32,.2);k();crcT=setInterval(k,380)};const crcStop=()=>{if(crcT){clearInterval(crcT);crcT=null}};
+const single=()=>chime(1060,1.1,.25);const crcStart=()=>{crcStop();if(!sndOn)return;if(window.NEO_SND){NEO_SND.wav('master_warning',1);crcT=1;return}const k=()=>chime(1250,.32,.2);k();crcT=setInterval(k,380)};const crcStop=()=>{if(crcT){clearInterval(crcT);crcT=null}window.NEO_SND&&NEO_SND.wavStop('master_warning')};
 const alertCheck=()=>{const top=st.ewd&&st.ewd.find(l=>!l.memo);const key=top?top.tx:'';if(key===lastAlert)return;lastAlert=key;if(!top||top.l1||['W','C','G'].includes(top.c)){crcStop();st.mw=0;st.mc=0;return}if(st.ewd.some(l=>l.c==='R')){st.mw=1;st.mc=0;crcStart()}else{crcStop();st.mw=0;st.mc=1;single()}};
 const deriveEwd=()=>{calc();const B=[],S=[];
  ['E1','E2'].forEach(k=>{if(st[k+'F']&&st.elac){const n=k[1];const l=[{c:'A',tx:'F/CTL ELAC '+n+' FAULT'}];if(st[k])l.push({c:'C',tx:'-ELAC '+n+'.........OFF THEN ON'},{c:'W',tx:'  .IF UNSUCCESSFUL :'},{c:'C',tx:'-ELAC '+n+'....................OFF'});B.push(l);S.push({c:'A',tx:'INOP SYS: ELAC '+n})}});
@@ -489,7 +489,7 @@ const enter=(i,say=true)=>{const m=M[mi];const prev=st;si=Math.max(0,Math.min(m.
  alertCheck();render();if(say&&autoSay)speak(x(sc.t)+(sc.say2?'. '+sc.say2:''))};
 const showInfo=(k,i)=>{info=k;infoSt=i;vw='E';st=Object.assign(mk(),INFO[k][1][i][1]);hl=[k];calc();render()};
 let sprT=null;
-const apSnd=()=>{if(!sndOn)return;[0,220,440].forEach(d=>setTimeout(()=>chime(1500,.18,.18),d))};
+const apSnd=()=>{if(!sndOn)return;if(window.NEO_SND)return NEO_SND.wav('ap_disc');[0,220,440].forEach(d=>setTimeout(()=>chime(1500,.18,.18),d))};
 const confFor=n=>n===0?'0':n===1?((st.gnd||st.flapL>1)?'1+F':'1'):['','','2','3','FULL'][n];
 const act=id=>{
  if(mode==='C'){const sc=M[mi].scenes[si];if(sc.need){const want=sc.need[needIdx];const okk=sc.any?sc.need.includes(id):id===want;

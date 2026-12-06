@@ -31,5 +31,7 @@ window.NEO_SND=(function(){
   dingdong(){const c=AC(),p=P.dingdong,dst=out(1);bell(c.currentTime+0.02,p.f1,0.9,p.vol,dst);bell(c.currentTime+0.55,p.f2,1.2,p.vol,dst)}
  };
  function stop(k){const ks=k?[k]:Object.keys(loops);ks.forEach(x=>{clearInterval(loops[x]);delete loops[x]});if(!k||k==='cricket'){clearInterval(loops.stallv);delete loops.stallv;try{speechSynthesis.cancel()}catch(e){}}}
- return {P,play:(k)=>S[k]&&S[k](),stop,ac:AC};
+ /* sons reais enviados pelo Alex (arquivos em snd/) */
+ const W={};const wav=(n,loop)=>{try{let a=W[n];if(!a){a=W[n]=new Audio('snd/'+n+'.mp3');a.preload='auto'}a.loop=!!loop;a.currentTime=0;a.play().catch(()=>{})}catch(e){}};const wavStop=n=>{const a=W[n];if(a){a.pause();a.currentTime=0}};
+ return {wav,wavStop,P,play:(k)=>S[k]&&S[k](),stop,ac:AC};
 })();

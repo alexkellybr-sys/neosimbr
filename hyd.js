@@ -242,7 +242,7 @@ const chime=(f=1060,dur=.9,vol=.22)=>{const c=ac();if(!c||!sndOn)return;if(c.sta
  [[f,1],[f*2.01,.35],[f*2.98,.15]].forEach(([fr,a])=>{const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.value=fr;og.gain.value=a;o.connect(og);og.connect(g);o.start(t0);o.stop(t0+dur+.05)})};
 const single=()=>chime(1060,1.1,.25);
 const crcStart=()=>{crcStop();if(!sndOn)return;const tick=()=>chime(1250,.32,.2);tick();crcT=setInterval(tick,380)};
-const crcStop=()=>{if(crcT){clearInterval(crcT);crcT=null}};
+const crcStop=()=>{if(crcT){clearInterval(crcT);crcT=null}window.NEO_SND&&NEO_SND.wavStop('master_warning')};
 let lastAlert='';
 const alertCheck=()=>{const top=st.ewd&&st.ewd[0];const key=top?top.tx:'';if(key===lastAlert)return;lastAlert=key;
  if(!top||top.c==='W'||top.c==='C'||top.c==='G'){crcStop();st.mw=0;st.mc=0;return}

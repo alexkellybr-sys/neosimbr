@@ -619,7 +619,7 @@ const hush=()=>{try{window.speechSynthesis&&window.speechSynthesis.cancel()}catc
 let AC=null,crcT=null,sndOn=true,lastAlert='';
 const ac=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
 const chime=(f=1060,dur=.9,vol=.22)=>{const c=ac();if(!c||!sndOn)return;if(c.state!=='running'){c.resume().then(()=>chime(f,dur,vol)).catch(()=>{});return}const t0=c.currentTime+.02,g=c.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.01);g.gain.exponentialRampToValueAtTime(.001,t0+dur);g.connect(c.destination);[[f,1],[f*2.01,.35],[f*2.98,.15]].forEach(([fr,a])=>{const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.value=fr;og.gain.value=a;o.connect(og);og.connect(g);o.start(t0);o.stop(t0+dur+.05)})};
-const single=()=>chime(1060,1.1,.25);const crcStart=()=>{crcStop();if(!sndOn)return;const k=()=>chime(1250,.32,.2);k();crcT=setInterval(k,380)};const crcStop=()=>{if(crcT){clearInterval(crcT);crcT=null}};
+const single=()=>chime(1060,1.1,.25);const crcStart=()=>{crcStop();if(!sndOn)return;if(window.NEO_SND){NEO_SND.wav('master_warning',1);crcT=1;return}const k=()=>chime(1250,.32,.2);k();crcT=setInterval(k,380)};const crcStop=()=>{if(crcT){clearInterval(crcT);crcT=null}window.NEO_SND&&NEO_SND.wavStop('master_warning')};
 const alertCheck=()=>{const top=st.ewd&&st.ewd.find(l=>!l.memo);const key=top?top.tx:'';if(key===lastAlert)return;lastAlert=key;if(!top||top.l1||['W','C','G'].includes(top.c)){crcStop();st.mw=0;st.mc=0;return}if(st.ewd.some(l=>l.c==='R')){st.mw=1;st.mc=0;crcStart()}else{crcStop();st.mw=0;st.mc=1;single()}};
 const deriveEwd=()=>{calc();const B=[],S=[];
  if(st.fmgc1F&&!st.clr.includes('AUTO FLT AP OFF')){}
@@ -637,7 +637,7 @@ const enter=(i,say=true)=>{const m=M[mi];const prev=st;si=Math.max(0,Math.min(m.
  alertCheck();render();if(say&&autoSay)speak(x(sc.t)+(sc.say2?'. '+sc.say2:''))};
 const showInfo=(k,i)=>{info=k;infoSt=i;vw='E';st=Object.assign(mk(),INFO[k][1][i][1]);hl=[k];calc();render()};
 let sprT=null;
-const apSnd=()=>{if(!sndOn)return;[0,220,440].forEach(d=>setTimeout(()=>chime(1500,.18,.18),d))};
+const apSnd=()=>{if(!sndOn)return;if(window.NEO_SND)return NEO_SND.wav('ap_disc');[0,220,440].forEach(d=>setTimeout(()=>chime(1500,.18,.18),d))};
 const apDisc=()=>{if(st.ap1||st.ap2){st.ap1=0;st.ap2=0;st.apOff=18;st.mw=2;apSnd();if(st.cap&&st.cap.startsWith('CAT 3'))st.cap='CAT 1'}else if(st.apOff){st.apOff=0;st.mw=0}};
 const athrDisc=()=>{if(st.athr!=='off'){st.athr='off';st.thrM='';st.athrOff=18;st.mc=2;single();st.lk=0;st.afl=0}else if(st.athrOff){st.athrOff=0;st.mc=0}};
 const basic=()=>{if(!st.vm){st.vm=st.trkfpa?'FPA':'V/S';st.vsTgt=st.trkfpa?0:Math.round(st.vs/100)*100}if(!st.lm){st.lm=st.trkfpa?'TRACK':'HDG';st.hdgTgt=Math.round(st.hdg);st.hdgMan=0}};
