@@ -25,12 +25,12 @@ window.PHOT=(function(){
  function sw(H,id,x,y,w,h,txt,o={}){const tx=o.tx!=null?o.tx:x+w/2,ty=o.ty!=null?o.ty:y+h+16;
   return `<g data-id="${id}" class="sym"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#ffffff01"/>${txt?`<rect x="${tx-Math.max(26,txt.length*5.4)}" y="${ty-13}" width="${Math.max(52,txt.length*10.8)}" height="19" rx="4" fill="#0a1c3ae6" stroke="${o.col||'#7CFC9A'}" stroke-width="1.5"/><text x="${tx}" y="${ty+1}" fill="${o.col||'#7CFC9A'}" font-size="12.5" font-weight="800" text-anchor="middle" ${F}>${txt}</text>`:''}${hl(H(id)||(o.alt&&H(o.alt)),x-3,y-3,w+6,h+6)}</g>`}
  /* área só de destaque/clique (sem etiqueta) */
- const zone=(H,id,x,y,w,h,o={})=>`<g ${o.noclick?'':`data-id="${id}" class="sym"`}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#ffffff01"/>${hl(H(id),x-3,y-3,w+6,h+6)}</g>`;
+ const zone=(H,id,x,y,w,h,o={})=>`<g ${o.noclick?'pointer-events="none"':`data-id="${id}" class="sym"`}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${o.noclick?'none':'#ffffff01'}"/>${hl(H(id),x-3,y-3,w+6,h+6)}</g>`;
  /* display de 7 segmentos (ex.: BAT 28.0 V) */
  const lcd=(x,y,w,h,txt,col)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#0b0d0e"/><text x="${x+w-6}" y="${y+h*0.76}" fill="${col||'#f3ead2'}" font-size="${h*0.62}" font-weight="700" text-anchor="end" font-family="Consolas,monospace" filter="url(#phglw)">${txt}</text>`;
  /* luz isolada (ex.: AVAIL, FIRE) */
  const lamp=(x,y,w,h,txt,col,fs)=>lit(x,y,w,h,txt,col,fs||14);
- const svg=(bg,w,h,inner,label,hlAll,extra)=>`<svg viewBox="0 0 ${w} ${h}" style="width:100%;display:block;border-radius:10px;${hlAll?'outline:4px solid '+YH+';outline-offset:2px':''}${extra||''}" role="img" aria-label="${label}">${GLW}<image href="img/${bg}" width="${w}" height="${h}"/>${inner}</svg>`;
+ const svg=(bg,w,h,inner,label,hlAll,extra,vb)=>`<svg viewBox="${vb||'0 0 '+w+' '+h}" style="width:100%;display:block;border-radius:10px;${hlAll?'outline:4px solid '+YH+';outline-offset:2px':''}${extra||''}" role="img" aria-label="${label}">${GLW}<image href="img/${bg}" width="${w}" height="${h}"/>${inner}</svg>`;
  const cap=(en)=>`<p class="note" style="margin:4px 0 0">${en?'Photo: NEOSIMBR simulator. Click buttons and switches on the photo.':'Foto: simulador NEOSIMBR. Clique nos botões e chaves da foto.'}</p>`;
  /* sprites fixos (sem clique) */
  const still=(img,x0,y0,S,ang,cx,cy)=>`<image href="img/${img}" x="${x0}" y="${y0}" width="${S}" height="${S}" ${ang?`transform="rotate(${ang} ${cx} ${cy})"`:''} pointer-events="none"/>`;
@@ -49,5 +49,8 @@ window.PHOT=(function(){
    keys.forEach((k,i)=>{const z=OZ[k];if(!z)return;const [x,y,w,h,n]=z;const left=x+w/2<900,lx=left?325:1520,ly=Math.min(1040,Math.max(60,y+h/2+(i%2?50:0)));
     g+=`<rect class="hlp" x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#ffd21f33" stroke="${YH}" stroke-width="8"/><line x1="${left?x:x+w}" y1="${y+h/2}" x2="${lx}" y2="${ly}" stroke="${YH}" stroke-width="5"/><text x="${lx+(left?-8:8)}" y="${ly+14}" fill="${YH}" font-size="34" font-weight="800" text-anchor="${left?'end':'start'}" stroke="#000" stroke-width="6" paint-order="stroke" ${F}>${(o.names&&o.names[k])||n}</text>`})}
   return `<svg viewBox="0 0 1920 1080" style="width:100%;display:block;border-radius:12px;background:#000" role="img" aria-label="${ck?'Cockpit':'Overhead'}"><image href="img/${ck?'ck_full.jpg':'ovh_full.jpg'}" width="1920" height="1080"/>${g}</svg><p class="note" style="margin:6px 0 0">${en?(ck?'Cockpit':'Overhead')+' — NEOSIMBR simulator photo. Yellow: where the panel is.':(ck?'Cockpit':'Overhead')+' — foto do simulador NEOSIMBR. Em amarelo: onde fica o painel.'}</p>`}
- return {loc,still,pb,gpb,knob,sel,sw,zone,lcd,lamp,svg,cap,hl,YH,AMB};
+
+ /* chave de alavanca com várias posições: etiquetas clicáveis ao lado (id = chave-POSIÇÃO) */
+ function tog(H,key,cur,pos,x,y,labs,o={}){const lw=o.w||48,lh=17;let g='';pos.forEach((p,i)=>{const id=key+'-'+p,yy=y+i*(lh+2),on=cur===p;g+=`<g data-id="${id}" class="sym"><rect x="${x}" y="${yy}" width="${lw}" height="${lh}" rx="3" fill="${on?'#0a1c3a':'#0a1c3a99'}" stroke="${H(id)?YH:on?'#7CFC9A':'#ffffff40'}" stroke-width="${H(id)?3:on?2:1}" ${H(id)?'class="hlp"':''}/><text x="${x+lw/2}" y="${yy+12.5}" fill="${on?'#7CFC9A':'#cfd8df'}" font-size="11" font-weight="${on?800:600}" text-anchor="middle" ${F}>${(labs||pos)[i]}</text></g>`});return g}
+ return {tog,loc,still,pb,gpb,knob,sel,sw,zone,lcd,lamp,svg,cap,hl,YH,AMB};
 })();

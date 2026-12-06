@@ -186,21 +186,16 @@ const tg=(key,cx,cy,lab,pos,labs)=>{const cur=st[key],n=pos.length,ys=pos.map((p
  pos.forEach((p,i)=>{const id=key+'-'+p,y=ys[i];s+=`<g data-id="${id}" class="sym"><rect x="${cx+9}" y="${y-8}" width="40" height="15" rx="3" fill="${H(id)?'#ffd21f55':'#ffffff00'}" stroke="${H(id)?HL:'none'}" stroke-width="1.5"/>${zt(cx+12,y+4,(labs||pos)[i],8.5,cur===p?'#ffffff':'#c9d2da','start',cur===p?800:600)}</g>`});
  s+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${iy}" stroke="#d9dfe4" stroke-width="5"/><circle cx="${cx}" cy="${iy}" r="6.5" fill="url(#lt-kn)" stroke="#7b8a97"/>`;return s};
 const knob=(id,cx,cy,lab,v)=>{const a=-130+v/100*260;return `<g data-id="${id}" class="sym">${lab.split('|').map((l,i,a)=>zt(cx,cy-28-(a.length-1-i)*10,l,8.5)).join('')}<circle cx="${cx}" cy="${cy}" r="22" fill="#ffffff00"/><circle cx="${cx}" cy="${cy}" r="17" fill="#2c3843" stroke="${H(id)?HL:'#1b232c'}" stroke-width="${H(id)?3:1.5}"/><circle cx="${cx}" cy="${cy}" r="13" fill="url(#lt-kn)"/><line x1="${cx}" y1="${cy}" x2="${cx+12*Math.sin(a*Math.PI/180)}" y2="${cy-12*Math.cos(a*Math.PI/180)}" stroke="#2c3843" stroke-width="3"/>${zt(cx-20,cy+30,'OFF',7.5,LBL,'middle',600)}${zt(cx+20,cy+30,'BRT',7.5,LBL,'middle',600)}</g>`};
-const ovhSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="696" height="226" rx="8" fill="${PG}" stroke="#2c3843" stroke-width="3"/>`+scr(12,12)+scr(688,12)+scr(12,218)+scr(688,218);
- /* EXT LT */
- g+=`<rect x="10" y="22" width="300" height="196" rx="6" fill="none" stroke="${H('p-ext')?HL:'#46596a'}" stroke-width="${H('p-ext')?3:1.5}"/>`+zt(160,36,'EXT LT',10.5);
- g+=tg('strobe',36,80,'STROBE',['ON','AUTO','OFF'])+tg('beacon',100,80,'BEACON',['ON','OFF'])+tg('wing',170,80,'WING',['ON','OFF'])+tg('nav',240,80,'NAV & LOGO',['2','1','OFF']);
- g+=tg('rwy',36,170,'RWY|TURN OFF',['ON','OFF'])+tg('landL',100,170,'LAND L',['ON','OFF','RETRACT'],['ON','OFF','RETR'])+tg('landR',170,170,'LAND R',['ON','OFF','RETRACT'],['ON','OFF','RETR'])+tg('nose',240,170,'NOSE',['TO','TAXI','OFF'],['T.O','TAXI','OFF']);
- /* APU (só referência) */
- g+=`<rect x="318" y="22" width="70" height="196" rx="6" fill="none" stroke="#46596a" stroke-width="1.5"/>`+zt(353,36,'APU',10.5)+`<rect x="334" y="60" width="38" height="34" rx="3" fill="#16191d"/>${zt(353,54,'MASTER SW',7.5)}<rect x="334" y="140" width="38" height="34" rx="3" fill="#16191d"/>${zt(353,134,'START',7.5)}`+zt(353,206,L==='en'?'(see APU)':'(veja APU)',7.5,'#cfd8df',600);
- /* INT LT */
- g+=`<rect x="396" y="22" width="292" height="96" rx="6" fill="none" stroke="#46596a" stroke-width="1.5"/>`+zt(542,33,'INT LT',10.5);
- g+=knob('k-ovhd',432,82,'OVHD|INTEG LT',st.ovhd)+tg('compass',494,86,'ICE IND &|STBY COMPASS',['ON','OFF'])+tg('dome',560,86,'DOME',['BRT','DIM','OFF'])+tg('ann',624,86,'ANN LT',['TEST','BRT','DIM']);
- /* SIGNS */
- g+=`<rect x="396" y="124" width="292" height="94" rx="6" fill="none" stroke="#46596a" stroke-width="1.5"/>`+zt(542,138,'SIGNS',10.5);
- g+=tg('seat',426,180,'SEAT BELTS',['ON','OFF'])+tg('nos',500,180,'NO SMOKING',['ON','AUTO','OFF'])+tg('emer',590,180,'EMER EXIT LT',['ON','ARM','OFF']);
- const off=st.emer==='OFF'||st.ann==='TEST';g+=`<rect x="644" y="150" width="34" height="22" rx="3" fill="#16191d"/>`+zt(661,165,'OFF',9,off?A:'#3a3326');
- return `<svg viewBox="0 0 700 230" style="width:100%;display:block" role="img" aria-label="EXT LT, INT LT, SIGNS">${g}</svg>`};
+const ovhSVG=()=>{const P=window.PHOT;let g='';
+ const T=(k,x,y,pos,labs)=>P.tog(H,k,st[k],pos,x,y,labs,{w:46});
+ g+=T('strobe',112,40,['ON','AUTO','OFF'])+T('beacon',205,40,['ON','OFF'])+T('wing',310,40,['ON','OFF'])+T('nav',418,40,['2','1','OFF']);
+ g+=T('rwy',118,160,['ON','OFF'])+T('landL',216,160,['ON','OFF','RETRACT'],['ON','OFF','RETR'])+T('landR',316,160,['ON','OFF','RETRACT'],['ON','OFF','RETR'])+T('nose',416,160,['TO','TAXI','OFF'],['T.O','TAXI','OFF']);
+ g+=P.zone(H,'p-ext',8,8,465,272,{noclick:1});
+ g+=`<g data-id="k-ovhd" class="sym"><circle cx="632" cy="78" r="40" fill="#ffffff01"/>${P.hl(H('k-ovhd'),590,36,84,84,40)}</g><rect x="598" y="124" width="70" height="18" rx="4" fill="#0a1c3ae6" stroke="#7CFC9A"/><text x="633" y="137" fill="#7CFC9A" font-size="11.5" font-weight="800" text-anchor="middle" font-family="Saira,Arial">${st.ovhd}%</text>`;
+ g+=T('compass',758,40,['ON','OFF'])+T('dome',850,40,['BRT','DIM','OFF'])+T('ann',955,40,['TEST','BRT','DIM'],null);
+ g+=T('seat',652,160,['ON','OFF'])+T('nos',745,160,['ON','AUTO','OFF'])+T('emer',935,160,['ON','ARM','OFF']);
+ const off=st.emer==='OFF'||st.ann==='TEST';if(off)g+=P.lamp(800,170,52,34,'OFF',P.AMB,15);
+ return P.svg('ovh_lt.jpg',1048,286,g,'EXT LT, INT LT, SIGNS',0)};
 const pedSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="696" height="116" rx="8" fill="${PG}" stroke="#2c3843" stroke-width="3"/>`+scr(12,12)+scr(688,12)+scr(12,108)+scr(688,108);
  g+=knob('k-integ',90,60,'INTEG LT MAIN PNL & PED',st.integ)+knob('k-flmain',240,60,'FLOOD LT MAIN PNL',st.flmain)+knob('k-flped',390,60,'FLOOD LT PED',st.flped)+tg('console',540,64,'CONSOLE/FLOOR',['BRT','DIM','OFF']);
  return `<svg viewBox="0 0 700 120" style="width:100%;display:block" role="img" aria-label="Main panel lighting">${g}</svg>`};
