@@ -56,9 +56,9 @@ window.PHOT=(function(){
  const chip=(x,y,txt,col)=>`<rect x="${x-Math.max(24,txt.length*5)}" y="${y-13}" width="${Math.max(48,txt.length*10)}" height="19" rx="4" fill="#0a1c3ae6" stroke="${col||'#7CFC9A'}" stroke-width="1.5"/><text x="${x}" y="${y+1}" fill="${col||'#7CFC9A'}" font-size="12.5" font-weight="800" text-anchor="middle" ${F}>${txt}</text>`;
 
  /* ECP (ECAM control panel) com foto do pedestal */
- const ECPP=[['ENG',212,315],['BLEED',278,315],['PRESS',346,316],['ELEC',412,318],['HYD',480,318],['FUEL',548,318],['APU',212,358],['COND',278,358],['DOOR',346,359],['WHEEL',412,360],['FCTL',480,361],['ALL',548,360],['CLR',205,410],['STS',345,412],['RCL',410,412],['CLR',545,412]];
- function ecp(H,sd){let g='';ECPP.forEach(([k,cx,cy],i)=>{const id='ecp-'+k,on=sd===k||(k==='FCTL'&&sd==='F/CTL'),clr=k==='CLR';
-  g+=`<g data-id="${id}" class="sym">${on?`<rect x="${cx-25}" y="${cy-14}" width="50" height="28" rx="3" fill="#0c1410" stroke="#3dff8b" stroke-width="2"/><text x="${cx}" y="${cy+6}" fill="#7dffb0" font-size="15" font-weight="800" text-anchor="middle" font-family="Saira,Arial" filter="url(#phglw)">${k==='FCTL'?'F/CTL':k}</text>`:''}<rect x="${cx-28}" y="${cy-17}" width="56" height="34" rx="4" fill="#ffffff01"/>${H(id)?`<rect class="hlp" x="${cx-31}" y="${cy-20}" width="62" height="40" rx="5" fill="#ffd21f33" stroke="${YH}" stroke-width="5" pointer-events="none"/>`:''}</g>`});
-  return `<div style="max-width:560px">${svg('ped_ecp.jpg',738,462,g,'ECP',0,'',"150 225 460 225")}</div>`}
+ const ECPP=[['ENG',185,108],['BLEED',252,108],['PRESS',318,108],['ELEC',385,108],['HYD',452,108],['FUEL',518,108],['APU',185,152],['COND',252,152],['DOOR',318,152],['WHEEL',385,152],['FCTL',452,152],['ALL',518,152],['CLR',185,207],['STS',318,207],['RCL',385,202],['CLR',518,207]];
+ function ecp(H,sd){let g='';ECPP.forEach(([k,cx,cy])=>{const id='ecp-'+k,on=sd===k||(k==='FCTL'&&sd==='F/CTL');
+  g+=`<g data-id="${id}" class="sym">${on?`<rect x="${cx-12}" y="${cy-14}" width="24" height="5" rx="1" fill="#3dff8b" filter="url(#phglw)"/><rect x="${cx-23}" y="${cy-16}" width="46" height="32" rx="3" fill="none" stroke="#3dff8b" stroke-width="2"/>`:''}<rect x="${cx-25}" y="${cy-18}" width="50" height="36" rx="4" fill="#ffffff01"/>${H(id)?`<rect class="hlp" x="${cx-28}" y="${cy-21}" width="56" height="42" rx="5" fill="#ffd21f33" stroke="${YH}" stroke-width="5" pointer-events="none"/>`:''}</g>`});
+  return `<div style="max-width:620px">${svg('p_ecp.jpg',674,243,g,'ECP',0)}</div>`}
  return {ecp,btn,chip,tog,loc,still,pb,gpb,knob,sel,sw,zone,lcd,lamp,svg,cap,hl,YH,AMB};
 })();

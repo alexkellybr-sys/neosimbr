@@ -200,15 +200,14 @@ const owSVG=()=>{let g=DEFS+`<rect width="700" height="330" rx="10" fill="#d7d3c
 const panel=()=>`<div class="ovh2" style="background:#2b3440">${doorSVG()}<p class="note" style="margin:0;color:#cfd8e3">${t('tog')}</p></div><p class="note hl6" style="margin-top:12px">${t('ped')}</p><div class="ovh2" style="background:#2b3440">${owSVG()}</div>`;
 const ecpH=()=>'';
 /* ECAM DOOR */
-const sdSVG=()=>{let g=`<rect width="480" height="470" rx="10" fill="#030608"/>`+tx(20,34,'DOOR/OXY',W,18,'start','text-decoration="underline"')+tx(372,34,'OXY',G,15)+tx(440,34,'1850',G,15,'end')+tx(448,34,'PSI',CY,10,'start');
- g+=`<path d="M200 70 Q240 44 280 70 V420 Q240 446 200 420 Z" fill="none" stroke="${W}" stroke-width="1.6"/>`;
- const dL1=!(st.hdl||st.open)&&!st.sens;const dr=(xx,y,ok,lab,side,slide,id)=>`<g ${id?`data-id="${id}" class="sym"`:''}><rect x="${xx}" y="${y}" width="16" height="24" fill="${ok?'none':A}" stroke="${ok?G:A}" stroke-width="2"/>${tx(side<0?xx-8:xx+26,y+17,lab,ok?W:A,11,side<0?'end':'start')}${slide?tx(side<0?xx-8:xx+26,y+33,'SLIDE',W,10,side<0?'end':'start'):''}</g>`;
- g+=dr(184,96,dL1,'CABIN',-1,!st.arm,'sd-L1')+dr(280,96,true,'CABIN',1,!st.armAll)+dr(184,360,true,'CABIN',-1,!st.armAll)+dr(280,360,true,'CABIN',1,!st.armAll);
- g+=dr(184,214,!st.owOpen,'EMER EXIT',-1,false)+dr(184,244,true,'',-1,false)+dr(280,214,true,'EMER EXIT',1,false)+dr(280,244,true,'',1,false);
- g+=`<g data-id="sd-cargo" class="sym"><rect x="280" y="150" width="16" height="22" fill="${st.cargo?A:'none'}" stroke="${st.cargo?A:G}" stroke-width="2"/>${tx(306,166,'CARGO',st.cargo?A:W,11,'start')}</g><rect x="280" y="306" width="16" height="22" fill="none" stroke="${G}" stroke-width="2"/>`+tx(306,322,'CARGO',W,11,'start')+tx(240,134,'AVIONICS',W,9)+`<rect x="232" y="140" width="16" height="10" fill="none" stroke="${G}" stroke-width="1.5"/>`;
- g+=hb('sd-door',150,60,240,380)+hb('sd-L1',110,88,100,52)+hb('sd-cargo',272,142,90,36);
- g+=`<line x1="10" y1="446" x2="470" y2="446" stroke="${W}"/>`+tx(20,464,'TAT +18 °C   SAT +18 °C',G,12,'start')+tx(240,464,'10 H 08',G,12)+tx(460,464,'GW 64200 KG',G,12,'end');
- return `<svg viewBox="0 0 480 470" style="width:100%;display:block">${g}</svg>`};
+const sdSVG=()=>{const Am='#ff9f1a';let g='';
+ const dr=(x,y,w,h,open,lab,side,id)=>`<g ${id?`data-id="${id}" class="sym"`:''}>${open?`<rect x="${x-1}" y="${y-1}" width="${w+2}" height="${h+2}" fill="${Am}" stroke="${Am}" stroke-width="2"/><text x="${side<0?x-8:x+w+8}" y="${y+h/2+6}" fill="${Am}" font-size="16" font-weight="700" text-anchor="${side<0?'end':'start'}" font-family="'Courier New',monospace">${lab}</text>`:''}<rect x="${x-40}" y="${y-8}" width="${w+80}" height="${h+16}" fill="#ffffff01"/></g>`;
+ const dL1=(st.hdl||st.open)||st.sens;
+ g+=dr(305,176,13,20,dL1,'CABIN',-1,'sd-L1')+dr(352,241,18,17,st.cargo,'CARGO',1,'sd-cargo')+dr(305,313,13,17,st.owOpen,'EMER EXIT',-1);
+ if(!st.arm)g+=`<text x="296" y="216" fill="#fff" font-size="15" font-weight="700" text-anchor="end" font-family="'Courier New',monospace">SLIDE</text>`;
+ if(!st.armAll)g+=`<text x="380" y="216" fill="#fff" font-size="15" font-weight="700" font-family="'Courier New',monospace">SLIDE</text><text x="296" y="460" fill="#fff" font-size="15" font-weight="700" text-anchor="end" font-family="'Courier New',monospace">SLIDE</text><text x="380" y="460" fill="#fff" font-size="15" font-weight="700" font-family="'Courier New',monospace">SLIDE</text>`;
+ g+=hb('sd-door',290,95,95,370)+hb('sd-L1',230,166,100,40)+hb('sd-cargo',340,232,120,36);
+ return `<svg viewBox="40 40 590 540" style="width:100%;display:block;border-radius:10px"><image href="img/p_dooroxy.jpg" width="661" height="599"/>${g}</svg>`};
 const ewdMemo=()=>{let g=`<rect width="480" height="170" fill="#030608"/><line x1="10" y1="14" x2="470" y2="14" stroke="${W}" stroke-width="1.5"/><line x1="312" y1="22" x2="312" y2="160" stroke="${W}" stroke-width="1.5"/>`;let y=42,y2=42;
  st.ewd.forEach(l=>{if(l.r){g+=tx(322,y2,l.tx,{G:G,A:A,M:MG}[l.c]||W,15,'start');y2+=20}else if(l.t1){const c=l.c==='R'?R:A;g+=tx(14,y,l.t1,c,15,'start','text-decoration="underline"')+tx(14+l.t1.length*9.5+8,y,l.t2,c,15,'start');y+=20}else{g+=tx(l.ind?30:14,y,l.tx,{G:G,B:BL,W:W}[l.c]||W,15,'start');y+=20}});
  return `<p class="note hl6">E/WD</p><svg viewBox="0 0 480 170" style="width:100%;display:block">${g}</svg>`};

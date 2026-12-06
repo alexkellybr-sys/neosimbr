@@ -159,13 +159,13 @@ const firePhA=(id,x,y,w,h,on,gUp,out,lab)=>{let s='';
  return `<g data-id="${id}" class="sym">${s}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffffff01"/>${window.PHOT.hl(H(id),x-5,y-5,w+10,h+10)}</g>`};
 
 const panel=()=>{calc();const P=window.PHOT,en=L==='en';
- const f=firePhA('pb-fire',500,56,190,122,st.fire,1,0)+(st.disch?P.lamp(484,236,54,26,'DISCH',P.AMB,13):'');
- const gen=P.pb(H,'pb-gen',384,245,70,68,'FAULT',0,'OFF',!st.apuG,'#fff');
- const bl=P.pb(H,'pb-apub',518,260,70,68,'FAULT',0,'ON',st.apuB,'#4fc3ff');
+ const f=firePhA('pb-fire',465,22,190,108,st.fire,1,0)+(st.disch?P.lamp(456,140,52,24,'DISCH',P.AMB,12):'');
+ const gen=P.pb(H,'pb-gen',393,174,68,66,'FAULT',0,'OFF',!st.apuG,'#fff');
+ const bl=P.pb(H,'pb-apub',533,194,66,62,'FAULT',0,'ON',st.apuB,'#4fc3ff');
  const av=st.avail&&!st.fault&&!st.emer;
- const m=P.pb(H,'pb-mst',494,62,72,66,'FAULT',st.fault||st.emer,'ON',st.apuM,'#4fc3ff')+P.pb(H,'pb-start',494,155,72,68,'AVAIL',av,'ON',st.start&&!av,'#4fc3ff',{topCol:G});
+ const m=P.pb(H,'pb-mst',76,92,108,84,'FAULT',st.fault||st.emer,'ON',st.apuM,'#4fc3ff')+P.pb(H,'pb-start',76,234,108,86,'AVAIL',av,'ON',st.start&&!av,'#4fc3ff',{topCol:G});
  const cell=(t_,s)=>`<div><p class="note" style="margin:0 0 2px;color:#e7eef9">${t_}</p>${s}</div>`;
- return `<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end">${cell('FIRE · APU',P.svg('ovh_fire.jpg',1168,290,f,'APU FIRE',0,'',"455 20 290 260"))}${cell('APU · MASTER SW / START',P.svg('ovh_lt.jpg',1048,286,m,'APU',0,'',"450 20 160 230"))}${cell('ELEC · APU GEN',P.svg('ovh_elec.jpg',1090,344,gen,'APU GEN',0,'',"350 215 140 115"))}${cell('AIR COND · APU BLEED',P.svg('ovh_aircond_bg.jpg',1090,362,bl,'APU BLEED',0,'',"490 225 125 115"))}</div>${st.cool>0&&!st.apuM?`<p class="note" style="margin:6px 0 0;color:${A}">${t('cool')} ${Math.ceil(st.cool*3)} s</p>`:''}`+P.cap(en)};
+ return `<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end">${cell('FIRE · APU',P.svg('p_fire.jpg',1125,186,f,'APU FIRE',0,'',"440 0 240 186"))}${cell('APU · MASTER SW / START',P.svg('p_apu.jpg',228,384,m,'APU',0))}${cell('ELEC · APU GEN',P.svg('p_elec.jpg',1127,257,gen,'APU GEN',0,'',"370 150 115 110"))}${cell('AIR COND · APU BLEED',P.svg('p_aircond.jpg',1125,281,bl,'APU BLEED',0,'',"505 165 120 110"))}</div>${st.cool>0&&!st.apuM?`<p class="note" style="margin:6px 0 0;color:${A}">${t('cool')} ${Math.ceil(st.cool*3)} s</p>`:''}`};
 const ECPK=['ENG','BLEED','PRESS','ELEC','HYD','FUEL','APU','COND','DOOR','WHEEL','F/CTL','ALL'];
 const ecpH=()=>window.PHOT.ecp(H,st.sd);
 const sim=()=>{const sc=mode==='C'&&M[mi].scenes[si],need=sc&&sc.need||[];let h='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">';

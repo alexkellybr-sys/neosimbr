@@ -210,8 +210,8 @@ const sdSVG=()=>{const pg=st.sd;const body=pg==='HYD'?hyd():pg==='FCTL'?fctl():p
 /* overhead */
 const PB=(id,label,top,topOn,bot,botOn,botCol)=>`<button class="pbk${H(id)?' hl':''}" data-id="${id}"><span class="pbl">${label}</span><span class="pbf"><i style="color:${topOn?A:'#3a3f47'}">${top}</i><i style="color:${botOn?botCol:'#3a3f47'}">${bot}</i></span></button>`;
 const panel=()=>{calc();const fault1=(st.p1&&st.e1&&st.f1)||st.ovhG||st.airG,fault2=(st.p2&&st.e2&&st.f2)||st.lowY,faultB=st.be&&(st.e1||st.e2)&&st.fb,faultP=st.ovhG||st.airG||st.lowY;const P=window.PHOT;
- let g=P.pb(H,'pb-p1',203,155,70,72,'FAULT',fault1,'OFF',!st.p1,'#fff')+P.gpb(H,'guard-rat','pb-rat',st.guard,362,112,82,96,'ON',st.rat,'#22c8ec',{red:1})+P.pb(H,'pb-be',532,150,72,80,'FAULT',faultB,'OFF',!st.be,'#fff')+P.pb(H,'pb-ptu',705,72,73,76,'FAULT',faultP,'OFF',!st.ptu,'#fff')+P.pb(H,'pb-p2',870,150,70,75,'FAULT',fault2,'OFF',!st.p2,'#fff')+P.pb(H,'pb-ye',985,125,70,70,'FAULT',st.yeOvht,'ON',st.ye,'#22c8ec');
- return P.svg('ovh_hyd.jpg',1130,244,g,'HYD',H('ovh'))+P.cap(L==='en')};
+ let g=P.pb(H,'pb-p1',198,94,70,66,'FAULT',fault1,'OFF',!st.p1,'#fff')+P.gpb(H,'guard-rat','pb-rat',st.guard,362,82,68,78,'ON',st.rat,'#22c8ec',{red:1})+P.pb(H,'pb-be',528,82,68,78,'FAULT',faultB,'OFF',!st.be,'#fff')+P.pb(H,'pb-ptu',698,50,68,66,'FAULT',faultP,'OFF',!st.ptu,'#fff')+P.pb(H,'pb-p2',860,94,68,66,'FAULT',fault2,'OFF',!st.p2,'#fff')+P.pb(H,'pb-ye',976,86,68,66,'FAULT',st.yeOvht,'ON',st.ye,'#22c8ec');
+ return P.svg('p_hyd.jpg',1125,174,g,'HYD',H('ovh'))};
 const ECPK=['ENG','BLEED','PRESS','ELEC','HYD','FUEL','APU','COND','DOOR','WHEEL','F/CTL','ALL'];
 const ecpH=()=>window.PHOT.ecp(H,st.sd);
 const sim=()=>{const m=M[mi],sc=mode==='C'&&m.scenes[si],need=sc&&sc.need||[];

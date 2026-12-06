@@ -262,16 +262,16 @@ const GPB=(id,gid,label,top,topOn,topCol,open)=>`<div class="pbk${H(id)?' hl':''
 const lcd=v=>`<span style="display:block;background:#0a0f0a;color:#7dff9a;font:700 13px/1 'Courier New',monospace;padding:4px 6px;border-radius:3px;margin-bottom:4px;text-align:center;min-width:52px">${v.toFixed(1)}</span>`;
 const panel=()=>{calc();const any=st.bat1||st.bat2||st.AC1||st.AC2||st.EXT;const P=window.PHOT;
  const faultG=n=>!st['G'+n];const ratF=!st.gnd&&!st.AC1&&!st.AC2&&!st.EMER;
- const idg=(n,x,y)=>P.gpb(H,'guard-idg'+n,'pb-idg'+n,st['guard'+n],x,y,80,86,'',0,'#fff',{red:1,top:'FAULT',topOn:n===1&&st.idg1LoPr&&!st.idg1D});
- let g=P.pb(H,'pb-comm',85,32,68,68,'',0,'OFF',0,'#fff')+P.pb(H,'pb-galley',88,122,68,68,'FAULT',st.g2Ovl&&st.galley,'OFF',!st.galley,'#fff')
-  +P.lcd(316,54,86,44,st.bv1.toFixed(1)+'V')+P.lcd(600,54,90,44,st.bv2.toFixed(1)+'V')
-  +P.pb(H,'pb-bat1',444,40,66,66,'FAULT',0,'OFF',!st.bat1&&any,'#fff')+P.pb(H,'pb-bat2',512,40,68,66,'FAULT',0,'OFF',!st.bat2&&any,'#fff')
-  +P.pb(H,'pb-essf',730,72,70,70,'FAULT',!st.ACESS&&!st.essAltn&&!st.gnd,'ALTN',st.essAltn,'#fff')
-  +idg(1,88,232)+P.pb(H,'pb-gen1',204,245,70,68,'FAULT',faultG(1)&&st.gen1&&any,'OFF',!st.gen1,'#fff')+P.pb(H,'pb-apugen',384,245,70,68,'FAULT',st.apuAv&&!st.APU&&st.apuGen,'OFF',!st.apuGen,'#fff')
-  +P.pb(H,'pb-tie',514,190,70,68,'',0,'OFF',!st.busTie,'#fff')+P.pb(H,'pb-ext',647,244,70,70,'AVAIL',st.gnd&&st.extAv&&!st.extOn,'ON',st.extOn&&st.extAv,'#4fc3ff',{topCol:G,dimTop:1})
-  +P.pb(H,'pb-gen2',827,245,70,68,'FAULT',faultG(2)&&st.gen2&&any,'OFF',!st.gen2,'#fff')+idg(2,930,230);
- const e2=P.pb(H,'pb-g1line',160,70,72,72,'SMOKE',0,'OFF',0,'#fff')+P.pb(H,'pb-ratman',345,40,78,86,'FAULT',ratF,'MAN ON',st.ratMan,'#fff',{topCol:'#ff3b30'});
- return P.svg('ovh_elec.jpg',1090,344,g,'ELEC',H('ovh'))+`<p class="note hl6" style="margin:8px 0 4px;color:#e7eef9">EMER ELEC PWR</p><div style="max-width:420px">${P.svg('ovh_emerelec.jpg',490,200,e2,'EMER ELEC PWR',0)}</div>`+P.cap(L==='en')};
+ const idg=(n,x,y)=>P.gpb(H,'guard-idg'+n,'pb-idg'+n,st['guard'+n],x,y,64,80,'',0,'#fff',{red:1,top:'FAULT',topOn:n===1&&st.idg1LoPr&&!st.idg1D});
+ let g=P.pb(H,'pb-comm',96,8,64,66,'',0,'OFF',0,'#fff')+P.pb(H,'pb-galley',96,78,64,66,'FAULT',st.g2Ovl&&st.galley,'OFF',!st.galley,'#fff')
+  +P.lcd(340,32,96,34,st.bv1.toFixed(1)+'V')+P.lcd(628,32,98,34,st.bv2.toFixed(1)+'V')
+  +P.pb(H,'pb-bat1',475,18,63,64,'FAULT',0,'OFF',!st.bat1&&any,'#fff')+P.pb(H,'pb-bat2',537,18,63,64,'FAULT',0,'OFF',!st.bat2&&any,'#fff')
+  +P.pb(H,'pb-essf',759,43,66,66,'FAULT',!st.ACESS&&!st.essAltn&&!st.gnd,'ALTN',st.essAltn,'#fff')
+  +idg(1,94,162)+P.pb(H,'pb-gen1',207,174,68,66,'FAULT',faultG(1)&&st.gen1&&any,'OFF',!st.gen1,'#fff')+P.pb(H,'pb-apugen',393,174,68,66,'FAULT',st.apuAv&&!st.APU&&st.apuGen,'OFF',!st.apuGen,'#fff')
+  +P.pb(H,'pb-tie',532,138,68,66,'',0,'OFF',!st.busTie,'#fff')+P.pb(H,'pb-ext',670,174,68,66,'AVAIL',st.gnd&&st.extAv&&!st.extOn,'ON',st.extOn&&st.extAv,'#4fc3ff',{topCol:G,dimTop:1})
+  +P.pb(H,'pb-gen2',857,174,68,66,'FAULT',faultG(2)&&st.gen2&&any,'OFF',!st.gen2,'#fff')+idg(2,972,160);
+ const e2=P.pb(H,'pb-g1line',218,62,94,92,'SMOKE',0,'OFF',0,'#fff')+(ratF?P.lamp(372,72,70,32,'FAULT','#ff3b30',14):'')+P.pb(H,'pb-ratman',458,40,98,132,'',0,'ON',st.ratMan,'#fff');
+ return P.svg('p_elec.jpg',1127,257,g,'ELEC',H('ovh'))+`<p class="note hl6" style="margin:8px 0 4px;color:#e7eef9">EMER ELEC PWR</p><div style="max-width:520px">${P.svg('p_emerelec.jpg',681,184,e2,'EMER ELEC PWR',0)}</div>`};
 const ECPK=['ENG','BLEED','PRESS','ELEC','HYD','FUEL','APU','COND','DOOR','WHEEL','F/CTL','ALL'];
 const ecpH=()=>window.PHOT.ecp(H,st.sd);
 const dus=()=>{calc();const d=st.d;const one=(k,lab)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;gap:2px;font:600 10px Saira,Arial"><span style="width:30px;height:24px;border-radius:3px;border:1.5px solid #4a5568;background:${d[k]?'linear-gradient(#123a5c,#0b2238)':'#000'}"></span>${lab}</span>`;

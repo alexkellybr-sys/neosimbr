@@ -213,9 +213,9 @@ const ewdSVG=()=>{calc();let g=`<rect width="600" height="190" fill="#050b14" rx
  st.ewd.slice(0,6).forEach((l,i)=>{const y=82+i*19;g+=`<text x="24" y="${y}" fill="${c(l)}" font-size="14" ${F} xml:space="preserve" ${(l.c==='A'||l.c==='R')&&!l.tx.startsWith(' ')?'text-decoration="underline"':''}>${l.tx}</text>`;if(l.box)g+=`<rect x="18" y="${y-15}" width="${l.tx.length*10+12}" height="20" fill="none" stroke="${c(l)}" stroke-width="1.2"/>`});
  return `<svg viewBox="0 0 600 190" style="width:100%;display:block;border-radius:12px;${H('ewd')?'outline:3px solid '+HL+';outline-offset:2px':''}" role="img" aria-label="E/WD">${g}</svg>`};
 const PB=(id,label,top,topOn,topCol,bot,botOn,botCol)=>`<button class="pbk${H(id)?' hl':''}" data-id="${id}"><span class="pbl">${label}</span><span class="pbf"><i style="color:${topOn?topCol:'#3a3f47'}">${top}</i><i style="color:${botOn?botCol:'#3a3f47'}">${bot}</i></span></button>`;
-const panel=()=>{calc();const P=window.PHOT,pp=(k,x,y)=>P.pb(H,'pb-'+k,x,y,72,74,'FAULT',st[k]&&st[k+'F'],'OFF',!st[k],'#fff');
- let g=pp('L1',167,126)+pp('L2',260,126)+pp('C1',447,126)+P.pb(H,'pb-mode',539,126,72,74,'FAULT',st.modeF,'MAN',st.man,'#fff')+pp('C2',633,126)+pp('R1',818,124)+pp('R2',910,124)+P.pb(H,'pb-xf',539,20,72,76,'ON',st.xf&&(st.xfTr||!st.xo),'OPEN',st.xo&&!st.xfTr,G,{topCol:'#fff'});
- return P.svg('ovh_fuel.jpg',1130,232,g,'FUEL',H('ovh'))+`<p class="note" style="margin:4px 0 0">${L==='en'?'Photo: NEOSIMBR simulator (CTR TK L/R XFR = center tank pumps 1/2 in this course).':'Foto: simulador NEOSIMBR (CTR TK L/R XFR = bombas 1/2 do tanque central neste curso).'}</p>`};
+const panel=()=>{calc();const P=window.PHOT,pp=(k,x)=>P.pb(H,'pb-'+k,x,78,66,66,'FAULT',st[k]&&st[k+'F'],'OFF',!st[k],'#fff');
+ let g=pp('L1',156)+pp('L2',246)+pp('C1',436)+P.pb(H,'pb-mode',533,78,66,66,'FAULT',st.modeF,'MAN',st.man,'#fff')+pp('C2',631)+pp('R1',814)+pp('R2',908)+P.pb(H,'pb-xf',533,10,66,62,'ON',st.xf&&(st.xfTr||!st.xo),'OPEN',st.xo&&!st.xfTr,G,{topCol:'#fff'});
+ return P.svg('p_fuel.jpg',1126,162,g,'FUEL',H('ovh'))};
 const ECPK=['ENG','BLEED','PRESS','ELEC','HYD','FUEL','APU','COND','DOOR','WHEEL','F/CTL','ALL'];
 const ecpH=()=>window.PHOT.ecp(H,st.sd);
 const sim=()=>{const sc=mode==='C'&&M[mi].scenes[si],need=sc&&sc.need||[];let h='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">';

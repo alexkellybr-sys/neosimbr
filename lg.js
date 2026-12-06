@@ -225,15 +225,15 @@ const scr=(x0,y0)=>`<circle cx="${x0}" cy="${y0}" r="5" fill="#8796a3" stroke="#
 const zt=(x0,y0,s,sz=11,c=LBL,a='middle',w=700)=>`<text x="${x0}" y="${y0}" fill="${c}" font-size="${sz}" font-weight="${w}" text-anchor="${a}" ${F}>${s}</text>`;
 const DEFS=`<defs><radialGradient id="lg-kn" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".7" stop-color="#cfd6dc"/><stop offset="1" stop-color="#9aa6b0"/></radialGradient></defs>`;
 const pb=(id,cx,cy,lab,top,topOn,topC,bot,botOn,botC)=>`<g data-id="${id}" class="sym">${zt(cx,cy-28,lab,9.5)}<rect x="${cx-24}" y="${cy-20}" width="48" height="40" rx="3" fill="#16191d" stroke="${H(id)?HL:'#0d1114'}" stroke-width="${H(id)?3.5:2}"/>${zt(cx,cy-4,top,10,topOn?topC:'#3a3f47')}${zt(cx,cy+13,bot,10,botOn?botC:'#3a3f47')}</g>`;
-const ctrSVG=()=>{const P=window.PHOT;let g=`<g data-id="ind" class="sym"><rect x="46" y="50" width="166" height="56" rx="3" fill="#0c0f11"/>`;
- [['L',75],['N',129],['R',183]].forEach(([n,cx])=>{const u=unlk(n),dl=gear(n).s==='DL';g+=`<text x="${cx}" y="68" fill="${u?'#ff3b30':'#2a1d1d'}" font-size="13" font-weight="800" text-anchor="middle" font-family="Saira,Arial" ${u?'filter="url(#phglw)"':''}>UNLK</text><path d="M${cx-17} 74 L${cx+17} 74 L${cx} 100 Z" fill="${dl?'#2bff6a':'#13261a'}" ${dl?'filter="url(#phglw)"':''}/>`});
- g+=`${P.hl(H('ind'),43,47,172,62)}</g>`;
- ['LO','MED','MAX'].forEach((k,i)=>{g+=P.pb(H,'ab-'+k,[37,99,164][i],158,62,56,'DECEL',st.ab===k&&st.decel,'ON',st.ab===k,CY,{topCol:G})});
- g+=P.pb(H,'fan',250,50,62,56,'HOT',bmax()>300,'ON',st.fan,'#fff');
- g+=P.sw(H,'askid',255,150,70,80,st.askid?'ON':'OFF',{tx:290,ty:248});
- const up=st.lev==='UP';g+=`<g data-id="lever" class="sym"><rect x="20" y="500" width="150" height="275" fill="#ffffff01"/>${P.hl(H('lever'),18,498,154,279)}</g>`+P.chip(95,490,up?'L/G UP':'L/G DOWN')+(arrow()?`<path d="M138 520 L162 520 L150 542 Z" fill="#ff3b30" filter="url(#phglw)"/>`:'');
- g+=`<g data-id="tri" class="sym"><rect x="190" y="610" width="140" height="160" fill="#ffffff01"/>${P.hl(H('tri'),188,608,144,164)}</g>`+P.chip(262,600,'ACCU '+Math.round(st.accu)+' · BRK '+bp(),'#cfe8ff');
- return `<div style="max-width:300px">${P.svg('mip_gear.jpg',360,780,g,'Landing gear center panel',0)}</div>`};
+const ctrSVG=()=>{const P=window.PHOT;let g=`<g data-id="ind" class="sym">`;
+ [['L',94],['N',177],['R',260]].forEach(([n,cx])=>{const u=unlk(n),dl=gear(n).s==='DL';g+=(u?`<text x="${cx}" y="102" fill="#ff3b30" font-size="16" font-weight="800" text-anchor="middle" font-family="Saira,Arial" filter="url(#phglw)">UNLK</text>`:'')+(dl?`<path d="M${cx-18} 118 L${cx+18} 118 L${cx} 136 Z" fill="#2bff6a" filter="url(#phglw)"/>`:'')});
+ g+=`<rect x="54" y="74" width="250" height="80" fill="#ffffff01"/>${P.hl(H('ind'),52,72,254,84)}</g>`;
+ ['LO','MED','MAX'].forEach((k,i)=>{g+=P.pb(H,'ab-'+k,[42,128,228][i],230,80,80,'DECEL',st.ab===k&&st.decel,'ON',st.ab===k,CY,{topCol:G})});
+ g+=P.pb(H,'fan',350,72,82,80,'HOT',bmax()>300,'ON',st.fan,'#fff');
+ g+=P.sw(H,'askid',345,212,90,100,st.askid?'ON':'OFF',{tx:390,ty:200});
+ const up=st.lev==='UP';g+=`<g data-id="lever" class="sym"><rect x="490" y="10" width="180" height="315" fill="#ffffff01"/>${P.hl(H('lever'),488,8,184,319)}</g>`+P.chip(580,30,up?'L/G UP':'L/G DOWN')+(arrow()?`<path d="M598 260 L622 260 L610 282 Z" fill="#ff3b30" filter="url(#phglw)"/>`:'');
+ const tri=`<g data-id="tri" class="sym"><rect x="0" y="0" width="446" height="447" fill="#ffffff01"/>${P.hl(H('tri'),4,4,438,438)}</g>`+P.chip(223,430,'ACCU '+Math.round(st.accu)+' · BRK '+bp(),'#cfe8ff');
+ return `<div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,0.75fr);gap:8px;align-items:center">${P.svg('p_gear.jpg',677,334,g,'Landing gear center panel',0)}${P.svg('p_accu.jpg',446,447,tri,'BRAKES ACCU',0)}</div>`};
 const pedSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="556" height="166" rx="8" fill="${PG}" stroke="#2c3843" stroke-width="3"/>`+scr(14,14)+scr(546,14)+scr(14,156)+scr(546,156);
  /* tiller */
  g+=zt(90,22,L==='en'?'TILLER (side console)':'VOLANTE (console lateral)',9.5);const ang=st.til*1.2;g+=`<circle cx="90" cy="86" r="40" fill="#2c3843" stroke="#1b232c" stroke-width="2"/><g transform="rotate(${ang} 90 86)"><circle cx="90" cy="86" r="32" fill="none" stroke="#cfd6dc" stroke-width="8"/><line x1="90" y1="54" x2="90" y2="118" stroke="#cfd6dc" stroke-width="6"/><circle cx="90" cy="58" r="6" fill="#b11" data-id="disc" class="sym"/></g>`;

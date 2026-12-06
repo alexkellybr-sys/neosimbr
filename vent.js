@@ -122,9 +122,8 @@ const ewdSVG=()=>{let g=`<rect width="600" height="170" fill="#050b14" rx="12"/>
  st.ewd.forEach((l,i)=>{const y=44+i*24;g+=`<text x="24" y="${y}" fill="${c(l)}" font-size="16" ${F} xml:space="preserve">${l.tx}</text>`;if(l.box)g+=`<rect x="18" y="${y-17}" width="${l.tx.length*10+12}" height="23" fill="none" stroke="${c(l)}" stroke-width="1.2"/>`});
  return `<svg viewBox="0 0 600 170" style="width:100%;display:block;border-radius:12px;${H('ewd')?'outline:3px solid '+HL+';outline-offset:2px':''}" role="img" aria-label="E/WD">${g}</svg>`};
 const PB=(id,label,top,topOn,bot,botOn,botCol)=>`<button class="pbk${H(id)?' hl':''}" data-id="${id}"><span class="pbl">${label}</span><span class="pbf"><i style="color:${topOn?A:'#3a3f47'}">${top}</i><i style="color:${botOn?botCol:'#3a3f47'}">${bot}</i></span></button>`;
-const panel=()=>{calc();const P=window.PHOT;
- let g=P.pb(H,'pb-blow',14,24,72,70,'FAULT',st.fB,'OVRD',st.ovB,'#fff')+P.pb(H,'pb-ext',148,24,72,70,'FAULT',st.fE,'OVRD',st.ovE,'#fff')+P.pb(H,'pb-fans',346,40,70,64,'',0,'OFF',!st.fans,'#fff');
- return `<div style="max-width:640px">${P.svg('ovh_vent.jpg',534,120,g,'VENTILATION',H('ovh'))}</div>`+P.cap(L==='en')};
+const panel=()=>{calc();const P=window.PHOT;let g=P.pb(H,'pb-blow',66,70,88,90,'FAULT',st.fB,'OVRD',st.ovB,'#fff')+P.pb(H,'pb-ext',201,70,88,90,'FAULT',st.fE,'OVRD',st.ovE,'#fff')+P.pb(H,'pb-fans',511,70,88,90,'',0,'OFF',!st.fans,'#fff');
+ return `<div style="max-width:640px">${P.svg('p_vent.jpg',664,177,g,'VENTILATION',H('ovh'))}</div>`};
 const ECPK=['ENG','BLEED','PRESS','ELEC','HYD','FUEL','APU','COND','DOOR','WHEEL','F/CTL','ALL'];
 const ecpH=()=>window.PHOT.ecp(H,st.sd);
 const sim=()=>{const sc=mode==='C'&&M[mi].scenes[si],need=sc&&sc.need||[];const b=(id,lab,on)=>`<button data-id="${id}" class="${on?'pri':''}${H(id)?' hl':''}">${lab}</button>`;let h='<div class="row" style="gap:8px;margin-top:10px">';

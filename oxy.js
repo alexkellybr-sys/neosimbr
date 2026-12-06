@@ -108,8 +108,8 @@ const zt=(x0,y0,s,sz=11,c=LBL,a='middle',w=700)=>`<text x="${x0}" y="${y0}" fill
 const DEFS=`<defs><radialGradient id="ox-kn" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".7" stop-color="#cfd6dc"/><stop offset="1" stop-color="#9aa6b0"/></radialGradient><linearGradient id="ox-box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b434c"/><stop offset="1" stop-color="#1d2329"/></linearGradient><linearGradient id="ox-red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a1010"/><stop offset=".5" stop-color="#e03a2a"/><stop offset="1" stop-color="#8a1010"/></linearGradient><pattern id="ox-gd" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" fill="#c22"/><rect x="5" width="5" height="10" fill="#e8e8e8"/></pattern></defs>`;
 const flowing=()=>st.flowC||st.flow||(st.maskOut&&st.crew);
 /* painel OXYGEN (overhead) */
-const ovhSVG=()=>{const P=window.PHOT;let g=P.pb(H,'o-hal',112,655,83,80,'',0,'ON',st.hal,CY)+P.zone(H,'o-mask',216,628,92,116)+P.pb(H,'o-sys',350,655,68,67,'SYS ON',st.paxOn,'',0,'#fff',{topCol:'#fff'})+P.pb(H,'o-crew',460,645,70,70,'',0,'OFF',!st.crew,'#fff');
- return P.svg('ovh_left.jpg',570,976,g,'OXYGEN',H('p-oxy'),'',"80 590 480 170")};
+const ovhSVG=()=>{const P=window.PHOT;let g=P.pb(H,'o-hal',70,70,84,84,'',0,'ON',st.hal,CY)+`<text x="112" y="60" fill="#eef2f5" font-size="13" font-weight="700" text-anchor="middle" font-family="Saira,Arial">HIGH ALT LDG</text>`+P.zone(H,'o-mask',210,38,94,150)+P.pb(H,'o-sys',365,68,88,86,'SYS ON',st.paxOn,'',0,'#fff',{topCol:'#fff'})+P.pb(H,'o-crew',516,70,88,86,'',0,'OFF',!st.crew,'#fff');
+ return P.svg('p_oxy.jpg',673,187,g,'OXYGEN',H('p-oxy'))};
 const boxSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="696" height="326" rx="10" fill="#4a5864" stroke="${H('p-box')?HL:'#2c3843'}" stroke-width="${H('p-box')?4:3}"/>`+zt(350,22,L==='en'?'CREW OXYGEN MASK — STOWAGE BOX (side console)':'MÁSCARA DE OXIGÊNIO DO PILOTO — CAIXA (console lateral)',9,'#e3e9ee');
  /* caixa */
  g+=`<path d="M120 150 H580 L560 300 H140 Z" fill="url(#ox-box)" stroke="#11161b" stroke-width="2"/><path d="M120 150 H580" stroke="#5b6670" stroke-width="3"/>`;
@@ -132,13 +132,12 @@ const boxSVG=()=>{let g=DEFS+`<rect x="2" y="2" width="696" height="326" rx="10"
 const panel=()=>`<div class="ovh2" style="background:#2b3440">${ovhSVG()}</div><p class="note hl6" style="margin-top:12px">${t('ped')}</p><div class="ovh2" style="background:#2b3440">${boxSVG()}<p class="note" style="margin:0;color:#cfd8e3">${t('tog')}</p></div>`;
 const ecpH=()=>'';
 /* ECAM DOOR/OXY + cabine */
-const doorSVG=()=>{let g=`<rect width="480" height="640" rx="12" fill="#0b1426"/><rect x="10" y="10" width="460" height="330" rx="6" fill="#030608"/>`+tx(24,38,'DOOR/OXY',W,18,'start','text-decoration="underline"');
- const oc=st.crew&&st.psi>=1500?G:A;g+=`<g data-id="dr-oxy" class="sym">${tx(372,38,'OXY',st.crew?G:A,16)}</g><g data-id="dr-psi" class="sym">${tx(440,38,String(st.psi),st.psi<1500?A:G,17,'end')}${tx(450,38,'PSI',CY,11,'start')}${st.psi<1500?`<path d="M398 44 V52 H446 V44" fill="none" stroke="${A}" stroke-width="2"/>`:''}</g>`;
- if(st.regLo)g+=`<g data-id="dr-reg" class="sym">${tx(420,72,'REGUL LO PR',A,13)}</g>`;
- g+=`<path d="M200 70 Q240 50 280 70 V300 Q240 322 200 300 Z" fill="none" stroke="${W}" stroke-width="1.6"/>`;
- [[100,'CABIN'],[190,'EMER EXIT'],[260,'CABIN']].forEach(([y,l])=>{g+=`<rect x="186" y="${y}" width="14" height="20" fill="none" stroke="${G}" stroke-width="1.6"/><rect x="280" y="${y}" width="14" height="20" fill="none" stroke="${G}" stroke-width="1.6"/>`+tx(140,y+15,l,W,10)});
- g+=tx(240,160,'CARGO',W,10)+tx(240,240,'CARGO',W,10);
- g+=hb('dr-oxy',350,18,48,28)+hb('dr-psi',398,18,72,40)+hb('dr-reg',350,56,120,24);
+const doorSVG=()=>{const Am='#ff9f1a';let g=`<rect width="480" height="640" rx="12" fill="#0b1426"/>`;
+ let sd=`<image href="img/p_dooroxy.jpg" width="661" height="599"/>`;
+ sd+=`<rect x="425" y="92" width="150" height="20" fill="#05080b"/><g data-id="dr-oxy" class="sym">${st.crew?'':`<rect x="450" y="72" width="120" height="20" fill="#05080b"/><text x="510" y="88" fill="${Am}" font-size="17" text-anchor="middle" font-family="'Courier New',monospace">CKPT OXY</text>`}</g><g data-id="dr-psi" class="sym"><text x="482" y="108" fill="${st.psi<1500?Am:'#2bff6a'}" font-size="18" font-weight="700" text-anchor="end" font-family="'Courier New',monospace">${st.psi}</text><text x="490" y="108" fill="#22c8ec" font-size="13" font-family="'Courier New',monospace">PSI</text>${st.psi<1500?`<path d="M430 114 V120 H484 V114" fill="none" stroke="${Am}" stroke-width="2"/>`:''}</g>`;
+ if(st.regLo)sd+=`<g data-id="dr-reg" class="sym"><text x="505" y="140" fill="${Am}" font-size="15" text-anchor="middle" font-family="'Courier New',monospace">REGUL LO PR</text></g>`;
+ sd+=hb('dr-oxy',440,70,140,26)+hb('dr-psi',420,90,160,34)+hb('dr-reg',430,124,150,24);
+ g+=`<svg x="10" y="10" width="460" height="330" viewBox="60 50 560 400" preserveAspectRatio="xMidYMid meet">${sd}</svg>`;
  /* cabine de passageiros */
  g+=`<rect x="10" y="352" width="460" height="150" rx="8" fill="#101a2c" stroke="${H('cab')?HL:'#5a7aa0'}" stroke-width="${H('cab')?3:1}"/>`+tx(24,374,L==='en'?'CABIN':'CABINE',W,12,'start')+tx(456,374,(L==='en'?'Cabin alt ':'Alt. cabine ')+st.cabAlt+' ft',st.cabAlt>9550?R:G,13,'end');
  for(let i=0;i<6;i++){const cx=60+i*72;g+=`<rect x="${cx-22}" y="430" width="44" height="40" rx="6" fill="#24344e"/><circle cx="${cx}" cy="420" r="9" fill="#cfa07a"/>`;if(st.paxOn)g+=`<line x1="${cx}" y1="384" x2="${cx}" y2="412" stroke="#ccc" class="${''}"/><ellipse cx="${cx}" cy="414" rx="8" ry="5" fill="#ffd800"/>`;else g+=`<rect x="${cx-14}" y="382" width="28" height="6" fill="#33445e"/>`}
