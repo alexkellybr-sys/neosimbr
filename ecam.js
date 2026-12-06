@@ -8,7 +8,7 @@ const TXT={
  mP:T('Praticar livre (ECAM)','Free practice (ECAM)'),mE:T('Exercícios','Exercises'),mG:T('Glossário','Glossary'),mF:T('Manual NEOSIMBR (FCOM)','NEOSIMBR manual (FCOM)'),
  ovh:T('Overhead — painel ELEC (usado no exemplo de falha)','Overhead — ELEC panel (used in the failure example)'),ped:T('Comandos usados nos exemplos','Controls used in the examples'),ecp:T('',''),
  ewd:T('E/WD — Engine / Warning Display (ECAM superior)','E/WD — Engine / Warning Display (upper ECAM)'),sd:T('SD — System Display (ECAM inferior)','SD — System Display (lower ECAM)'),glare:T('Alertas principais','Master alerts'),snd:T('Som','Sound'),
- vE:T('ECAM (ao vivo)','ECAM (live)'),vA:T('Fases de voo','Flight phases'),vL:T('Onde fica','Location'),vI:T('E/WD grande','Large E/WD'),
+ vE:T('ECAM (ao vivo)','ECAM (live)'),vA:T('Fases de voo','Flight phases'),vL:T('Onde fica','Location'),vI:T('E/WD grande','Large E/WD'),vS:T('SD grande','Large SD'),
  fwd:T('Ativar','Activate'),fails:T('Falhas (instrutor)','Failures (instructor)'),reset:T('Reiniciar','Reset'),
  check:T('Verificar','Check'),ok:T('Correto!','Correct!'),nok:T('Ainda não. Observe o ECAM e tente de novo.','Not yet. Watch the ECAM and try again.'),ex:T('Exercício','Exercise'),
  sumHint:T('Clique em qualquer comando ou indicação para ver todos os estados.','Click any control or indication to see all its states.'),states:T('Toque em cada estado:','Tap each state:'),allsym:T('Todos os itens:','All items:'),
@@ -114,6 +114,15 @@ M.push({id:'more',name:T('6. Além do CBT — falhas de tela e callouts','6. Bey
  {t:T('Callouts padrão Airbus no ECAM: quem vê anuncia o TÍTULO; PF: "I HAVE CONTROLS, ECAM ACTIONS"; PNF lê e executa: "GEN 1… OFF THEN ON"; a cada fim de alerta: "CLEAR ELEC?" — PF: "CLEAR ELEC".','Airbus standard ECAM callouts: whoever sees it announces the TITLE; PF: "I HAVE CONTROLS, ECAM ACTIONS"; PNF reads and acts: "GEN 1… OFF THEN ON"; at each alert end: "CLEAR ELEC?" — PF: "CLEAR ELEC".'),s:{xfrE:'NORM',uprF:0,lwrF:0}},
  {t:T('No STATUS: "REMOVE STATUS?" — "REMOVE STATUS". No fim: "ECAM ACTIONS COMPLETE". Ações irreversíveis: "CONFIRM… ENG 1 MASTER?" — "CONFIRMED".','On STATUS: "REMOVE STATUS?" — "REMOVE STATUS". At the end: "ECAM ACTIONS COMPLETE". Irreversible actions: "CONFIRM… ENG 1 MASTER?" — "CONFIRMED".'),end:1}
 ].map(s=>Object.assign({v:'E'},s))});
+
+const HLX={sys:{1:['ewd','sd'],3:['ew-memoL'],4:['mw','ew-memoL'],5:['mc','ew-memoL','sd-body'],6:['ew-memoL'],7:['ew-memoL','ew-memoR'],8:['ew-memoL'],9:['p-ecp','brtU','brtL','tocfg','emer','ecp-CLR','ecp-STS','ecp-RCL'],11:['sd-title','sd-body','ecp-HYD','ecp-ALL']},
+ ewd:{0:['ew-epr','ew-egt','ew-n1','ew-n2','ew-ff'],1:['ew-lim'],2:['ew-epr','ew-lim'],3:['ew-n2','ew-ff'],4:['ew-fob'],5:['ew-flap'],6:['ew-memoL','ew-memoR'],7:['ew-memoL','ew-sts']},
+ sd:{0:['sd-title','sd-tat','sd-utc','sd-gw'],1:['sd-title'],2:['sd-title'],3:['sd-title'],4:['sd-title'],5:['sd-title'],6:['sd-title'],7:['sd-title'],8:['sd-title'],9:['sd-title'],10:['sd-title'],11:['sd-title'],12:['sd-title'],13:['sd-title']},
+ nor:{0:['brtU','brtL','sd-title'],2:['ew-memoL'],3:['sd-title','sd-body','ew-memoR'],4:['sd-title','ew-memoL','ew-memoR'],5:['ew-memoL','tocfg'],6:['ew-memoL'],8:['ew-memoL'],10:['ew-memoL','mw'],11:['ew-memoR','sd-title','ew-lim'],12:['sd-title','ew-flap'],13:['ecp-RCL'],14:['ew-memoL'],15:['ew-memoL','ew-flap'],16:['ew-memoR']},
+ abn:{2:['ew-memoL','sd-body'],3:['ew-memoL'],4:['ew-memoL'],5:['ew-memoL','ecp-CLR'],6:['sd-title','sd-body','ecp-CLR'],7:['ew-sts'],11:['ew-memoL','sd-body'],12:['ew-memoL'],13:['ew-memoL']},
+ more:{1:['sd-body'],2:['sd-body'],3:['p-sw'],4:['p-sw'],5:['ew-memoL'],6:['ew-memoL']}};
+M.find(z=>z.id==='ewd').scenes.forEach(c=>c.v='I');M.find(z=>z.id==='sd').scenes.forEach((c,i)=>{if(i>=1&&i<=12)c.v='S'});
+Object.entries(HLX).forEach(([id,o])=>{const m=M.find(z=>z.id===id);if(m)Object.entries(o).forEach(([i,h])=>{if(m.scenes[i])m.scenes[i].hl=h})});
 const S_=(pt,en,p)=>[T(pt,en),p||{}];
 const INFO={
  'ewd':[T('E/WD','E/WD'),[S_('Motores, FOB, flaps e memos (normal)','Engines, FOB, flaps and memos (normal)'),S_('Alerta nível 3 vermelho (com CRC e MASTER WARN)','Level 3 red warning (with CRC and MASTER WARN)',{cfgF:1,ph:3,thr:'TOGA'}),S_('Alerta nível 2 âmbar (chime e MASTER CAUT)','Level 2 amber caution (chime and MASTER CAUT)',{gen1F:1}),S_('T.O memo / LDG memo','T.O memo / LDG memo',{ph:2,tomemo:1})]],
@@ -138,6 +147,7 @@ const G='#2fd47a',A='#ffb020',W='#e7eef9',CY='#22c8ec',R='#ff4d4d',HL='#ffd21f',
 let fOpen=false,emsg='',hl=[],mi=0,si=0,mode='C',vw='E',ex=0,root,needIdx=0,autoSay=true,info=null,infoSt=0,holdT=null,blink=0;
 const H=id=>hl.includes(id);
 const tx=(x0,y0,s,c,sz=14,a='middle',ex2='')=>`<text x="${x0}" y="${y0}" fill="${c}" font-size="${sz}" text-anchor="${a}" ${F} ${ex2}>${s}</text>`;
+const hb=(id,x0,y0,w,h)=>H(id)?`<rect class="hlp" x="${x0}" y="${y0}" width="${w}" height="${h}" rx="6" fill="#ffd21f1a" stroke="${HL}" stroke-width="3" pointer-events="none"/>`:'';
 const PR=(cx,cy,r,d)=>{const a=d*Math.PI/180;return[cx+r*Math.sin(a),cy-r*Math.cos(a)]};
 const arc=(cx,cy,r,d0,d1,c,w=2)=>{const[a,b]=PR(cx,cy,r,d0),[e,f]=PR(cx,cy,r,d1);return `<path d="M${a} ${b} A${r} ${r} 0 ${d1-d0>180?1:0} 1 ${e} ${f}" fill="none" stroke="${c}" stroke-width="${w}"/>`};
 const autoPage=()=>{const p=st.ph;if(p<=1)return 'DOOR';if(p===2)return 'WHEEL';if(p>=3&&p<=5)return 'ENG';if(p===6)return st.gear?'WHEEL':'CRZ';return 'WHEEL'};
@@ -172,6 +182,7 @@ const ewdIn=()=>{let g=`<rect width="480" height="560" fill="#030608"/>`;const e
  Lft.slice(0,7).forEach(l=>{if(l.t1){const w1=l.t1.length*9.6;g+=tx(14,y,l.t1,l.c==='R'?R:A,16,'start',`text-decoration="underline"`)+tx(14+w1+8,y,l.t2,l.c==='R'?R:A,16,'start')}else{const c={B:BL,G:G,W:W,A:A,R:R,M:MG}[l.c]||W;g+=tx(l.ind?30:14,y,l.tx,c,16,'start')}y+=19});
  if(Lft.length>7)g+=`<path d="M150 540 l8 10 l8 -10 Z" fill="${G}"/>`;
  y=430;Rt.forEach(l=>{const c={B:BL,G:G,W:W,A:A,R:R,M:MG}[l.c]||W;g+=tx(322,y,l.tx,c,16,'start');y+=19});
+ g+=hb('ew-epr',18,22,304,112)+hb('ew-lim',396,8,80,56)+hb('ew-egt',28,146,294,86)+hb('ew-n1',28,240,294,88)+hb('ew-n2',56,332,250,30)+hb('ew-ff',56,364,250,34)+hb('ew-fob',322,238,156,34)+hb('ew-flap',312,284,166,60)+hb('ew-memoL',6,410,302,146)+hb('ew-memoR',316,410,160,116)+hb('ew-sts',196,526,70,32);
  if(st.stsRem)g+=`<rect x="204" y="532" width="54" height="22" fill="none" stroke="${W}" stroke-width="1.4"/>`+tx(231,549,'STS',W,15);
  return g};
 /* SD 480x480 — páginas */
@@ -233,15 +244,16 @@ const sdIn=(page)=>{let g=`<rect width="480" height="480" fill="#030608"/>`+page
  const sg=v=>(v>0?'+':'')+v;g+=tx(14,448,'TAT',W,13,'start')+tx(92,448,sg(st.tat),G,15,'end')+tx(98,448,'°C',CY,12,'start')+tx(14,468,'SAT',W,13,'start')+tx(92,468,sg(st.sat),G,15,'end')+tx(98,468,'°C',CY,12,'start');
  const [hh,mm]=st.utc.split('H');g+=tx(214,460,hh,G,17,'end')+tx(222,460,'H',CY,12)+tx(232,460,mm,G,15,'start');
  g+=tx(312,456,'GW',W,13,'start')+tx(432,456,st.eng||st.ph>1?String(Math.round(st.gw*10)*100):'--',G,16,'end')+tx(468,456,'KG',CY,12,'end');
+ g+=hb('sd-title',6,6,200,34)+hb('sd-body',6,42,468,382)+hb('sd-tat',6,432,162,44)+hb('sd-utc',172,432,126,44)+hb('sd-gw',302,432,172,44);
  return g};
 /* conjunto das telas conforme falhas, brilho e ECAM/ND XFR */
 const blank=(w,h)=>`<rect width="${w}" height="${h}" fill="#000"/>`+tx(w/2,h/2,L==='en'?'DISPLAY OFF':'TELA APAGADA','#33404c',14);
-const ecamTwo=(scale=1)=>{const up=!st.uprF&&st.brtU,lw=!st.lwrF&&st.brtL;let a,b;
+const ecamTwo=(scale=.72)=>{const up=!st.uprF&&st.brtU,lw=!st.lwrF&&st.brtL;let a,b;
  if(up){a=ewdIn();b=lw?sdIn():blank(480,480)}else if(lw){a=blank(480,560);b=st.hold?sdIn(st.hold):`<g transform="translate(34,0) scale(0.857)">${ewdIn()}</g>`}else{a=blank(480,560);b=blank(480,480)}
  const fr=(c,y,h,id)=>`<g transform="translate(20,${y})"><rect x="-12" y="-12" width="504" height="${h+24}" rx="10" fill="#2a3440" stroke="${H(id)?HL:'#151b22'}" stroke-width="${H(id)?4:2}"/><g data-id="${id}" class="sym">${c}</g></g>`;
  let s=fr(a,16,560,'ewd')+fr(b,612,480,'sd');let hgt=1110;
  if(st.xfrE!=='NORM'&&!up&&!lw){s+=`<g transform="translate(20,1126)"><rect x="-12" y="-12" width="504" height="584" rx="10" fill="#2a3440"/>${tx(240,8,'ND '+(st.xfrE==='CAPT'?'1 (CAPT)':'2 (F/O)'),'#cfd8e3',12)}<g transform="translate(0,14)">${ewdIn()}</g></g>`;hgt=1720}
- return `<svg viewBox="0 0 520 ${hgt}" style="width:100%;max-width:${Math.round(560*scale)}px;display:block;margin:auto" role="img" aria-label="ECAM">${s}</svg>`};
+ return `<svg viewBox="0 0 520 ${hgt}" style="width:100%;max-width:${Math.round(560*scale)}px;max-height:${scale>1?"calc(100vh - 150px)":"none"};display:block;margin:auto" role="img" aria-label="ECAM">${s}</svg>`};
 /* fases de voo */
 const phSVG=()=>{let g=`<rect width="700" height="330" rx="10" fill="#0b1426"/>`;const xs=i=>30+(i-1)*70;
  g+=`<path d="M30 250 L170 250 L240 250 L310 150 L380 90 L450 90 L520 160 L590 250 L660 250" fill="none" stroke="#5a7aa0" stroke-width="3"/>`;
@@ -355,8 +367,8 @@ const docs=()=>{const D=window.ECAM_DOC;if(!D)return '';if(mode==='G')return `<i
  const sec=s=>{let b=`<h3 id="ecf-${s.n}" style="margin:24px 0 8px"><span class="fcn">${s.n}</span> ${x(s.t)}</h3>`;if(s.tbl)b+=`<div class="scroll"><table class="gl">${s.tbl.map((r,i)=>`<tr>${r.map(c=>i?`<td>${x(c)}</td>`:`<th>${x(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;if(s.b)b+=x(s.b).split('\n').map(l=>`<p style="margin:4px 0">${l}</p>`).join('');if(s.info)b+=s.info.map(k=>`<div class="card" style="margin:8px 0;padding:12px 16px"><b>${x(INFO[k][0])}</b><ul style="margin:6px 0 0">${INFO[k][1].map(l=>`<li>${x(l[0])}</li>`).join('')}</ul></div>`).join('');return b};
  return `<p class="note">${t('fcomnote')}</p><div class="row" style="gap:6px;flex-wrap:wrap">${D.manual.map(s=>`<button class="chip" style="min-height:34px;background:none" data-fc="${s.n}">${s.n}</button>`).join('')}</div>${D.manual.map(sec).join('')}`};
 /* render */
-const drawRight=()=>{const el=root&&root.querySelector('#ec-right');if(!el)return;const tabs=`<div class="seg" style="margin-bottom:8px">${['E','A','I','L'].map(v=>`<button data-vw="${v}" aria-selected="${vw===v}">${t('v'+v)}</button>`).join('')}</div>`;let body;
- if(vw==='E')body=`<p class="note hl6">${t('ewd')} / ${t('sd')}</p>`+ecamTwo(1);else if(vw==='A')body=phSVG()+`<div style="margin-top:10px">${ecamTwo(.8)}</div>`;else if(vw==='I')body=`<svg viewBox="0 0 480 560" style="width:100%;display:block">${(!st.uprF&&st.brtU)?ewdIn():blank(480,560)}</svg>`;else body=`<p class="note hl6">${t('vL')}</p>${locSVG()}`;
+const drawRight=()=>{const el=root&&root.querySelector('#ec-right');if(!el)return;const tabs=`<div class="seg" style="margin-bottom:8px">${['E','I','S','A','L'].map(v=>`<button data-vw="${v}" aria-selected="${vw===v}">${t('v'+v)}</button>`).join('')}</div>`;let body;
+ if(vw==='E')body=`<p class="note hl6">${t('ewd')} / ${t('sd')}</p>`+ecamTwo(1.2);else if(vw==='A')body=phSVG()+`<div style="margin-top:10px">${ecamTwo(.8)}</div>`;else if(vw==='I')body=`<svg viewBox="0 0 480 560" style="width:100%;display:block">${(!st.uprF&&st.brtU)?ewdIn():blank(480,560)}</svg>`;else if(vw==='S')body=`<svg viewBox="0 0 480 480" style="width:100%;display:block">${(!st.lwrF&&st.brtL)?sdIn(st.hold||''):blank(480,480)}</svg>`;else body=`<p class="note hl6">${t('vL')}</p>${locSVG()}`;
  el.innerHTML=tabs+body};
 const render=()=>{calc();const m=M[mi];
  root.querySelector('#ec-mods').innerHTML=M.map((mm,i)=>`<button data-mod="${i}" aria-selected="${(mode==='C'||mode==='S')&&i===mi}">${x(mm.name)}</button>`).join('')+['P','E','G','F'].map(k=>`<button data-mod="${k}" aria-selected="${mode===k}">${t('m'+k)}</button>`).join('');
@@ -383,7 +395,7 @@ const CSS=`<style>.ovh2{background:#5b6b78;padding:12px;border-radius:10px;displ
 .ill{overflow:hidden;border-radius:12px;background:#0b1426}.ill img{display:block;width:100%;height:auto;animation:kb 16s ease-in-out infinite alternate;transform-origin:45% 50%}@keyframes kb{0%{transform:scale(1)}100%{transform:scale(1.12) translate(-2%,1%)}}
 .spin{animation:vspin .8s linear infinite}@keyframes vspin{to{transform:rotate(360deg)}}.flow{stroke-dasharray:10 8;animation:hflow 1s linear infinite}@keyframes hflow{to{stroke-dashoffset:-18}}@media(prefers-reduced-motion:reduce){.ill img,.flow,.spin{animation:none}}
 .fpn{background:#4f5f6c;border-radius:8px;padding:6px 4px 8px;display:grid;gap:4px}.fpt{font:700 11px Saira,Arial;color:#fff;text-align:center;letter-spacing:.08em}.ped2{background:#2b3440;border-radius:10px;padding:10px;display:grid;gap:10px}.prow{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.cg{display:flex;flex-direction:column;gap:4px;align-items:center}.cgl{font:600 10.5px Saira,Arial;color:#cfd8e3;text-align:center}.vsel{flex-wrap:wrap;justify-content:center}.apb,.tob,.pdb,.kn .rst{width:auto!important;padding:0 6px;font-size:10px}.rst{min-height:34px;padding:0 10px;font:700 11px Saira,Arial;background:#16191d;color:#e7eef9;border:1px solid #444c56;border-radius:6px}.apb.on{color:#2fd47a;border-color:#2fd47a}.tob{background:#5a1010;color:#fff;border-color:#a33}.pdb.on{color:#22c8ec;border-color:#22c8ec}.lcd{font:600 13px 'Courier New',monospace;color:#ffb020;background:#0b0f14;padding:6px 8px;border-radius:4px;min-width:70px;text-align:center}.prl{display:flex;gap:8px;align-items:center;background:#16191d;border:1px solid #444c56;border-radius:6px;padding:4px 10px;font:700 12px Saira,Arial;cursor:pointer}
-@media(max-width:820px){.acg{grid-template-columns:minmax(0,1fr)}.ecp{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>`;
+.hlp{animation:hlp 1.2s ease-in-out infinite}@keyframes hlp{50%{stroke-opacity:.35;fill-opacity:.4}}#ec-right{position:sticky;top:8px;align-self:start}@media(max-width:820px){#ec-right{position:static}}@media(max-width:820px){.acg{grid-template-columns:minmax(0,1fr)}.ecp{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>`;
 const CSSx=s=>s.replace(/[^a-zA-Z0-9-]/g,'\\$&');
 const open=(container,lang)=>{L=lang;root=container;mi=0;si=0;mode='C';ex=0;st=null;lastAlert='';
  root.innerHTML=CSS+`<div class="seg" id="ec-mods" style="margin-bottom:12px"></div><div id="ec-top"></div><div id="ec-doc"></div><div class="acg" style="margin-top:8px"><div id="ec-left"></div><div id="ec-right"></div></div><div class="row" id="ec-nav" style="justify-content:space-between;margin-top:14px"></div><p class="note">${t('note')}</p>`;
