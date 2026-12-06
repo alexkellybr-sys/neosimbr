@@ -66,7 +66,7 @@ blocks:[
    {n:{pt:'Comunicações',en:'Communications'},neo:'comm',quiz:[
     Q('O RMP (Radio Management Panel) serve para:','The RMP (Radio Management Panel) is used to:',[['Sintonizar os rádios VHF/HF','Tune VHF/HF radios'],['Controlar o volume da cabine','Control cabin volume'],['Ligar o transponder','Switch on the transponder']],0),
     Q('O ACP (Audio Control Panel) serve para:','The ACP (Audio Control Panel) is used to:',[['Escolher o que ouvir e por onde transmitir','Choose what to listen to and transmit on'],['Programar o FMS','Program the FMS'],['Testar as luzes','Test the lights']],0)]},
-   {n:{pt:'Oxigênio',en:'Oxygen'},quiz:[
+   {n:{pt:'Oxigênio',en:'Oxygen'},neo:'oxy',quiz:[
     Q('As máscaras de passageiros caem automaticamente quando a altitude de cabine passa de cerca de:','Passenger masks drop automatically when cabin altitude exceeds about:',[['8.000 ft','8,000 ft'],['14.000 ft','14,000 ft'],['25.000 ft','25,000 ft']],1),
     Q('O oxigênio dos passageiros vem de:','Passenger oxygen comes from:',[['Um cilindro grande','A large cylinder'],['Geradores químicos','Chemical generators'],['O sistema de bleed','The bleed system']],1)]},
    {n:{pt:'Portas',en:'Doors'},quiz:[
