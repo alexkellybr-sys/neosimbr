@@ -7,7 +7,7 @@ blocks:[
   desc:{pt:'Os sistemas da aeronave, um capítulo por sistema, cada um com quiz.',en:'Aircraft systems, one chapter per system, each with a quiz.'},
   practice:{pt:'Prática 1 — Preparação de cabine e flows',en:'Practice 1 — Cockpit preparation and flows'},
   lessons:[
-   {n:{pt:'Introdução e generalidades da aeronave',en:'Introduction and aircraft general'}},
+   {n:{pt:'Introdução e generalidades da aeronave',en:'Introduction and aircraft general'},neo:'intro'},
    {n:{pt:'Ar-condicionado',en:'Air conditioning'},neo:'ac',quiz:[
     Q('Para que serve o trim air?','What is trim air used for?',[['Regular a pressão de saída dos packs','Regulate pack outlet pressure'],['Ajustar a temperatura de cada zona adicionando ar quente','Fine-tune each zone temperature by adding hot air'],['Ajustar a temperatura adicionando ar frio','Fine-tune temperature by adding cold air']],1),
     Q('Quantos packs de ar-condicionado o A320 tem?','How many air conditioning packs does the A320 have?',[['1','1'],['2','2'],['3','3']],1)]},
