@@ -8,7 +8,7 @@ const TXT={
  mP:T('Praticar livre (oxigênio)','Free practice (oxygen)'),mE:T('Exercícios','Exercises'),mG:T('Glossário','Glossary'),mF:T('Manual NEOSIMBR (FCOM)','NEOSIMBR manual (FCOM)'),
  ovh:T('Overhead — painel OXYGEN','Overhead — OXYGEN panel'),ped:T('Console lateral — caixa da máscara de oxigênio do piloto','Side console — pilot oxygen mask stowage box'),ecp:T('',''),
  glare:T('Alertas principais','Master alerts'),snd:T('Som','Sound'),
- vE:T('ECAM DOOR/OXY e cabine','ECAM DOOR/OXY and cabin'),vI:T('E/WD','E/WD'),vL:T('Onde fica','Location'),vV:T('Vídeo de instrução','Training video'),
+ vE:T('ECAM DOOR/OXY e cabine','ECAM DOOR/OXY and cabin'),vI:T('E/WD','E/WD'),vL:T('Onde fica','Location'),vV:T('Vídeo de instrução','Training video'),vD:T('Ilustrações','Illustrations'),
  fwd:T('Ativar','Activate'),fails:T('Falhas (instrutor)','Failures (instructor)'),reset:T('Reiniciar','Reset'),
  check:T('Verificar','Check'),ok:T('Correto!','Correct!'),nok:T('Ainda não. Confira o painel, a máscara e o ECAM.','Not yet. Check the panel, the mask and the ECAM.'),ex:T('Exercício','Exercise'),
  sumHint:T('Clique em qualquer comando ou indicação para ver todos os estados.','Click any control or indication to see all its states.'),states:T('Toque em cada estado:','Tap each state:'),allsym:T('Todos os itens:','All items:'),
@@ -78,7 +78,7 @@ M.push({id:'more',name:T('3. Além do CBT — despressurização e fumaça','3. 
  {t:T('Callouts padrão: "OXYGEN MASKS ON" / "CREW COMMUNICATION ESTABLISHED"; "EMERGENCY DESCENT" (PF) e o PNF avisa o ATC; PA: "EMERGENCY DESCENT, EMERGENCY DESCENT".','Standard callouts: "OXYGEN MASKS ON" / "CREW COMMUNICATION ESTABLISHED"; "EMERGENCY DESCENT" (PF) and the PNF informs ATC; PA: "EMERGENCY DESCENT, EMERGENCY DESCENT".'),s:{flowC:1}},
  {t:T('HIGH ALT LANDING (opcional, painel OXYGEN): para aeroportos altos, sobe o limite de queda automática das máscaras para cerca de 16 000 ft.','HIGH ALT LANDING (optional, OXYGEN panel): for high airports, raises the automatic mask drop threshold to about 16,000 ft.'),s:{flowC:0,smoke:0},hl:['o-hal'],end:1}
 ].map(s=>Object.assign({v:'E'},s))});
-M.find(z=>z.id==='nor').scenes[14].v='V';M.find(z=>z.id==='sys').scenes[3].v='V';
+M.find(z=>z.id==='nor').scenes[14].v='V';M.find(z=>z.id==='sys').scenes[0].v='D';M.find(z=>z.id==='sys').scenes[2].v='D';M.find(z=>z.id==='sys').scenes[3].v='V';
 const S_=(pt,en,p)=>[T(pt,en),p||{}];
 const INFO={
  'o-crew':[T('CREW SUPPLY','CREW SUPPLY'),[S_('Normal (apagado): válvula aberta, oxigênio para as máscaras','Normal (off): valve open, oxygen to the masks'),S_('OFF branco: válvula fechada (OXY âmbar no DOOR)','White OFF: valve closed (amber OXY on DOOR)',{crew:0})]],
@@ -222,8 +222,8 @@ const docs=()=>{const D=window.OXY_DOC;if(!D)return '';if(mode==='G')return `<in
  const sec=s=>{let b=`<h3 id="oxf-${s.n}" style="margin:24px 0 8px"><span class="fcn">${s.n}</span> ${x(s.t)}</h3>`;if(s.tbl)b+=`<div class="scroll"><table class="gl">${s.tbl.map((r,i)=>`<tr>${r.map(c=>i?`<td>${x(c)}</td>`:`<th>${x(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;if(s.b)b+=x(s.b).split('\n').map(l=>`<p style="margin:4px 0">${l}</p>`).join('');if(s.info)b+=s.info.map(k=>`<div class="card" style="margin:8px 0;padding:12px 16px"><b>${x(INFO[k][0])}</b><ul style="margin:6px 0 0">${INFO[k][1].map(l=>`<li>${x(l[0])}</li>`).join('')}</ul></div>`).join('');return b};
  return `<p class="note">${t('fcomnote')}</p><div class="row" style="gap:6px;flex-wrap:wrap">${D.manual.map(s=>`<button class="chip" style="min-height:34px;background:none" data-fc="${s.n}">${s.n}</button>`).join('')}</div>${D.manual.map(sec).join('')}`};
 /* render */
-const drawRight=()=>{const el=root&&root.querySelector('#ox-right');if(!el)return;const tabs=`<div class="seg" style="margin-bottom:8px">${['E','I','V','L'].map(v=>`<button data-vw="${v}" aria-selected="${vw===v}">${t('v'+v)}</button>`).join('')}</div>`;let body;
- if(vw==='E')body=doorSVG()+`<div style="margin-top:10px">${ewdMemo()}</div>`;else if(vw==='I')body=ewdMemo()+`<div style="margin-top:10px">${doorSVG()}</div>`;else if(vw==='V')body=vidH();else body=`<p class="note hl6">${t('vL')}</p>${locSVG()}`;
+const drawRight=()=>{const el=root&&root.querySelector('#ox-right');if(!el)return;const tabs=`<div class="seg" style="margin-bottom:8px">${['E','I','D','V','L'].map(v=>`<button data-vw="${v}" aria-selected="${vw===v}">${t('v'+v)}</button>`).join('')}</div>`;let body;
+ if(vw==='E')body=doorSVG()+`<div style="margin-top:10px">${ewdMemo()}</div>`;else if(vw==='I')body=ewdMemo()+`<div style="margin-top:10px">${doorSVG()}</div>`;else if(vw==='V')body=vidH();else if(vw==='D')body=`<p class="note hl6">${L==='en'?'NEOSIMBR illustrations — oxygen systems (blue: crew · green: passengers · orange: portable) and the crew mask':'Ilustrações NEOSIMBR — sistemas de oxigênio (azul: pilotos · verde: passageiros · laranja: portátil) e a máscara dos pilotos'}</p>${['oxy3d','oxymask'].map((f,i)=>`<div class="ill" style="margin-top:${i?10:0}px"><img src="img/${f}.jpg" alt="" draggable="false" ${i?'style="animation:none"':''}></div>`).join('')}<p class="note">${L==='en'?'Illustrative images: on the real A320 the EMERGENCY knob is on the mask regulator, not on the box.':'Imagens ilustrativas: no A320 real o botão EMERGENCY fica no regulador da máscara, não na caixa.'}</p>`;else body=`<p class="note hl6">${t('vL')}</p>${locSVG()}`;
  el.innerHTML=tabs+body};
 const render=()=>{calc();const m=M[mi];
  root.querySelector('#ox-mods').innerHTML=M.map((mm,i)=>`<button data-mod="${i}" aria-selected="${(mode==='C'||mode==='S')&&i===mi}">${x(mm.name)}</button>`).join('')+['P','E','G','F'].map(k=>`<button data-mod="${k}" aria-selected="${mode===k}">${t('m'+k)}</button>`).join('');
