@@ -248,11 +248,7 @@ const two=(big)=>{const p=`<g>${pfdIn()}</g>`,n=`<g>${ndIn()}</g>`;const pf=st.p
  if(big==='P')return `<svg viewBox="0 0 400 400" style="width:100%;display:block;border-radius:10px" role="img" aria-label="PFD">${pfdIn()}${H('pfd')?`<rect x="2" y="2" width="396" height="396" fill="none" stroke="${HL}" stroke-width="4"/>`:''}</svg>`;
  if(big==='N')return `<svg viewBox="0 0 400 400" style="width:100%;display:block;border-radius:10px" role="img" aria-label="ND">${ndIn()}</svg>`;
  return `<svg viewBox="0 0 820 410" style="width:100%;display:block;border-radius:10px" role="img" aria-label="PFD ND"><rect width="820" height="410" fill="#1a222c" rx="10"/><g transform="translate(5 5)">${st.pfdF&&!st.xfr?`<rect width="400" height="400" fill="#000"/>`+tx(200,200,'',W,12):a[0]}${H('pfd')?`<rect x="1" y="1" width="398" height="398" fill="none" stroke="${HL}" stroke-width="4"/>`:''}</g><g transform="translate(415 5)">${st.pfdF?pfdIn():a[1]}${H('nd')?`<rect x="1" y="1" width="398" height="398" fill="none" stroke="${HL}" stroke-width="4"/>`:''}</g></svg>`};
-const locSVG=()=>{const bx=(x0,y,w,hh,lab,hi,c='#7b8a97')=>`<rect x="${x0}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${hi?HL:c}" stroke="${hi?HL:'#5b6b78'}" stroke-width="${hi?3:1}"/><text x="${x0+w/2}" y="${y+hh/2+4}" fill="${hi?'#0a1c3a':W}" font-size="11" font-weight="600" text-anchor="middle" ${F}>${lab}</text>`;
- let g=`<rect width="600" height="300" fill="#0b1426" rx="12"/>`+bx(30,30,540,40,'GLARESHIELD',0,'#3a4654')+bx(40,38,120,24,'EFIS CAPT',H('p-efis'))+bx(230,38,140,24,'FCU',H('p-fcu'))+bx(440,38,120,24,'EFIS F/O',0)+bx(170,38,50,24,'CHRONO',H('chr'))+bx(380,38,50,24,'CHRONO',0);
- g+=bx(30,90,120,90,'PFD 1',H('pfd'),'#26323f')+bx(160,90,120,90,'ND 1',H('nd'),'#26323f')+bx(320,90,120,90,'ND 2',0,'#26323f')+bx(450,90,120,90,'PFD 2',0,'#26323f')+bx(240,190,120,70,'E/WD · SD',0,'#26323f')+bx(30,200,120,40,L==='en'?'MISC (bright/XFR)':'MISC (brilho/XFR)',H('pfdB')||H('ndB')||H('xfr'));
- return `<svg viewBox="0 0 600 300" style="width:100%;display:block;border-radius:12px" role="img" aria-label="Cockpit">${g}</svg>`};
-/* painéis */
+const locSVG=()=>window.PHOT.loc(['gs','mip'],L==='en',{ck:1});
 const PG='#5b6e7e',LBL='#f2f5f8';
 const scr=(x0,y0)=>`<circle cx="${x0}" cy="${y0}" r="4.5" fill="#8796a3" stroke="#2c3843"/>`;
 const zt=(x0,y0,s,sz=11,c=LBL,a='middle',w=700)=>`<text x="${x0}" y="${y0}" fill="${c}" font-size="${sz}" font-weight="${w}" text-anchor="${a}" ${F} pointer-events="none">${s}</text>`;

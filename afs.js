@@ -534,13 +534,7 @@ const stsPg=()=>{let g=`<rect width="600" height="420" fill="#050b14" rx="12"/>`
  if(inop.length){g+=tx(580,56,'INOP SYS',W,13,'end','text-decoration="underline"');inop.forEach((l,i)=>{g+=tx(580,80+i*22,l.tx.split(': ')[1],A,13,'end')})}return g};
 const simplePg=(n,s)=>`<rect width="600" height="420" fill="#050b14" rx="12"/>${tx(28,26,n,W,16,'start','text-decoration="underline"')}${tx(300,200,s,'#9fb0c9',13)}`;
 const sdSVG=()=>{const p=st.sd;const b=p==='STS'?stsPg():p==='CRZ'?simplePg('CRUISE',L==='en'?'Cruise page (not simulated here)':'Página de cruzeiro (não simulada aqui)'):simplePg(p==='FCTL'?'F/CTL':p,t('notsim'));return `<svg viewBox="0 0 600 420" style="width:100%;display:block;border-radius:12px" role="img" aria-label="SD ${p}">${b}</svg>`};
-const locSVG=()=>{const bx=(x0,y,w,hh,lab,hi,c='#7b8a97')=>`<rect x="${x0}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${hi?HL:c}" stroke="${hi?HL:'#5b6b78'}" stroke-width="${hi?3:1}"/><text x="${x0+w/2}" y="${y+hh/2+4}" fill="${hi?'#0a1c3a':W}" font-size="11" font-weight="600" text-anchor="middle" ${F}>${lab}</text>`;
- let g=`<rect width="600" height="420" fill="#0b1426" rx="12"/>`;g+=`<path d="M20 60 L580 60 L560 120 L40 120 Z" fill="#3a4654"/>`+bx(60,72,90,36,'EFIS CMT',H('fd1'))+bx(170,72,260,36,'FCU',H('fcu')||H('ap1')||H('appr'))+bx(450,72,90,36,'EFIS CO',H('fd2'));
- g+=bx(40,140,120,90,'PFD 1 · ND 1',0,'#26323f')+bx(440,140,120,90,'PFD 2 · ND 2',0,'#26323f')+bx(240,140,120,90,'ECAM',0,'#26323f');
- g+=`<path d="M200 250 L400 250 L420 410 L180 410 Z" fill="#3a4654"/>`+bx(205,262,80,70,'MCDU 1',vw==='M'||H('mcdu'))+bx(315,262,80,70,'MCDU 2',vw==='M')+bx(262,340,76,60,L==='en'?'THR LEVERS':'MANETES',H('thr-CL')||H('disc'));
- g+=bx(40,320,90,40,'SIDE STICK',H('to'))+bx(470,320,90,40,'SIDE STICK',0);
- return `<svg viewBox="0 0 600 420" style="width:100%;display:block;border-radius:12px" role="img" aria-label="Cockpit">${g}</svg>`};
-/* painel: FCU, EFIS, manetes */
+const locSVG=()=>window.PHOT.loc(['gs'],L==='en',{ck:1});
 const win=(lab,val,dot,id)=>`<div class="fw${H(id)?' hlb':''}"><span class="fwl">${lab}</span><span class="fwv">${val}${dot?'<b>●</b>':''}</span></div>`;
 const knob=(k)=>`<div class="kn4">${['dn','push','pull','up'].map(a=>`<button data-id="${k}-${a}" class="${H(k+'-'+a)?'hl':''}">${a==='dn'?'▼':a==='up'?'▲':a==='push'?'PUSH':'PULL'}</button>`).join('')}</div>`;
 const FPB=(id,lab,on)=>`<button class="fpb${on?' on':''}${H(id)?' hl':''}" data-id="${id}"><i></i>${lab}</button>`;

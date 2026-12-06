@@ -119,8 +119,7 @@ const tailSVG=()=>{let g=`<rect width="700" height="320" rx="12" fill="#9fc3e6"/
  g+=`<rect x="80" y="246" width="250" height="60" rx="8" fill="url(#rc-or)" stroke="#7a3400"/>`+tx(205,270,'FLIGHT RECORDER','#1a0a00',14,'middle','font-weight="800"')+tx(205,290,'DO NOT OPEN','#1a0a00',12,'middle','font-weight="700"')+`<rect x="330" y="262" width="40" height="26" rx="6" fill="#2b2f33"/>`+tx(350,302,'ULB','#0a1c3a',11);
  g+=tx(420,280,L==='en'?'ULB: underwater beacon (~30 days)':'ULB: sinalizador subaquático (~30 dias)','#0a1c3a',12,'start');
  return `<svg viewBox="0 0 700 320" style="width:100%;display:block">${g}</svg>`};
-const locSVG=()=>{const b=(x0,y,w,hh,lab,hi)=>`<rect x="${x0}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${hi?HL:'#7b8a97'}" stroke="${hi?HL:'#5b6b78'}"/><text x="${x0+w/2}" y="${y+hh/2+4}" fill="${hi?'#0a1c3a':W}" font-size="11" font-weight="600" text-anchor="middle" ${F}>${lab}</text>`;
- return `<svg viewBox="0 0 700 360" style="width:100%;display:block"><rect width="700" height="360" rx="12" fill="#0b1426"/>${b(150,14,400,30,'OVERHEAD: RCDR (GND CTL · CVR ERASE · CVR TEST)',1)}${b(110,58,480,26,'GLARESHIELD',0)}${b(40,96,620,80,'PFD · ND · E/WD · SD · ND · PFD',0)}${b(250,190,200,60,'PEDESTAL: DFDR EVENT · AIDS PRINT',1)}${b(250,256,200,60,'PRINTER',1)}${b(300,326,100,26,'AREA MIC (overhead)',1)}</svg>`};
+const locSVG=()=>window.PHOT.loc(['rcdr'],L==='en');
 const FL=[['dfdrF','DFDR FAULT'],['cvrF','CVR FAULT']];
 const sim=()=>{const sc=mode==='C'&&M[mi].scenes[si],need=sc&&sc.need||[];let h='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">';
  if(mode==='P'||mode==='E'){h+=`<button data-id="sw-eng" style="min-height:36px">${L==='en'?'Engines ':'Motores '}${st.eng?'ON':'OFF'}</button><button data-id="sw-t" style="min-height:36px">${L==='en'?'+5 min':'Avançar 5 min'}</button><button data-id="sw-pk" style="min-height:36px">PARK BRK ${st.pk?'ON':'OFF'}</button>`}

@@ -262,9 +262,7 @@ const phSVG=()=>{let g=`<rect width="700" height="330" rx="10" fill="#0b1426"/>`
  for(let i=1;i<=10;i++){const on=st.ph===i;g+=`<g data-id="ph-${i}" class="sym"><circle cx="${xs(i)}" cy="200" r="16" fill="${on?HL:'#1c2a3e'}" stroke="${H('ph-'+i)?HL:'#5a7aa0'}" stroke-width="2"/>${tx(xs(i),206,String(i),on?'#0a1c3a':W,14,'middle','font-weight="700"')}</g>`+tx(xs(i),286,x(PH[i]).split(' (')[0].slice(0,13),'#cfd8e3',9.5)+tx(xs(i),306,AP[i],G,10)}
  g+=tx(16,306,'SD:',G,10,'start')+tx(350,24,L==='en'?'FWC flight phases (click a phase in practice mode)':'Fases do FWC (clique numa fase no modo prática)','#cfd8e3',12);
  return `<svg viewBox="0 0 700 330" style="width:100%;display:block">${g}</svg>`};
-const locSVG=()=>{const b=(x0,y,w,hh,lab,hi)=>`<rect x="${x0}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${hi?HL:'#7b8a97'}" stroke="${hi?HL:'#5b6b78'}"/><text x="${x0+w/2}" y="${y+hh/2+4}" fill="${hi?'#0a1c3a':W}" font-size="11" font-weight="600" text-anchor="middle" ${F}>${lab}</text>`;
- return `<svg viewBox="0 0 700 380" style="width:100%;display:block"><rect width="700" height="380" rx="12" fill="#0b1426"/>${b(150,14,400,60,'OVERHEAD',0)}${b(110,88,480,32,'GLARESHIELD (MASTER WARN / CAUT)',1)}${b(40,134,90,90,'PFD 1',0)}${b(140,134,90,90,'ND 1',0)}${b(300,128,100,70,'E/WD',1)}${b(300,204,100,70,'SD',1)}${b(470,134,90,90,'ND 2',0)}${b(570,134,90,90,'PFD 2',0)}${b(270,290,160,74,'PEDESTAL: SWITCHING + ECAM CP',1)}</svg>`};
-/* painéis: glareshield master, overhead ELEC, pedestal SWITCHING + ECAM CP */
+const locSVG=()=>window.PHOT.loc(['mip','ped'],L==='en',{ck:1});
 const PG='#5b6e7e',LBL='#f2f5f8';
 const scr=(x0,y0)=>`<circle cx="${x0}" cy="${y0}" r="4.5" fill="#8796a3" stroke="#2c3843"/>`;
 const zt=(x0,y0,s,sz=11,c=LBL,a='middle',w=700)=>`<text x="${x0}" y="${y0}" fill="${c}" font-size="${sz}" font-weight="${w}" text-anchor="${a}" ${F} pointer-events="none">${s}</text>`;

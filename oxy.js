@@ -164,8 +164,7 @@ const ewdMemo=()=>{let g=`<rect width="480" height="200" fill="#030608"/><line x
  st.ewd.forEach(l=>{if(l.r){g+=tx(322,y2,l.tx,{G:G,A:A,M:MG}[l.c]||W,16,'start');y2+=20}else if(l.t1){const c=l.c==='R'?R:A;g+=tx(14,y,l.t1,c,16,'start','text-decoration="underline"')+tx(14+l.t1.length*10+8,y,l.t2,c,16,'start');y+=20}else{g+=tx(l.ind?30:14,y,l.tx,{G:G,B:BL,W:W}[l.c]||W,16,'start');y+=20}});
  g+=hb('ew-memoL',6,22,302,174);
  return `<p class="note hl6">E/WD (${L==='en'?'lower area':'área de baixo'})</p><svg viewBox="0 0 480 200" style="width:100%;display:block">${g}</svg>`};
-const locSVG=()=>{const b=(x0,y,w,hh,lab,hi)=>`<rect x="${x0}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${hi?HL:'#7b8a97'}" stroke="${hi?HL:'#5b6b78'}"/><text x="${x0+w/2}" y="${y+hh/2+4}" fill="${hi?'#0a1c3a':W}" font-size="11" font-weight="600" text-anchor="middle" ${F}>${lab}</text>`;
- return `<svg viewBox="0 0 700 400" style="width:100%;display:block"><rect width="700" height="400" rx="12" fill="#0b1426"/>${b(150,14,400,30,'OVERHEAD: OXYGEN panel',1)}${b(110,58,480,26,'GLARESHIELD (LOUDSPEAKERS)',0)}${b(40,96,620,80,'PFD · ND · E/WD · SD (DOOR/OXY) · ND · PFD',1)}${b(250,190,200,130,'PEDESTAL',0)}${b(20,190,110,150,'CAPT MASK BOX',1)}${b(570,190,110,150,'F/O MASK BOX',1)}${b(140,350,150,36,'SMOKE HOOD / BOTTLE',1)}${b(410,350,150,36,'OBSERVER MASK(S)',0)}</svg>`};
+const locSVG=()=>window.PHOT.loc(['oxy'],L==='en');
 const FL=[['regLo','REGUL LO PR'],['psiLo','CREW OXY < 1500 PSI'],['dep','CABIN DEPRESSURIZATION']];
 const sim=()=>{const sc=mode==='C'&&M[mi].scenes[si],need=sc&&sc.need||[];let h='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">';
  h+=`<button data-id="spk" style="min-height:36px" class="${H('spk')?'hl':''}">${L==='en'?'Loudspeakers ':'Alto-falantes '}${st.spk?'ON':'OFF'}</button>`;

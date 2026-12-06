@@ -122,19 +122,16 @@ const ewdSVG=()=>{let g=`<rect width="600" height="170" fill="#050b14" rx="12"/>
  st.ewd.forEach((l,i)=>{const y=44+i*24;g+=`<text x="24" y="${y}" fill="${c(l)}" font-size="16" ${F} xml:space="preserve">${l.tx}</text>`;if(l.box)g+=`<rect x="18" y="${y-17}" width="${l.tx.length*10+12}" height="23" fill="none" stroke="${c(l)}" stroke-width="1.2"/>`});
  return `<svg viewBox="0 0 600 170" style="width:100%;display:block;border-radius:12px;${H('ewd')?'outline:3px solid '+HL+';outline-offset:2px':''}" role="img" aria-label="E/WD">${g}</svg>`};
 const PB=(id,label,top,topOn,bot,botOn,botCol)=>`<button class="pbk${H(id)?' hl':''}" data-id="${id}"><span class="pbl">${label}</span><span class="pbf"><i style="color:${topOn?A:'#3a3f47'}">${top}</i><i style="color:${botOn?botCol:'#3a3f47'}">${bot}</i></span></button>`;
-const panel=()=>{calc();return `<div class="ovh2"><div class="orow" style="justify-content:flex-start;gap:24px">${PB('pb-blow','BLOWER','FAULT',st.fB,'OVRD',st.ovB,'#fff')}${PB('pb-ext','EXTRACT','FAULT',st.fE,'OVRD',st.ovE,'#fff')}${PB('pb-fans','CAB FANS','',0,'OFF',!st.fans,'#fff')}</div></div>`};
+const panel=()=>{calc();const P=window.PHOT;
+ let g=P.pb(H,'pb-blow',14,24,72,70,'FAULT',st.fB,'OVRD',st.ovB,'#fff')+P.pb(H,'pb-ext',148,24,72,70,'FAULT',st.fE,'OVRD',st.ovE,'#fff')+P.pb(H,'pb-fans',346,40,70,64,'',0,'OFF',!st.fans,'#fff');
+ return `<div style="max-width:640px">${P.svg('ovh_vent.jpg',534,120,g,'VENTILATION',H('ovh'))}</div>`+P.cap(L==='en')};
 const ECPK=['ENG','BLEED','PRESS','ELEC','HYD','FUEL','APU','COND','DOOR','WHEEL','F/CTL','ALL'];
 const ecpH=()=>`<div class="ecp">${ECPK.map(k=>`<button data-id="ecp-${k==='F/CTL'?'FCTL':k}" class="${H('ecp-'+k)?'hl':''}${st.sd===k?' on':''}">${k}</button>`).join('')}<button data-id="ecp-CLR" class="clr${H('ecp-CLR')?' hl':''}">CLR</button><button data-id="ecp-STS" class="${H('ecp-STS')?'hl':''}${st.sd==='STS'?' on':''}">STS</button><button data-id="ecp-RCL">RCL</button><button data-id="ecp-CLR" class="clr">CLR</button></div>`;
 const sim=()=>{const sc=mode==='C'&&M[mi].scenes[si],need=sc&&sc.need||[];const b=(id,lab,on)=>`<button data-id="${id}" class="${on?'pri':''}${H(id)?' hl':''}">${lab}</button>`;let h='<div class="row" style="gap:8px;margin-top:10px">';
  if(mode==='P'||mode==='E')h+=b('sw-gnd',st.gnd?t('gnd'):t('fl'),0)+b('sw-hot',st.hot?t('hotT'):t('coldT'),0);
  else if(need.includes('fwd'))h+=`<button class="pri${H('fwd')?' hl':''}" data-id="fwd">${t('fwd')} ›</button>`;
  h+='</div>';if(mode==='P')h+=`<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">${t('fails')}</summary><div class="row" style="margin-top:8px">${[['blowF','BLOWER FAULT'],['extF','EXTRACT FAULT']].map(([k,n])=>`<label class="row" style="gap:6px"><input type="checkbox" data-fl="${k}" ${st[k]?'checked':''} style="width:20px;min-height:20px"> ${n}</label>`).join('')}<button data-id="rs">${t('reset')}</button></div></details>`;return h};
-const locSVG=()=>{const bx=(x0,y,w,hh,lab,hi)=>`<rect x="${x0}" y="${y}" width="${w}" height="${hh}" rx="3" fill="${hi?HL:'#7b8a97'}" stroke="${hi?HL:'#5b6b78'}" stroke-width="${hi?3:1}"/><text x="${x0+w/2}" y="${y+hh/2+4}" fill="${hi?'#0a1c3a':W}" font-size="${hi?13:10.5}" font-weight="${hi?700:500}" text-anchor="middle" ${F}>${lab}</text>`;
- let g=`<rect width="600" height="420" fill="#0b1426" rx="12"/><path d="M60 40 Q300 0 540 40 L500 330 Q300 350 100 330 Z" fill="#4c5a66" stroke="#2a3540" stroke-width="3"/>`;
- ['FIRE','HYD','FUEL','ELEC','AIR COND','ANTI ICE · CAB PRESS','EXT LT','APU','SIGNS · INT LT'].forEach((l,i)=>{g+=bx(222,46+i*31,156,26,l,0)});
- for(let i=0;i<8;i++){g+=bx(120+i*1.5,50+i*34,88,28,i===5?'VENTILATION':'',i===5);g+=bx(392-i*1.5,50+i*34,88,28,'',0)}
- g+=`<path d="M118 234 C80 234 60 250 40 262" stroke="${HL}" stroke-width="2" fill="none"/><path d="M70 360 Q300 330 530 360" stroke="${CY}" stroke-width="2" fill="none" stroke-dasharray="6 6"/><text x="300" y="385" fill="#9fb0c9" font-size="12" text-anchor="middle" font-family="Inter,Arial">${L==='en'?'Schematic — panel positions may vary by aircraft':'Esquema — a posição dos painéis pode variar conforme o avião'}</text>`;
- return `<svg viewBox="0 0 600 420" style="width:100%;display:block;border-radius:12px" role="img" aria-label="Overhead">${g}</svg>`};
+const locSVG=()=>window.PHOT.loc(['vent'],L==='en');
 const planeSVG=()=>{calc();const cool='#3fd0f0',hot='#ffb020',dim='#3a4a63';
  const line=(d,c,o)=>`<path d="${d}" fill="none" stroke="${o?c:dim}" stroke-width="${o?4:2}" stroke-linecap="round" stroke-linejoin="round" ${o?'class="flow"':'stroke-dasharray="3 7"'}/>`;
  const lab=(x0,y0,tx,a='middle',c='#9fb0c9')=>`<text x="${x0}" y="${y0}" fill="${c}" font-size="11" text-anchor="${a}" ${F}>${tx}</text>`;

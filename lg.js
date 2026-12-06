@@ -219,13 +219,7 @@ const planeSVG=()=>{let g=`<rect width="600" height="440" fill="#0b1426" rx="12"
  const dev=st.tow||!st.askid||st.nwsF?0:st.til;g+=`<g transform="rotate(${dev*.9} 450 330)"><rect x="436" y="300" width="28" height="60" rx="6" fill="#2a2f35" stroke="#9aa6b0"/><line x1="450" y1="296" x2="450" y2="364" stroke="${G}" stroke-width="2" stroke-dasharray="4 3"/></g>`+tx(450,388,(dev?Math.abs(Math.round(dev))+'° '+(dev<0?'L':'R'):'0°')+(st.tow?' · TOW':''),st.tow?A:G,12);
  g+=tx(300,424,L==='en'?'NWS and alternate brakes: yellow · normal brakes: green · gear: green':'NWS e freio alternado: amarelo · freio normal: verde · trem: verde','#9fb0c9',11);
  return `<svg viewBox="0 0 600 440" style="width:100%;display:block;border-radius:12px" role="img" aria-label="${t('planeT')}">${g}</svg>`};
-const locSVG=()=>{const bx=(x0,y,w,hh,lab,hi,c='#7b8a97')=>`<rect x="${x0}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${hi?HL:c}" stroke="${hi?HL:'#5b6b78'}" stroke-width="${hi?3:1}"/><text x="${x0+w/2}" y="${y+hh/2+4}" fill="${hi?'#0a1c3a':W}" font-size="11" font-weight="600" text-anchor="middle" ${F}>${lab}</text>`;
- let g=`<rect width="600" height="420" fill="#0b1426" rx="12"/>`;g+=bx(60,40,480,34,'GLARESHIELD · MASTER WARN / CAUT',H('mw')||H('mc'),'#3a4654');
- g+=bx(150,90,300,110,'',0,'#26323f')+bx(170,100,120,40,'E/WD · SD',H('ewd')||H('sd'))+bx(310,100,120,40,'LDG GEAR · A/BRK',H('ind')||hl.some(h=>h.startsWith('ab-'))||H('fan')||H('askid'))+bx(310,150,58,40,'L/G',H('lever'))+bx(372,150,58,40,'BRAKES',H('tri'));
- g+=`<path d="M220 220 L380 220 L400 330 L200 330 Z" fill="#3a4654"/>`+bx(230,240,140,26,'PARK BRK',H('pk'))+bx(230,276,140,26,'GRAVITY EXTN',H('grav'));
- g+=bx(30,230,120,40,'TILLER CAPT',H('l-til'))+bx(450,230,120,40,'TILLER F/O',H('l-til'))+bx(90,350,150,30,L==='en'?'PEDALS (brakes)':'PEDAIS (freios)',H('ped'))+bx(360,350,150,30,L==='en'?'PEDALS (brakes)':'PEDAIS (freios)',H('ped'));
- return `<svg viewBox="0 0 600 420" style="width:100%;display:block;border-radius:12px" role="img" aria-label="Cockpit">${g}</svg>`};
-/* painéis */
+const locSVG=()=>window.PHOT.loc(['mip'],L==='en',{ck:1});
 const PG='#5b6e7e',LBL='#f2f5f8';
 const scr=(x0,y0)=>`<circle cx="${x0}" cy="${y0}" r="5" fill="#8796a3" stroke="#2c3843"/><line x1="${x0-3}" y1="${y0-3}" x2="${x0+3}" y2="${y0+3}" stroke="#2c3843" stroke-width="1.5"/>`;
 const zt=(x0,y0,s,sz=11,c=LBL,a='middle',w=700)=>`<text x="${x0}" y="${y0}" fill="${c}" font-size="${sz}" font-weight="${w}" text-anchor="${a}" ${F}>${s}</text>`;

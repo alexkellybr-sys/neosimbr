@@ -175,28 +175,7 @@ const planeSVG=()=>{let g=`<rect width="600" height="460" fill="#04070d" rx="12"
  g+=tx(56,320,L==='en'?'LEFT = red':'ESQ. = vermelha','#ff8080',11)+tx(544,320,L==='en'?'RIGHT = green':'DIR. = verde','#80ff9a',11)+tx(300,436,(st.gnd?(L==='en'?'On ground':'No solo'):(L==='en'?'In flight':'Em voo'))+' · '+(st.lgDn?(L==='en'?'gear down':'trem embaixo'):(L==='en'?'gear up':'trem em cima')),'#9fb0c9',11);
  return `<svg viewBox="0 0 600 460" style="width:100%;display:block;border-radius:12px" role="img" aria-label="${t('planeT')}">${g}</svg>`};
 /* cabine de comando e de passageiros ao vivo */
-const locSVG=()=>{let g=`<rect width="600" height="460" fill="#04070d" rx="12"/>`;
- const domeO=st.dome==='BRT'?.5:st.dome==='DIM'?.22:0;
- g+=tx(300,20,L==='en'?'COCKPIT':'CABINE DE COMANDO',W,11);
- g+=`<path d="M120 30 L480 30 L460 110 L140 110 Z" fill="#2a3442" opacity="${.35+st.ovhd/160}"/>`+tx(300,74,'OVERHEAD',W,10)+(st.ovhd?`<path d="M120 30 L480 30 L460 110 L140 110 Z" fill="#fff2c8" opacity="${st.ovhd/400}"/>`:'');
- g+=`<rect x="80" y="120" width="440" height="80" rx="6" fill="#2a3442" opacity="${.35+(st.integ+st.flmain)/320}"/>`+tx(300,164,L==='en'?'MAIN PANEL':'PAINEL PRINCIPAL',W,10);
- g+=`<path d="M240 210 L360 210 L380 280 L220 280 Z" fill="#2a3442" opacity="${.35+(st.integ+st.flped)/320}"/>`+tx(300,250,L==='en'?'PEDESTAL':'PEDESTAL',W,10);
- const ann=st.ann==='TEST';const lb=(x0,y0,c)=>`<rect x="${x0}" y="${y0}" width="14" height="8" rx="2" fill="${ann?c:'#1b232c'}"/>`;for(let i=0;i<12;i++)g+=lb(150+i*26,40,i%3?A:'#ffffff')+lb(150+i*26,90,i%2?CY:G);
- if(ann)g+=tx(200,148,'8888',A,14)+tx(400,148,'8888',A,14);
- if(st.compass==='ON')g+=glow(300,116,4,'#fff6d0');
- if(st.console!=='OFF')g+=`<rect x="40" y="200" width="60" height="80" fill="#fff2c8" opacity="${st.console==='BRT'?.25:.1}"/><rect x="500" y="200" width="60" height="80" fill="#fff2c8" opacity="${st.console==='BRT'?.25:.1}"/>`;
- if(domeO)g+=`<rect x="20" y="26" width="560" height="270" fill="#fff6d0" opacity="${domeO*.5}"/>`+glow(220,30,6,'#fff6d0')+glow(380,30,6,'#fff6d0');
- g+=box('l-ovhd',116,26,368,88)+box('l-main',76,116,448,88);
- /* cabine de passageiros */
- g+=tx(300,314,L==='en'?'PASSENGER CABIN':'CABINE DE PASSAGEIROS',W,11);g+=`<rect x="30" y="322" width="540" height="110" rx="10" fill="#0e1622" stroke="#3e5370"/>`;
- for(let i=0;i<14;i++)g+=`<rect x="${60+i*36}" y="350" width="20" height="20" rx="3" fill="#24324a"/><rect x="${60+i*36}" y="390" width="20" height="20" rx="3" fill="#24324a"/>`;
- const sign=(x0,txt,on_,c)=>`<rect x="${x0}" y="328" width="96" height="16" rx="3" fill="${on_?c:'#1b232c'}" opacity="${on_?.9:1}"/>${tx(x0+48,340,txt,on_?'#0a1c3a':'#4a5566',9.5)}`;
- g+=sign(70,'NO SMOKING',on.nsign(),'#ffffff')+sign(190,'FASTEN BELT',on.sbsign(),'#ffffff')+sign(334,'RETURN TO SEAT',on.sbsign(),'#ffffff');
- const exitOn=on.nsign()||on.emer();g+=`<rect x="34" y="372" width="22" height="14" fill="${exitOn?'#2fd47a':'#1b232c'}"/>${tx(45,383,'EXIT',exitOn?'#05210f':'#4a5566',7)}<rect x="544" y="372" width="22" height="14" fill="${exitOn?'#2fd47a':'#1b232c'}"/>${tx(555,383,'EXIT',exitOn?'#05210f':'#4a5566',7)}`;
- if(on.emer())g+=`<line x1="50" y1="380" x2="550" y2="380" stroke="${G}" stroke-width="3" stroke-dasharray="10 8" opacity=".9"/>`+[150,300,450].map(x0=>glow(x0,326,4,'#ffffff')).join('');
- g+=tx(300,450,(L==='en'?'Normal power: ':'Energia normal: ')+(st.elec?'ON':'OFF')+' · EMER EXIT LT '+st.emer,st.elec?'#9fb0c9':A,11);
- return `<svg viewBox="0 0 600 460" style="width:100%;display:block;border-radius:12px" role="img" aria-label="${t('locT')}">${g}</svg>`};
-/* painéis (disposição como no overhead real; desenho NEOSIMBR) */
+const locSVG=()=>window.PHOT.loc(['extlt','intlt'],L==='en');
 const PG='#5b6e7e',LBL='#f2f5f8';
 const scr=(x0,y0)=>`<circle cx="${x0}" cy="${y0}" r="4.5" fill="#8796a3" stroke="#2c3843"/><line x1="${x0-3}" y1="${y0-3}" x2="${x0+3}" y2="${y0+3}" stroke="#2c3843" stroke-width="1.5"/>`;
 const zt=(x0,y0,s,sz=11,c=LBL,a='middle',w=700)=>`<text x="${x0}" y="${y0}" fill="${c}" font-size="${sz}" font-weight="${w}" text-anchor="${a}" ${F}>${s}</text>`;

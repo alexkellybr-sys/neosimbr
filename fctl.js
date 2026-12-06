@@ -425,13 +425,7 @@ const planeSVG=()=>{calc();let g=`<rect width="600" height="420" fill="#0b1426" 
  g+=tx(300,40,(L==='en'?'Law: ':'Lei: ')+({N:L==='en'?'NORMAL':'NORMAL',A:L==='en'?'ALTERNATE':'ALTERNADA',D:L==='en'?'DIRECT':'DIRETA',M:L==='en'?'MECHANICAL BACKUP':'BACKUP MECÂNICO',X:L==='en'?'no hydraulics':'sem hidráulica'})[st.law],st.law==='N'?G:st.law==='M'?R:A,13);
  g+=tx(300,410,L==='en'?'Green: surface up / deployed · Blue: down / extended':'Verde: superfície para cima / estendida · Azul: para baixo / estendida','#9fb0c9',10.5);
  return `<svg viewBox="0 0 600 420" style="width:100%;display:block;border-radius:12px" role="img" aria-label="Surfaces">${g}</svg>`};
-const locSVG=()=>{const bx=(x0,y,w,hh,lab,hi)=>`<rect x="${x0}" y="${y}" width="${w}" height="${hh}" rx="3" fill="${hi?HL:'#7b8a97'}" stroke="${hi?HL:'#5b6b78'}" stroke-width="${hi?3:1}"/><text x="${x0+w/2}" y="${y+hh/2+4}" fill="${hi?'#0a1c3a':W}" font-size="${hi?12:10}" font-weight="${hi?700:500}" text-anchor="middle" ${F}>${lab}</text>`;
- let g=`<rect width="600" height="420" fill="#0b1426" rx="12"/><path d="M60 40 Q300 0 540 40 L500 330 Q300 350 100 330 Z" fill="#4c5a66" stroke="#2a3540" stroke-width="3"/>`;
- ['ADIRS','FIRE','HYD','FUEL','ELEC','AIR COND','ANTI ICE','CABIN PRESS','EXT LT'].forEach((l,i)=>{g+=bx(222,46+i*31,156,26,l,0)});
- for(let i=0;i<8;i++){g+=bx(120+i*1.5,50+i*34,88,28,i===1?'FLT CTL':'',i===1);g+=bx(392-i*1.5,50+i*34,88,28,i===1?'FLT CTL':'',i===1)}
- g+=tx(300,368,L==='en'?'Left panel: ELAC 1, SEC 1, FAC 1 · Right panel: ELAC 2, SEC 2, SEC 3, FAC 2':'Painel esquerdo: ELAC 1, SEC 1, FAC 1 · Painel direito: ELAC 2, SEC 2, SEC 3, FAC 2',CY,11.5)+tx(300,392,L==='en'?'Schematic — panel positions may vary by aircraft':'Esquema — a posição dos painéis pode variar conforme o avião','#9fb0c9',11);
- return `<svg viewBox="0 0 600 420" style="width:100%;display:block;border-radius:12px" role="img" aria-label="Overhead">${g}</svg>`};
-/* painéis e comandos */
+const locSVG=()=>window.PHOT.loc(['fltL','fltR'],L==='en');
 const PB=(id,label,top,topOn,topCol,bot,botOn,botCol)=>`<button class="pbk${H(id)?' hl':''}" data-id="${id}"><span class="pbl">${label}</span><span class="pbf"><i style="color:${topOn?topCol:'#3a3f47'}">${top}</i><i style="color:${botOn?botCol:'#3a3f47'}">${bot}</i></span></button>`;
 const cpb=(k,lab)=>PB('pb-'+k,lab,'FAULT',st[k+'F']&&st[k],A,'OFF',!st[k],'#fff');
 const stickSVG=n=>{const p=n===1?st.sp1:st.sp2,r=n===1?st.sr1:st.sr2,dis=(st.prio==='C'&&n===2)||(st.prio==='F'&&n===1);const kx=60+r*26,ky=60-p*26;const z=(id,d,lab)=>`<g data-id="ss${n}-${id}" class="sym"><path d="${d}" fill="${H('ss'+n+'-'+id)||H('ss'+n)?'#ffd21f44':'#ffffff10'}" stroke="${H('ss'+n+'-'+id)?HL:'#5b6b78'}"/>${lab}</g>`;

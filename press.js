@@ -222,12 +222,7 @@ const sim=()=>{const sc=mode==='C'&&M[mi].scenes[si],need=sc&&sc.need||[];let h=
   h+=`<span class="note" style="margin:0;width:100%">${t('acAlt')}: <b>${Math.round(st.alt)} ft</b> · ${t('dest')}: ${DEST} ft · ${t('hold')}</span>`}
  else if(need.includes('fwd'))h+=`<button class="pri${H('fwd')?' hl':''}" data-id="fwd">${t('fwd')} ›</button>`;
  h+='</div>';if(mode==='P')h+=`<details style="margin-top:10px" ${fOpen?'open':''}><summary style="cursor:pointer;font-weight:600">${t('fails')}</summary><div class="row" style="margin-top:8px;flex-wrap:wrap">${[['s1F','SYS 1 FAULT'],['s2F','SYS 2 FAULT'],['ldgF','LDG ELEV FAULT'],['svF','SAFETY VALVE'],['ofvF','OFV NOT OPEN'],['leak',L==='en'?'Cabin leak (depressurization)':'Vazamento (despressurização)']].map(([k,n])=>`<label class="row" style="gap:6px"><input type="checkbox" data-fl="${k}" ${st[k]?'checked':''} style="width:20px;min-height:20px"> ${n}</label>`).join('')}<button data-id="rs">${t('reset')}</button></div></details>`;return h};
-const locSVG=()=>{const bx=(x0,y,w,hh,lab,hi)=>`<rect x="${x0}" y="${y}" width="${w}" height="${hh}" rx="3" fill="${hi?HL:'#7b8a97'}" stroke="${hi?HL:'#5b6b78'}" stroke-width="${hi?3:1}"/><text x="${x0+w/2}" y="${y+hh/2+4}" fill="${hi?'#0a1c3a':W}" font-size="${hi?13:10.5}" font-weight="${hi?700:500}" text-anchor="middle" ${F}>${lab}</text>`;
- let g=`<rect width="600" height="420" fill="#0b1426" rx="12"/><path d="M60 40 Q300 0 540 40 L500 330 Q300 350 100 330 Z" fill="#4c5a66" stroke="#2a3540" stroke-width="3"/>`;
- ['ADIRS','FIRE','HYD','FUEL','ELEC','AIR COND','ANTI ICE','CABIN PRESS','EXT LT'].forEach((l,i)=>{g+=bx(222,46+i*31,156,26,l,l==='CABIN PRESS')});
- for(let i=0;i<8;i++){g+=bx(120+i*1.5,50+i*34,88,28,'',0);g+=bx(392-i*1.5,50+i*34,88,28,'',0)}
- g+=`<path d="M378 276 C430 280 480 300 520 360" stroke="${HL}" stroke-width="2" fill="none"/><text x="300" y="385" fill="#9fb0c9" font-size="12" text-anchor="middle" font-family="Inter,Arial">${L==='en'?'Schematic — panel positions may vary by aircraft':'Esquema — a posição dos painéis pode variar conforme o avião'}</text>`;
- return `<svg viewBox="0 0 600 420" style="width:100%;display:block;border-radius:12px" role="img" aria-label="Overhead">${g}</svg>`};
+const locSVG=()=>window.PHOT.loc(['press'],L==='en');
 const planeSVG=()=>{calc();const op=0.12+cl(st.dp,0,9)/9*0.45;const fl=(d,c,o,w=4)=>`<path d="${d}" fill="none" stroke="${o?c:'#3a4a63'}" stroke-width="${o?w:2}" stroke-linecap="round" ${o?'class="flow"':'stroke-dasharray="3 7"'}/>`;
  let g=`<rect width="600" height="430" fill="#0b1426" rx="12"/>`;
  g+=`<path d="M30 215 C30 165 60 140 100 135 L520 128 L590 110 L590 245 L520 290 L100 292 C60 290 30 265 30 215Z" fill="#1a2436" stroke="#5f7aa6" stroke-width="1.5"/>`;

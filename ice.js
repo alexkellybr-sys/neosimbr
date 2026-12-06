@@ -203,12 +203,7 @@ const planeSVG=()=>{let g=`<rect width="600" height="460" fill="#0b1426" rx="12"
  g+=tx(300,400,L==='en'?'Orange = heated · green valve = open · slats 1-2 never heated':'Laranja = aquecido · válvula verde = aberta · slats 1-2 nunca aquecidos','#9fb0c9',11);
  g+=tx(300,424,(L==='en'?'Probes/windows: ':'Sondas/janelas: ')+(hot?(L==='en'?'HEATED':'AQUECIDAS'):(L==='en'?'not heated':'sem aquecimento'))+(st.gnd&&hot?(L==='en'?' (TAT off, windshield low power)':' (TAT sem calor, para-brisa em baixa)'):''),hot?OR:'#9fb0c9',11);
  return `<svg viewBox="0 0 600 460" style="width:100%;display:block;border-radius:12px" role="img" aria-label="${t('planeT')}">${g}</svg>`};
-const locSVG=()=>{const bx=(x0,y,w,hh,lab,hi,c='#7b8a97')=>`<rect x="${x0}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${hi?HL:c}" stroke="${hi?HL:'#5b6b78'}" stroke-width="${hi?3:1}"/><text x="${x0+w/2}" y="${y+hh/2+4}" fill="${hi?'#0a1c3a':W}" font-size="11" font-weight="600" text-anchor="middle" ${F}>${lab}</text>`;
- let g=`<rect width="600" height="420" fill="#0b1426" rx="12"/>`;g+=`<path d="M150 14 L450 14 L430 130 L170 130 Z" fill="#3a4654"/>`+tx(300,30,'OVERHEAD',W,11)+bx(170,40,70,26,'WIPER L',hl.some(h=>h.startsWith('wip-L')))+bx(360,40,70,26,'WIPER R',hl.some(h=>h.startsWith('wip-R')))+bx(250,40,100,26,'ANTI ICE',H('wing')||H('eng1')||H('eng2')||H('probe'))+bx(230,76,140,26,'AIR BLEED',H('bl1')||H('apub'));
- g+=bx(60,140,480,34,'GLARESHIELD · MASTER WARN / CAUT',H('mw')||H('mc'),'#3a4654')+bx(240,184,120,56,'E/WD · SD',H('ewd')||H('sd'),'#26323f');
- g+=`<path d="M200 252 L400 252 L420 330 L180 330 Z" fill="#3a4654"/>`+bx(225,280,150,26,'SWITCHING · AIR DATA',hl.some(h=>h.startsWith('ad-')));
- return `<svg viewBox="0 0 600 420" style="width:100%;display:block;border-radius:12px" role="img" aria-label="Cockpit">${g}</svg>`};
-/* painéis */
+const locSVG=()=>window.PHOT.loc(['ice'],L==='en');
 const PG='#5b6e7e',LBL='#f2f5f8';
 const scr=(x0,y0)=>`<circle cx="${x0}" cy="${y0}" r="5" fill="#8796a3" stroke="#2c3843"/><line x1="${x0-3}" y1="${y0-3}" x2="${x0+3}" y2="${y0+3}" stroke="#2c3843" stroke-width="1.5"/>`;
 const zt=(x0,y0,s,sz=11,c=LBL,a='middle',w=700)=>`<text x="${x0}" y="${y0}" fill="${c}" font-size="${sz}" font-weight="${w}" text-anchor="${a}" ${F}>${s}</text>`;

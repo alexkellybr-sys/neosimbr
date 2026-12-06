@@ -190,13 +190,7 @@ const planeSVG=()=>{let g=`<rect width="600" height="420" fill="#0b1426" rx="12"
  g+=`<rect x="440" y="96" width="70" height="26" rx="4" fill="#26364d" stroke="${CY}"/>`+tx(475,113,'SDCU',CY,11)+`<line x1="318" y1="107" x2="440" y2="109" stroke="${CY}" stroke-dasharray="3 3"/><line x1="316" y1="150" x2="440" y2="116" stroke="${CY}" stroke-dasharray="3 3"/>`+tx(475,140,'→ FWC · CIDS',CY,10)+box('a-sdcu',434,90,82,58);
  g+=tx(150,330,'FDU',W,10)+tx(450,330,'FDU',W,10)+tx(300,412,L==='en'?'Red bottle = full · grey = discharged · amber dashed loop = failed':'Garrafa vermelha = cheia · cinza = descarregada · loop âmbar tracejado = falha','#9fb0c9',10);
  return `<svg viewBox="0 0 600 420" style="width:100%;display:block;border-radius:12px" role="img" aria-label="${t('planeT')}">${g}</svg>`};
-const locSVG=()=>{const bx=(x0,y,w,hh,lab,hi,c='#7b8a97')=>`<rect x="${x0}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${hi?HL:c}" stroke="${hi?HL:'#5b6b78'}" stroke-width="${hi?3:1}"/><text x="${x0+w/2}" y="${y+hh/2+4}" fill="${hi?'#0a1c3a':W}" font-size="11" font-weight="600" text-anchor="middle" ${F}>${lab}</text>`;
- let g=`<rect width="600" height="420" fill="#0b1426" rx="12"/>`;g+=`<path d="M170 14 L430 14 L415 130 L185 130 Z" fill="#3a4654"/>`+tx(300,30,'OVERHEAD',W,11)+bx(200,40,95,26,'EMER ELEC PWR',H('l-emer'))+bx(305,40,95,26,'FIRE',hl.some(h=>/^(fp|ag|tst)-/.test(h)))+bx(200,74,95,26,'CARGO SMOKE',H('csmk')||hl.some(h=>/^cd-/.test(h)))+bx(305,74,95,26,'VENTILATION',H('l-vent'));
- g+=bx(60,140,480,34,'GLARESHIELD · MASTER WARN / CAUT',H('mw')||H('mc'),'#3a4654')+bx(240,184,120,56,'E/WD · SD',H('ewd'),'#26323f');
- g+=`<path d="M200 252 L400 252 L420 330 L180 330 Z" fill="#3a4654"/>`+bx(225,262,150,26,L==='en'?'THRUST LEVERS':'MANETES',hl.some(h=>h.startsWith('thr')))+bx(225,294,150,26,'ENG · FIRE lights',H('m1')||H('m2')||H('ff1')||H('ff2'));
- g+=`<path d="M300 346 Q360 346 380 406 L220 406 Q240 346 300 346 Z" fill="#26364d" stroke="#5b7290"/>`+bx(250,370,100,28,'EXT PWR · APU FIRE',H('l-ext'))+tx(470,390,L==='en'?'(nose, outside)':'(nariz, por fora)','#9fb0c9',10);
- return `<svg viewBox="0 0 600 420" style="width:100%;display:block;border-radius:12px" role="img" aria-label="Cockpit">${g}</svg>`};
-/* painéis desenhados como no avião (desenho NEOSIMBR) */
+const locSVG=()=>window.PHOT.loc(['fire','csmoke'],L==='en');
 const PG='#5b6e7e',LBL='#f2f5f8';
 const scr=(x0,y0)=>`<circle cx="${x0}" cy="${y0}" r="5" fill="#8796a3" stroke="#2c3843"/><line x1="${x0-3}" y1="${y0-3}" x2="${x0+3}" y2="${y0+3}" stroke="#2c3843" stroke-width="1.5"/>`;
 const zt=(x0,y0,s,sz=11,c=LBL,a='middle',w=700)=>`<text x="${x0}" y="${y0}" fill="${c}" font-size="${sz}" font-weight="${w}" text-anchor="${a}" ${F}>${s}</text>`;

@@ -301,12 +301,7 @@ const planeSVG=()=>{const e=st.e1;const spin1=e.n1>1,spin2=e.n2>1;let g=`<rect w
  g+=tx(300,30,`N1 ${e.n1.toFixed(1)}%  ·  N2 ${e.n2.toFixed(1)}%  ·  EGT ${e.egt}°C  ·  FF ${e.ff}`,CY,13)+tx(300,365,L==='en'?'Engine 1 — simplified schematic':'Motor 1 — esquema simplificado','#9fb0c9',11);
  if(e.fuel&&e.ff>0)g+=`<path d="M300 330 L300 360 M300 330 L373 232" stroke="#ffb020" stroke-width="2" stroke-dasharray="5 4" class="flow"/>`;
  return `<svg viewBox="0 0 600 380" style="width:100%;display:block;border-radius:12px" role="img" aria-label="Engine">${g}</svg>`};
-const locSVG=()=>{const bx=(x0,y,w,hh,lab,hi,c='#7b8a97')=>`<rect x="${x0}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${hi?HL:c}" stroke="${hi?HL:'#5b6b78'}" stroke-width="${hi?3:1}"/><text x="${x0+w/2}" y="${y+hh/2+4}" fill="${hi?'#0a1c3a':W}" font-size="11" font-weight="600" text-anchor="middle" ${F}>${lab}</text>`;
- let g=`<rect width="600" height="420" fill="#0b1426" rx="12"/>`;g+=`<path d="M200 20 L400 20 L390 120 L210 120 Z" fill="#3a4654"/>`+bx(240,60,120,30,'ENG (MAN START / N1)',H('man1')||H('man2')||H('n1m1')||H('n1m2'));g+=tx(300,40,'OVERHEAD',W,11);
- g+=bx(60,140,480,40,'GLARESHIELD',0,'#3a4654')+bx(240,195,120,60,'E/WD · SD',H('ewd'),'#26323f');
- g+=`<path d="M200 270 L400 270 L420 410 L180 410 Z" fill="#3a4654"/>`+bx(230,280,140,50,L==='en'?'THRUST LEVERS':'MANETES',H('thr-CL')||H('thr-REV')||H('disc')||hl.some(h=>h.startsWith('thr')))+bx(230,340,140,50,'ENG MASTER · MODE',H('m1')||H('m2')||hl.some(h=>h.startsWith('mode')));
- return `<svg viewBox="0 0 600 420" style="width:100%;display:block;border-radius:12px" role="img" aria-label="Cockpit">${g}</svg>`};
-/* painéis desenhados como no avião (desenho NEOSIMBR) */
+const locSVG=()=>window.PHOT.loc(['ped'],L==='en',{ck:1});
 const PG='#5b6e7e',PGd='#46596a',LBL='#f2f5f8';
 const scr=(x0,y0)=>`<circle cx="${x0}" cy="${y0}" r="5" fill="#8796a3" stroke="#2c3843"/><line x1="${x0-3}" y1="${y0-3}" x2="${x0+3}" y2="${y0+3}" stroke="#2c3843" stroke-width="1.5"/>`;
 const zt=(x0,y0,s,sz=11,c=LBL,a='middle',w=700)=>`<text x="${x0}" y="${y0}" fill="${c}" font-size="${sz}" font-weight="${w}" text-anchor="${a}" ${F}>${s}</text>`;
