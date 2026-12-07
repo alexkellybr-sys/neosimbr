@@ -153,6 +153,8 @@ window.CALLOUT_NEO=(function(){
   if(Math.abs(tr)>=2){const y2=Math.max(84,Math.min(380,cy-tr*kp)),dir=y2<cy?1:-1;o+=`<line x1="${sx+sw-4}" x2="${sx+sw-4}" y1="${cy}" y2="${y2+dir*8}" stroke="${Y}" stroke-width="3"/><path d="M${sx+sw-4} ${y2} l-7 ${dir*12} h14 z" fill="${Y}"/>`}
   o+=`</g>`;
   if(s.tgt){const y=yv(s.tgt);if(y<80)o+=`<text x="${sx+sw/2}" y="74" fill="${MG}" font-size="18" text-anchor="middle">${s.tgt}</text>`;else if(y>386)o+=`<text x="${sx+sw/2}" y="404" fill="${MG}" font-size="18" text-anchor="middle">${s.tgt}</text>`}
+  if(s.mach)o+=`<text x="${sx+sw/2}" y="424" fill="${GR}" font-size="22" text-anchor="middle">${s.mach}</text>`;
+  if(s.altT)o+=`<text x="538" y="74" fill="${CY}" font-size="18" text-anchor="middle">${s.altT}</text>`;
   o+=`<line x1="${sx-4}" x2="${sx+sw+8}" y1="${cy}" y2="${cy}" stroke="${Y}" stroke-width="4"/><path d="M${sx+sw+8} ${cy} l12 -8 v16 z" fill="${Y}"/>`;
   /* fita de altitude */
   const tx=500,tw=72,fp=0.3,ya=a=>cy-(a-d.alt)*fp;
