@@ -26,16 +26,17 @@ window.NOR_NEO=(function(){
    return p.pb(H,it.id,it.x,it.y,it.w,it.h,it.top||'',topOn,it.bot||'',botOn,it.botCol||'#fff',{topCol:it.topCol})}
   if(it.type==='sw'){const pos=it.pos;return `<g data-id="${it.id}" class="sym"><rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="6" fill="#ffffff01"/>${p.hl(H(it.id),it.x-3,it.y-3,it.w+6,it.h+6)}</g>`+p.chip(it.cx!=null?it.cx:it.x+it.w/2,it.cy!=null?it.cy:it.y-10,String(v!=null?v:pos[0]),it.col)}
   if(it.type==='lev'){const pos=v===it.up?'up':v===it.mid?'mid':'dn';return p.lev(it.img,it.lx,it.ly,it.hw,it.ln,pos)+`<g data-id="${it.id}" class="sym"><rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="6" fill="#ffffff01"/>${p.hl(H(it.id),it.x-3,it.y-3,it.w+6,it.h+6)}</g>`+p.chip(it.cx,it.cy,String(v))}
+  if(it.type==='knob'){const a=(it.angs||{})[v]??0;return p.still(it.img,it.cx-it.S/2,it.cy-it.S/2,it.S,a,it.cx,it.cy)+`<g data-id="${it.id}" class="sym"><circle cx="${it.cx}" cy="${it.cy}" r="${it.S*0.45}" fill="#ffffff01"/>${H(it.id)?`<circle class="hlp" cx="${it.cx}" cy="${it.cy}" r="${it.S*0.48}" fill="#ffd21f22" stroke="${YH}" stroke-width="5"/>`:''}</g>`+p.chip(it.cx,it.chy!=null?it.chy:it.cy+it.S*0.6,String(v))}
   if(it.type==='lcd')return p.lcd(it.x,it.y,it.w,it.h,typeof it.txt==='function'?it.txt(st):it.txt);
   return `<g data-id="${it.id}" class="sym"><rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="6" fill="#ffffff01"/>${p.hl(H(it.id),it.x-3,it.y-3,it.w+6,it.h+6)}</g>`+(it.lab&&H(it.id)?p.chip(it.x+it.w/2,it.y+it.h+14,x(it.lab),'#ffd21f'):'')}
  function view(k){const V=(window.NOR_VIEWS||{})[k];if(!V)return '';
   if(V.html)return V.html(st,H,L);
-  const inner=(V.items||[]).slice().sort((a,b)=>(a.type==='zone'?0:1)-(b.type==='zone'?0:1)).map(item).join('')+(V.extra?V.extra(st,H,L):'');
-  return `<p class="note" style="margin:0 0 4px">${x(V.cap)}</p>`+P().svg(V.img,V.w,V.h,inner,x(V.cap)||k,0,'',V.vb);}
+  const inner=(V.extra?`<g pointer-events="none">${V.extra(st,H,L)}</g>`:'')+(V.items||[]).slice().sort((a,b)=>(a.type==='zone'?0:1)-(b.type==='zone'?0:1)).map(item).join('');
+  return `<p class="note" style="margin:0 0 4px">${x(V.cap)}</p><div style="max-width:${V.maxw||2000}px;margin:0 auto">`+P().svg(V.img,V.w,V.h,inner,x(V.cap)||k,0,'',V.vb)+'</div>';}
  /* ---------- ações ---------- */
  const ALLIT=()=>{const m={};Object.values(window.NOR_VIEWS||{}).forEach(V=>(V.items||[]).forEach(it=>m[it.id]=it));return m};
- function act(id){const it=ALLIT()[id];if(it){if(it.type==='pb')st[id]=!st[id];else if(it.type==='sw'||it.type==='lev'){const pos=it.pos;const i=pos.indexOf(st[id]);st[id]=pos[(i+1)%pos.length]}}
-  if(it&&it.on)it.on(st,id)}
+ function act(id){const it=ALLIT()[id];if(it){if(it.type==='pb')st[id]=!st[id];else if(it.type==='sw'||it.type==='lev'||it.type==='knob'){const pos=it.pos;const i=pos.indexOf(st[id]);st[id]=pos[(i+1)%pos.length]}}
+  if(it&&it.on)it.on(st,id);Object.values(window.NOR_ON||{}).forEach(f=>{try{f(st,id)}catch(e){}})}
  /* ---------- render ---------- */
  const curScene=()=>D.M[mi].scenes[si];
  function enter(i){const m=D.M[mi];if(i<0||i>=m.scenes.length)return;si=i;const sc=m.scenes[si];
@@ -50,7 +51,7 @@ window.NOR_NEO=(function(){
    <div class="nr-grid"><div><p class="say" style="font-size:18px;line-height:1.5;margin:8px 0">${sc.role?roleTag(sc.role)+' ':''}${x(sc.t)}</p>${sc.co?`<div class="card" style="padding:10px 14px;margin:8px 0;border-left:4px solid ${YH}"><b>${L==='en'?'Callout':'Callout'}:</b> ${sc.co.map(c=>`<div>${roleTag(c[0])} <i>"${esc(c[1])}"</i></div>`).join('')}</div>`:''}${sc.ck?`<div class="card" style="padding:10px 14px;margin:8px 0">${sc.ck.map(c=>`<div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted #33507d;padding:3px 0"><span>${esc(c[0])}</span><b>${esc(c[1])}</b></div>`).join('')}</div>`:''}
    ${pend.length?`<p class="note" style="color:${YH}">${t('your')}</p>`:''}<p id="nr-msg" class="note">${msg}</p></div><div id="nr-right">${view(sc.v)}</div></div>
    <div class="row" style="justify-content:space-between;margin-top:12px"><button data-h="prev" ${si===0?'disabled':''}>‹ ${t('prev')}</button><button data-h="next" class="pri" ${pend.length||si===m.scenes.length-1?'disabled':''}>${t('next')} ›</button></div>`}
-  else if(mode==='P'){const F=D.flow,cur=F.steps[pIdx];const tm=Math.round((Date.now()-pT0)/1000);
+  else if(mode==='P'){const F=D.flow,cur=F.steps[pIdx];if(cur&&cur.s)Object.assign(st,cur.s);const tm=Math.round((Date.now()-pT0)/1000);
    h+=`<p class="note">${x(F.title)} — ${t('pstart')}</p><div class="row" style="gap:14px"><b>${pIdx}/${F.steps.length}</b><span>${t('errs')}: <b>${pErr}</b></span><span>${t('time')}: <b id="nr-tm">${tm}s</b></span><button data-h="preset">${t('again')}</button></div>
    <div class="nr-grid"><div><ol style="padding-inline-start:20px">${F.steps.map((s,i)=>`<li style="opacity:${i<pIdx?1:.45};${i<pIdx?'color:#7CFC9A':''}">${i<pIdx?x(s.lab):'· · ·'}</li>`).join('')}</ol><p id="nr-msg" class="note">${msg}</p></div><div id="nr-right">${cur?view(cur.v):`<div class="card"><h3 style="margin:0">${t('pfin')}</h3><p>${pErr} ${t('errs')} · ${tm}s</p></div>`}</div></div>`}
   else if(mode==='E'){const q=D.ex[ex];
