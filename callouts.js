@@ -41,72 +41,72 @@ window.CALLOUT_NEO=(function(){
  /* cenários de voz: linha do tempo. who: PF, PM ou AUTO. acc: alternativas de palavras-chave */
  const P=(o)=>o;
  const SCN={
-  to:{name:S('Decolagem SBGR 10L (FLEX 54)','Takeoff SBGR 10L (FLEX 54)'),st:{ias:0,alt:2460,vs:0,pitch:0,fma:['','','','','A/THR'],fmaC:['','','','','#22c8ec'],gear:'DN',flaps:'1+F',ap:''},ev:[
-   {who:'PF',say:'Take off',acc:[['takeoff']],st:{ias:5,n1:50}},
-   {who:'PF',say:'MAN FLEX 54, SRS, RWY, A/THR blue',acc:[['flex','srs'],['flex','runway'],['toga','srs']],st:{ias:20,fma:['MAN FLEX 54','SRS','RWY','','A/THR'],fmaC:['#fff','#2bff6a','#2bff6a','','#22c8ec']}},
+  to:{name:S('Decolagem SBGR 10L (CONF 2, FLEX 54)','Takeoff SBGR 10L (CONF 2, FLEX 54)'),elev:2460,v1:142,F:163,S:212,st:{ias:0,alt:2460,vs:0,pitch:0,hdg:95,fma:['','','','',''],arm:['','','','',''],athr:'',gear:'DN',flaps:'2',ap:'',tgt:149},ev:[
+   {who:'PF',say:'Take off',acc:[['takeoff']],st:{ias:6}},
+   {who:'PF',say:'MAN FLEX 54, SRS, RWY, A/THR blue',acc:[['flex','srs'],['flex','runway'],['toga','srs']],st:{ias:24,fma:['MAN\nFLX 54','SRS','RWY','',''],arm:['','CLB','NAV','',''],athr:'blue'}},
    {who:'PM',say:'Checked',acc:[['checked']]},
    {who:'PM',say:'Thrust set',acc:[['set']],st:{ias:65}},
    {who:'PM',say:'One hundred knots',acc:[['hundred']],st:{ias:100}},
    {who:'PF',say:'Checked',acc:[['checked']]},
    {who:'PM',say:'V1',acc:[['vone'],['v1']],st:{ias:142}},
-   {who:'PM',say:'Rotate',acc:[['rotate']],st:{ias:145,pitch:8}},
-   {who:'PM',say:'Positive climb',acc:[['positive']],st:{ias:152,alt:2520,vs:1800,pitch:15}},
+   {who:'PM',say:'Rotate',acc:[['rotate']],st:{ias:145,pitch:6}},
+   {who:'PM',say:'Positive climb',acc:[['positive']],st:{ias:152,alt:2560,vs:1800,pitch:15}},
    {who:'PF',say:'Gear up',acc:[['gear','up']]},
    {who:'PM',say:'Gear up',acc:[['gear','up']],st:{gear:'UP',alt:2700}},
    {who:'PF',say:'AP one on',acc:[['ap','one'],['autopilot'],['ap one']],st:{alt:2900,ap:'AP1'}},
    {who:'PM',say:'Checked',acc:[['checked']]},
-   {who:'PF',say:'Climb. THR CLB, CLB, NAV',acc:[['climb']],st:{alt:3960,ias:158,fma:['THR CLB','CLB','NAV','','A/THR'],fmaC:['#2bff6a','#2bff6a','#2bff6a','','#fff']}},
+   {who:'PF',say:'Climb. THR CLB, CLB, NAV',acc:[['climb']],st:{alt:3960,ias:158,pitch:12,fma:['THR CLB','CLB','NAV','',''],arm:['','','','',''],athr:'white',tgt:250}},
    {who:'PM',say:'Checked',acc:[['checked']]},
-   {who:'PF',say:'Flaps one',acc:[['flaps','one']],st:{ias:178,alt:4300,pitch:10}},
-   {who:'PM',say:'Speed checked, flaps one',acc:[['flaps','one']],st:{flaps:'1'}},
+   {who:'PF',say:'Flaps one',acc:[['flaps','one']],st:{ias:163,alt:4300,pitch:10}},
+   {who:'PM',say:'Speed checked, flaps one',acc:[['flaps','one']],st:{flaps:'1+F'}},
    {who:'PF',say:'Flaps zero',acc:[['flaps','zero']],st:{ias:212,alt:4800}},
    {who:'PM',say:'Speed checked, flaps zero',acc:[['flaps','zero']],st:{flaps:'0'}},
-   {who:'PF',say:'After take off checklist',acc:[['checklist']],st:{ias:250,alt:5200}}]},
-  ils:{name:S('Aproximação ILS e pouso SBGL 15','ILS approach and landing SBGL 15'),st:{ias:220,alt:4000,vs:0,pitch:2,fma:['SPEED','ALT','HDG','',''],fmaC:['#2bff6a','#2bff6a','#2bff6a','',''],gear:'UP',flaps:'0',ap:'AP1'},ev:[
-   {who:'PF',say:'Activate approach phase',acc:[['approach']]},
-   {who:'PM',say:'Checked',acc:[['checked']],st:{ias:200}},
-   {who:'PF',say:'Flaps one',acc:[['flaps','one']],st:{ias:195}},
-   {who:'PM',say:'Speed checked, flaps one',acc:[['flaps','one']],st:{flaps:'1'}},
-   {who:'PF',say:'APPR. LOC blue, G/S blue',acc:[['loc'],['glide'],['approach']],st:{fma:['SPEED','ALT','HDG','G/S  LOC',''],fmaC:['#2bff6a','#2bff6a','#2bff6a','#22c8ec','']}},
+   {who:'PF',say:'After take off checklist',acc:[['checklist']],st:{ias:250,alt:5200,pitch:8}}]},
+  ils:{name:S('Aproximação ILS e pouso SBGL 15','ILS approach and landing SBGL 15'),elev:0,F:150,S:190,st:{ias:220,alt:4000,vs:0,pitch:2,hdg:150,fma:['SPEED','ALT','HDG','CAT 1\nDA 200',''],arm:['','','','',''],athr:'white',gear:'UP',flaps:'0',ap:'AP1',tgt:220},ev:[
+   {who:'PF',say:'Activate approach phase',acc:[['approach']],st:{tgt:205}},
+   {who:'PM',say:'Checked',acc:[['checked']],st:{ias:205}},
+   {who:'PF',say:'Flaps one',acc:[['flaps','one']],st:{ias:200}},
+   {who:'PM',say:'Speed checked, flaps one',acc:[['flaps','one']],st:{flaps:'1',tgt:190}},
+   {who:'PF',say:'APPR. LOC blue, G/S blue',acc:[['loc'],['glide'],['approach']],st:{ias:192,arm:['','G/S','LOC','','']}},
    {who:'PM',say:'Checked',acc:[['checked']]},
-   {who:'PF',say:'LOC star',acc:[['loc']],st:{fma:['SPEED','ALT','LOC*','G/S',''],fmaC:['#2bff6a','#2bff6a','#2bff6a','#22c8ec','']}},
+   {who:'PF',say:'LOC star',acc:[['loc']],st:{fma:['SPEED','ALT','LOC*','CAT 1\nDA 200',''],arm:['','G/S','','','']}},
    {who:'PM',say:'Checked',acc:[['checked']]},
-   {who:'PF',say:'Flaps two',acc:[['flaps','two'],['flaps','to']],st:{ias:170}},
-   {who:'PM',say:'Speed checked, flaps two',acc:[['flaps','two'],['flaps','to']],st:{flaps:'2'}},
-   {who:'PF',say:'G/S star',acc:[['glide'],['g s'],['gs'],['star']],st:{fma:['SPEED','G/S*','LOC','',''],vs:-500,alt:3500}},
+   {who:'PF',say:'Flaps two',acc:[['flaps','two'],['flaps','to']],st:{ias:185,fma:['SPEED','ALT','LOC','CAT 1\nDA 200','']}},
+   {who:'PM',say:'Speed checked, flaps two',acc:[['flaps','two'],['flaps','to']],st:{flaps:'2',tgt:150}},
+   {who:'PF',say:'G/S star',acc:[['glide'],['g s'],['gs'],['star']],st:{ias:165,fma:['SPEED','G/S*','LOC','CAT 1\nDA 200',''],arm:['','','','',''],vs:-500,alt:3500,pitch:1}},
    {who:'PM',say:'Checked',acc:[['checked']]},
    {who:'PF',say:'Gear down',acc:[['gear','down']]},
-   {who:'PM',say:'Gear down. Spoilers armed',acc:[['gear','down'],['spoilers']],st:{gear:'DN',fma:['SPEED','G/S','LOC','',''],vs:-750,alt:3000}},
-   {who:'PF',say:'Flaps three',acc:[['flaps','three']],st:{ias:150}},
-   {who:'PM',say:'Speed checked, flaps three',acc:[['flaps','three']],st:{flaps:'3'}},
-   {who:'PF',say:'Flaps full',acc:[['flaps','full']]},
-   {who:'PM',say:'Speed checked, flaps full',acc:[['flaps','full']],st:{flaps:'FULL',ias:137}},
+   {who:'PM',say:'Gear down. Spoilers armed',acc:[['gear','down'],['spoilers']],st:{gear:'DN',fma:['SPEED','G/S','LOC','CAT 1\nDA 200',''],vs:-750,alt:3000,ias:155}},
+   {who:'PF',say:'Flaps three',acc:[['flaps','three']],st:{ias:152}},
+   {who:'PM',say:'Speed checked, flaps three',acc:[['flaps','three']],st:{flaps:'3',ias:148}},
+   {who:'PF',say:'Flaps full',acc:[['flaps','full']],st:{ias:145}},
+   {who:'PM',say:'Speed checked, flaps full',acc:[['flaps','full']],st:{flaps:'FULL',tgt:131,ias:131,pitch:2}},
    {who:'PF',say:'Landing checklist',acc:[['checklist']],st:{alt:1600}},
-   {who:'PM',say:'One thousand',acc:[['thousand']],st:{alt:1030}},
+   {who:'PM',say:'One thousand',acc:[['thousand']],st:{alt:1000}},
    {who:'PF',say:'Stabilised',acc:[['stabilised'],['stable'],['continue']]},
-   {who:'PF',say:'LAND green',acc:[['land']],st:{alt:370,fma:['SPEED','LAND','','',''],fmaC:['#2bff6a','#2bff6a','#2bff6a','','']}},
+   {who:'PF',say:'LAND green',acc:[['land']],st:{alt:370,fma:['SPEED','LAND','','CAT 1\nDA 200','']}},
    {who:'PM',say:'Checked',acc:[['checked']]},
-   {who:'AUTO',say:'One hundred above',st:{alt:320}},
-   {who:'AUTO',say:'Minimum',st:{alt:220}},
+   {who:'AUTO',say:'One hundred above',st:{alt:300}},
+   {who:'AUTO',say:'Minimum',st:{alt:200}},
    {who:'PF',say:'Landing',acc:[['landing']]},
-   {who:'AUTO',say:'Fifty. Forty. Thirty. Twenty. Retard. Retard.',st:{alt:20,vs:-200,pitch:4}},
-   {who:'PM',say:'Spoilers',acc:[['spoilers']],st:{alt:0,vs:0,ias:120,pitch:0}},
+   {who:'AUTO',say:'Fifty. Forty. Thirty. Twenty. Retard. Retard.',st:{alt:20,vs:-200,pitch:4,ias:128}},
+   {who:'PM',say:'Spoilers',acc:[['spoilers']],st:{alt:0,vs:0,ias:118,pitch:0}},
    {who:'PM',say:'Reverse green',acc:[['reverse']]},
    {who:'PM',say:'Decel',acc:[['decel'],['the cell'],['deesel']],st:{ias:100}},
    {who:'PM',say:'Seventy knots',acc:[['seventy']],st:{ias:70}}]},
-  ga:{name:S('Arremetida no mínimo','Go-around at minimum'),st:{ias:137,alt:220+2460,vs:-700,pitch:2,fma:['SPEED','G/S','LOC','',''],fmaC:['#2bff6a','#2bff6a','#2bff6a','',''],gear:'DN',flaps:'FULL',ap:'AP1'},ev:[
-   {who:'AUTO',say:'Minimum'},
-   {who:'PF',say:'Go around, flaps',acc:[['go around']],st:{fma:['MAN TOGA','SRS','GA TRK','','A/THR'],fmaC:['#fff','#2bff6a','#2bff6a','','#22c8ec'],pitch:15,vs:500,flaps:'3'}},
+  ga:{name:S('Arremetida no mínimo','Go-around at minimum'),elev:0,F:150,S:190,st:{ias:131,alt:230,vs:-700,pitch:2,hdg:150,fma:['SPEED','G/S','LOC','CAT 1\nDA 200',''],arm:['','','','',''],athr:'white',gear:'DN',flaps:'FULL',ap:'AP1',tgt:131},ev:[
+   {who:'AUTO',say:'Minimum',st:{alt:200}},
+   {who:'PF',say:'Go around, flaps',acc:[['go around']],st:{fma:['MAN\nTOGA','SRS','GA TRK','',''],arm:['','CLB','NAV','',''],athr:'blue',pitch:15,vs:600,flaps:'3',alt:230,tgt:140,ias:140}},
    {who:'PM',say:'Checked',acc:[['checked']]},
-   {who:'PM',say:'Positive climb',acc:[['positive']],st:{vs:1500,alt:2900,ias:145}},
+   {who:'PM',say:'Positive climb',acc:[['positive']],st:{vs:1500,alt:400}},
    {who:'PF',say:'Gear up',acc:[['gear','up']]},
-   {who:'PM',say:'Gear up',acc:[['gear','up']],st:{gear:'UP',alt:3200}},
-   {who:'PF',say:'Climb. THR CLB, CLB, NAV',acc:[['climb']],st:{alt:3960,fma:['THR CLB','CLB','NAV','',''],fmaC:['#2bff6a','#2bff6a','#2bff6a','','']}},
+   {who:'PM',say:'Gear up',acc:[['gear','up']],st:{gear:'UP',alt:700}},
+   {who:'PF',say:'Climb. THR CLB, CLB, NAV',acc:[['climb']],st:{alt:1500,ias:146,pitch:12,fma:['THR CLB','CLB','NAV','',''],arm:['','','','',''],athr:'white',tgt:250}},
    {who:'PM',say:'Checked',acc:[['checked']]},
-   {who:'PF',say:'Flaps one',acc:[['flaps','one']],st:{ias:175}},
-   {who:'PM',say:'Speed checked, flaps one',acc:[['flaps','one']],st:{flaps:'1'}},
-   {who:'PF',say:'Flaps zero',acc:[['flaps','zero']],st:{ias:210}},
-   {who:'PM',say:'Speed checked, flaps zero',acc:[['flaps','zero']],st:{flaps:'0'}}]}};
+   {who:'PF',say:'Flaps one',acc:[['flaps','one']],st:{ias:150,alt:1800}},
+   {who:'PM',say:'Speed checked, flaps one',acc:[['flaps','one']],st:{flaps:'1+F'}},
+   {who:'PF',say:'Flaps zero',acc:[['flaps','zero']],st:{ias:190,alt:2300}},
+   {who:'PM',say:'Speed checked, flaps zero',acc:[['flaps','zero']],st:{flaps:'0',ias:210,alt:2600}}]}};
  const QZ=[
   ['Quem anuncia o FMA "MAN FLEX, SRS, RWY, A/THR BLUE"?','Who announces the FMA "MAN FLEX, SRS, RWY, A/THR BLUE"?',['O PF','PF'],['O PM','PM'],['O comandante sempre','Always the captain'],'Mudanças do FMA: o PF anuncia, o PM confere.','FMA changes: PF announces, PM checks.'],
   ['Qual o callout do PM antes de 80 kt?','PM callout before 80 kt?',['THRUST SET','THRUST SET'],['CHECKED','CHECKED'],['TAKE OFF','TAKE OFF'],'O PM confere a potência e anuncia THRUST SET (FLEX/TOGA SET).','PM checks thrust and announces THRUST SET.'],
@@ -120,17 +120,69 @@ window.CALLOUT_NEO=(function(){
   ['Resposta do checklist TAXI para "ECAM MEMO":','TAXI checklist answer for "ECAM MEMO":',['T.O NO BLUE','T.O NO BLUE'],['CHECKED','CHECKED'],['LDG NO BLUE','LDG NO BLUE'],'Nenhuma linha azul no T.O MEMO.','No blue line in T.O MEMO.'],
   ['Item do checklist LANDING:','LANDING checklist item:',['ECAM MEMO — LDG NO BLUE','ECAM MEMO — LDG NO BLUE'],['BEACON — ON','BEACON — ON'],['ADIRS — NAV','ADIRS — NAV'],'LDG GEAR DN, SIGNS ON, CABIN READY, SPLRS ARM, FLAPS.','LDG GEAR DN, SIGNS ON, CABIN READY, SPLRS ARM, FLAPS.'],
   ['Na redução de tração (LVR CLB piscando), o PF:','At thrust reduction (LVR CLB flashing), the PF:',['Manetes em CL e anuncia o FMA','Levers to CL and announces FMA'],['Recolhe os flaps','Retracts flaps'],['Desliga o A/THR','Disconnects A/THR'],'FMA: THR CLB, CLB, NAV.','FMA: THR CLB, CLB, NAV.']];
- /* ---------- PFD do treino ---------- */
- const pfd=s=>{const p=s.pitch||0,sky=Math.max(-60,Math.min(60,p*4));const f=s.fma||[],fc=s.fmaC||[];
-  return `<svg viewBox="0 0 520 380" style="width:100%;max-width:520px;display:block;background:#000;border-radius:10px;font-family:'Courier New',monospace">
-  ${[0,1,2,3,4].map(i=>`<rect x="${10+i*100}" y="6" width="96" height="40" fill="none" stroke="#666"/><text x="${58+i*100}" y="31" fill="${fc[i]||'#2bff6a'}" font-size="${(f[i]||'').length>8?11:14}" font-weight="700" text-anchor="middle">${esc(f[i]||'')}</text>`).join('')}
-  <text x="458" y="20" fill="#fff" font-size="12" text-anchor="middle">${s.ap||''}</text>
-  <clipPath id="clp"><rect x="130" y="60" width="260" height="250" rx="14"/></clipPath><g clip-path="url(#clp)"><rect x="130" y="${-200+185+sky}" width="260" height="400" fill="#2a8bd6"/><rect x="130" y="${185+sky}" width="260" height="300" fill="#8a5a2b"/><line x1="130" y1="${185+sky}" x2="390" y2="${185+sky}" stroke="#fff" stroke-width="2"/></g>
-  <path d="M200 185 h40 v10 M320 185 h-40 v10" stroke="${Y}" stroke-width="5" fill="none"/><rect x="255" y="181" width="10" height="10" fill="#000" stroke="${Y}" stroke-width="3"/>
-  <rect x="20" y="60" width="90" height="250" fill="#2a2e33"/><rect x="18" y="168" width="94" height="34" fill="#000" stroke="${Y}" stroke-width="2"/><text x="65" y="193" fill="#fff" font-size="24" text-anchor="middle">${Math.round(s.ias||0)}</text><text x="65" y="330" fill="#22c8ec" font-size="13" text-anchor="middle">IAS kt</text>
-  <rect x="410" y="60" width="100" height="250" fill="#2a2e33"/><rect x="406" y="168" width="104" height="34" fill="#000" stroke="${Y}" stroke-width="2"/><text x="458" y="193" fill="#2bff6a" font-size="22" text-anchor="middle">${Math.round(s.alt||0)}</text><text x="458" y="330" fill="#22c8ec" font-size="13" text-anchor="middle">ALT ft</text>
-  <text x="458" y="152" fill="#2bff6a" font-size="15" text-anchor="middle">${s.vs?(s.vs>0?'+':'')+s.vs:''}</text>
-  <text x="140" y="350" fill="#fff" font-size="15">L/G ${s.gear==='DN'?'<tspan fill="#2bff6a">▼▼▼ DN</tspan>':'UP'}</text><text x="290" y="350" fill="#fff" font-size="15">FLAPS <tspan fill="#22c8ec">${s.flaps}</tspan></text></svg>`};
+ /* ---------- PFD do treino (estilo A320) ---------- */
+ const VFE={'0':999,'1':230,'1+F':215,'2':200,'3':185,'FULL':177};
+ const FPOS={'0':[0,0],'1':[1,0],'1+F':[1,1],'2':[2,2],'3':[2,3],'FULL':[3,4]};
+ const GR='#2bff6a',CY='#22c8ec',MG='#ff3df0',TP='#3b4149';
+ const dispFrom=s=>({ias:s.ias,alt:s.alt,pitch:s.pitch||0,vs:s.vs||0});
+ function pfd(s,d,tr,sc,ft){const cy=232,now=Date.now(),elev=sc.elev||0,fm=s.fma||[],ar=s.arm||[];
+  let o=`<svg viewBox="0 0 640 560" style="width:100%;display:block;background:#000;border-radius:12px;font-family:'Courier New',monospace;font-weight:700">`;
+  /* FMA */
+  for(let i=0;i<4;i++){const x=6+i*125,ln=(fm[i]||'').split('\n');o+=`<rect x="${x}" y="4" width="121" height="62" fill="none" stroke="#555"/>`;
+   ln.forEach((t,j)=>{if(!t)return;const c=i===3?'#fff':(/^MAN/.test(ln[0])?'#fff':GR);o+=`<text x="${x+60}" y="${24+j*18}" fill="${c}" font-size="17" text-anchor="middle">${esc(t)}</text>`});
+   if(ar[i])o+=`<text x="${x+60}" y="${ln.length>1?60:44}" fill="${CY}" font-size="17" text-anchor="middle">${esc(ar[i])}</text>`;
+   if(ft&&ft[i]&&now-ft[i]<10000&&fm[i])o+=`<rect x="${x+5}" y="8" width="111" height="${ln.length>1?40:22}" fill="none" stroke="#fff" stroke-width="2"/>`}
+  o+=`<rect x="506" y="4" width="128" height="62" fill="none" stroke="#555"/>${s.ap?`<text x="570" y="22" fill="#fff" font-size="17" text-anchor="middle">${s.ap}</text>`:''}<text x="570" y="40" fill="#fff" font-size="15" text-anchor="middle">1 FD 2</text>${s.athr?`<text x="570" y="59" fill="${s.athr==='blue'?CY:'#fff'}" font-size="17" text-anchor="middle">A/THR</text>`:''}`;
+  /* atitude */
+  const acx=315,pp=7,hy=cy+d.pitch*pp;
+  o+=`<clipPath id="cma"><rect x="152" y="78" width="326" height="310" rx="26"/></clipPath><g clip-path="url(#cma)"><rect x="140" y="${hy-900}" width="360" height="900" fill="#2a8bd6"/><rect x="140" y="${hy}" width="360" height="900" fill="#8a5a2b"/><line x1="140" x2="500" y1="${hy}" y2="${hy}" stroke="#fff" stroke-width="2"/>`;
+  for(let p=-20;p<=30;p+=2.5){if(!p)continue;const y=cy+(d.pitch-p)*pp;if(y<84||y>382)continue;const w=p%10===0?96:p%5===0?56:24;o+=`<line x1="${acx-w/2}" x2="${acx+w/2}" y1="${y}" y2="${y}" stroke="#fff" stroke-width="2"/>`;if(p%10===0)o+=`<text x="${acx-w/2-6}" y="${y+6}" fill="#fff" font-size="15" text-anchor="end">${Math.abs(p)}</text><text x="${acx+w/2+6}" y="${y+6}" fill="#fff" font-size="15">${Math.abs(p)}</text>`}
+  o+=`</g><path d="M${acx} 84 l-9 14 h18 z" fill="${Y}"/>`;
+  if(fm[1])o+=`<line x1="${acx}" x2="${acx}" y1="${cy-70}" y2="${cy+70}" stroke="${GR}" stroke-width="3"/><line x1="${acx-70}" x2="${acx+70}" y1="${cy}" y2="${cy}" stroke="${GR}" stroke-width="3"/>`;
+  o+=`<path d="M${acx-118} ${cy} h52 v16 M${acx+118} ${cy} h-52 v16" stroke="#000" stroke-width="10" fill="none"/><path d="M${acx-118} ${cy} h52 v16 M${acx+118} ${cy} h-52 v16" stroke="${Y}" stroke-width="5" fill="none"/><rect x="${acx-6}" y="${cy-6}" width="12" height="12" fill="#000" stroke="${Y}" stroke-width="3"/>`;
+  const ra=d.alt-elev;if(ra<2500){const r=ra<10?Math.max(0,Math.round(ra)):ra<50?Math.round(ra/5)*5:Math.round(ra/10)*10;o+=`<text x="${acx}" y="372" fill="${ra<=200&&s.gear==='DN'&&sc.elev===0?'#ffb21f':GR}" font-size="26" text-anchor="middle">${r}</text>`}
+  /* fita de velocidade */
+  const sx=18,sw=100,vT=Math.max(d.ias,30),kp=4.2,yv=v=>cy-(v-vT)*kp;
+  o+=`<clipPath id="cms"><rect x="${sx}" y="78" width="${sw+34}" height="310"/></clipPath><rect x="${sx}" y="78" width="${sw}" height="310" fill="${TP}"/><g clip-path="url(#cms)">`;
+  for(let v=Math.ceil((vT-40)/5)*5;v<=vT+40;v+=5){if(v<30)continue;const y=yv(v);o+=`<line x1="${sx+sw-14}" x2="${sx+sw}" y1="${y}" y2="${y}" stroke="#fff" stroke-width="2"/>`;if(v%10===0)o+=`<text x="${sx+sw-20}" y="${y+7}" fill="#fff" font-size="20" text-anchor="end">${String(v).padStart(3,'0')}</text>`}
+  const vfe=VFE[s.flaps]||999,yf=yv(vfe);if(yf>78){o+=`<rect x="${sx+sw-8}" y="70" width="8" height="${yf-70}" fill="#ff2a2a"/>`;for(let y=yf-6;y>70;y-=12)o+=`<rect x="${sx+sw-8}" y="${y-6}" width="8" height="6" fill="#000"/>`}
+  if(sc.v1&&ra<10&&d.ias<sc.v1+1){const y=yv(sc.v1);o+=`<text x="${sx+sw+4}" y="${y+8}" fill="${CY}" font-size="22">1</text>`}
+  const fs=(s.flaps==='1'||s.flaps==='1+F')?['S',sc.S]:(s.flaps==='2'||s.flaps==='3')?['F',sc.F]:null;
+  if(fs&&ra>20&&fs[1]){const y=yv(fs[1]);o+=`<line x1="${sx+sw-8}" x2="${sx+sw}" y1="${y}" y2="${y}" stroke="${GR}" stroke-width="3"/><text x="${sx+sw+4}" y="${y+8}" fill="${GR}" font-size="20">${fs[0]}</text>`}
+  if(s.tgt){const y=yv(s.tgt);if(y>=80&&y<=386)o+=`<path d="M${sx+sw} ${y} l14 -9 v18 z" fill="none" stroke="${MG}" stroke-width="3"/>`}
+  if(Math.abs(tr)>=2){const y2=Math.max(84,Math.min(380,cy-tr*kp)),dir=y2<cy?1:-1;o+=`<line x1="${sx+sw-4}" x2="${sx+sw-4}" y1="${cy}" y2="${y2+dir*8}" stroke="${Y}" stroke-width="3"/><path d="M${sx+sw-4} ${y2} l-7 ${dir*12} h14 z" fill="${Y}"/>`}
+  o+=`</g>`;
+  if(s.tgt){const y=yv(s.tgt);if(y<80)o+=`<text x="${sx+sw/2}" y="74" fill="${MG}" font-size="18" text-anchor="middle">${s.tgt}</text>`;else if(y>386)o+=`<text x="${sx+sw/2}" y="404" fill="${MG}" font-size="18" text-anchor="middle">${s.tgt}</text>`}
+  o+=`<line x1="${sx-4}" x2="${sx+sw+8}" y1="${cy}" y2="${cy}" stroke="${Y}" stroke-width="4"/><path d="M${sx+sw+8} ${cy} l12 -8 v16 z" fill="${Y}"/>`;
+  /* fita de altitude */
+  const tx=500,tw=72,fp=0.3,ya=a=>cy-(a-d.alt)*fp;
+  o+=`<clipPath id="cmt"><rect x="${tx}" y="78" width="${tw}" height="310"/></clipPath><rect x="${tx}" y="78" width="${tw}" height="310" fill="${TP}"/><g clip-path="url(#cmt)">`;
+  for(let a=Math.floor((d.alt-560)/100)*100;a<=d.alt+560;a+=100){const y=ya(a);o+=`<line x1="${tx}" x2="${tx+(a%500===0?14:8)}" y1="${y}" y2="${y}" stroke="#fff" stroke-width="2"/>`;if(a%500===0&&a>=0)o+=`<text x="${tx+20}" y="${y+7}" fill="#fff" font-size="18">${String(Math.round(a/100)).padStart(3,'0')}</text>`}
+  const yg=ya(elev);if(yg<388)o+=`<rect x="${tx}" y="${yg}" width="${tw}" height="400" fill="#c22" opacity=".75"/>`;
+  o+=`</g>`;const al=Math.round(d.alt/20)*20;
+  o+=`<rect x="${tx-6}" y="${cy-22}" width="${tw+12}" height="44" fill="#000" stroke="${Y}" stroke-width="3"/><text x="${tx+tw/2+2}" y="${cy+10}" fill="${GR}" text-anchor="middle"><tspan font-size="28">${Math.floor(al/100)}</tspan><tspan font-size="19">${String(Math.abs(al%100)).padStart(2,'0')}</tspan></text>`;
+  /* variômetro */
+  const fv=v=>{const a=Math.abs(v),r=a<=2000?a/2000*90:90+Math.min(a-2000,4000)/4000*40;return v<0?-r:r};
+  o+=`<path d="M580 96 h26 l18 40 v192 l-18 40 h-26 z" fill="${TP}"/>`;[1000,2000,6000].forEach(v=>{[1,-1].forEach(sg=>{const y=cy-fv(v*sg);o+=`<line x1="580" x2="590" y1="${y}" y2="${y}" stroke="#fff" stroke-width="2"/><text x="594" y="${y+5}" fill="#fff" font-size="13">${v/1000}</text>`})});
+  const vy=cy-fv(d.vs);o+=`<line x1="636" y1="${cy}" x2="584" y2="${vy}" stroke="${GR}" stroke-width="4"/>`;
+  if(Math.abs(d.vs)>=200)o+=`<rect x="583" y="${vy+(d.vs>0?-26:6)}" width="30" height="20" fill="#000"/><text x="598" y="${vy+(d.vs>0?-10:22)}" fill="${GR}" font-size="16" text-anchor="middle">${Math.round(Math.abs(d.vs)/100)}</text>`;
+  /* rumo */
+  const hdg=s.hdg||0,hp=6;o+=`<clipPath id="cmh"><rect x="152" y="396" width="326" height="34"/></clipPath><rect x="152" y="396" width="326" height="34" fill="${TP}"/><g clip-path="url(#cmh)">`;
+  for(let h=Math.ceil((hdg-30)/5)*5;h<=hdg+30;h+=5){const x=acx+(h-hdg)*hp;o+=`<line x1="${x}" x2="${x}" y1="396" y2="${h%10===0?408:403}" stroke="#fff" stroke-width="2"/>`;if(h%10===0)o+=`<text x="${x}" y="426" fill="#fff" font-size="15" text-anchor="middle">${String(((h%360)+360)%360/10).padStart(2,'0')}</text>`}
+  o+=`</g><line x1="${acx}" x2="${acx}" y1="390" y2="412" stroke="${Y}" stroke-width="4"/>`;
+  /* faixa ECAM: flaps e trem */
+  const [sp,fp2]=FPOS[s.flaps]||[0,0],rx=300,ry=484;
+  o+=`<line x1="0" x2="640" y1="440" y2="440" stroke="#333"/><text x="${rx}" y="462" fill="#fff" font-size="15" text-anchor="middle">FLAP</text><text x="${rx-118}" y="500" fill="#fff" font-size="15">S</text><text x="${rx+122}" y="500" fill="#fff" font-size="15">F</text>`;
+  const spt=i=>[rx-34-i*24,ry+6+i*9],fpt=i=>[rx+34+i*20,ry+6+i*8];
+  for(let i=1;i<4;i++){const p=spt(i);o+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${CY}"/>`}for(let i=1;i<5;i++){const p=fpt(i);o+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${CY}"/>`}
+  o+=`<path d="M${rx-30} ${ry} h60 l-8 10 h-44 z" fill="#ddd"/>`;
+  const a=spt(sp),b=fpt(fp2);o+=`<line x1="${rx-30}" y1="${ry+4}" x2="${sp?a[0]:rx-42}" y2="${sp?a[1]:ry+4}" stroke="${GR}" stroke-width="7"/><line x1="${rx+30}" y1="${ry+4}" x2="${fp2?b[0]:rx+42}" y2="${fp2?b[1]:ry+4}" stroke="${GR}" stroke-width="7"/>`;
+  if(s.flaps!=='0')o+=`<text x="${rx}" y="540" fill="${GR}" font-size="24" text-anchor="middle">${s.flaps}</text>`;
+  o+=`<text x="560" y="462" fill="#fff" font-size="15" text-anchor="middle">L/G</text>`;
+  [520,560,600].forEach(x=>{o+=s.gear==='DN'?`<path d="M${x-13} ${484} h26 l-13 22 z" fill="${GR}"/>`:`<path d="M${x-13} ${484} h26 l-13 22 z" fill="none" stroke="#555" stroke-width="2"/>`});
+  o+=`<text x="560" y="535" fill="${s.gear==='DN'?GR:'#fff'}" font-size="17" text-anchor="middle">${s.gear==='DN'?'DOWN':'UP'}</text>`;
+  o+=`<text x="70" y="470" fill="#9fb0c9" font-size="14" text-anchor="middle">IAS</text><text x="70" y="500" fill="#fff" font-size="22" text-anchor="middle">${Math.round(d.ias)}</text><text x="70" y="520" fill="#9fb0c9" font-size="12" text-anchor="middle">kt</text>`;
+  return o+`</svg>`}
  /* ---------- render ---------- */
  const T={tb:['Tabelas de callouts','Callout tables'],ck:['Checklist normal','Normal checklist'],vz:['Treino com microfone','Microphone practice'],qz:['Quiz','Quiz'],gl:['Glossário','Glossary'],
   note:['Callouts e checklist padrão Airbus estudados pela NEOSIMBR. As frases e limites podem variar conforme o operador: vale o SOP da sua empresa/escola.','Airbus standard callouts and checklist studied by NEOSIMBR. Wording and limits may vary by operator: your company/school SOP applies.']};
@@ -141,10 +193,10 @@ window.CALLOUT_NEO=(function(){
   else if(mode==='C'){const g=CK[ckSel];h+=`<div class="seg" style="margin-bottom:8px;flex-wrap:wrap">${CK.map((c,i)=>`<button data-ck="${i}" class="${ckSel===i?'on':''}">${c[0]}</button>`).join('')}</div>
    <div class="ndoc" style="max-width:640px"><h4>${g[0]}</h4>${g[1].map((it,i)=>it[2]===0?`<div style="text-align:center;color:#666;padding:4px">${it[0]}</div>`:`<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 4px;border-bottom:1px dotted #bbb;${i===ckI?'background:#ffd21f66;outline:2px solid #ffd21f':''}"><span>${it[0]}</span><b>${i<ckI?it[1]:'· · · · ·'}</b></div>`).join('')}</div>
    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="pri" data-ckgo="1">${ckI>=g[1].length?(L==='en'?'Again':'Refazer'):(L==='en'?'▶ PM reads — you answer':'▶ O PM lê — você responde')}</button><button data-ckshow="1">${L==='en'?'Show answer':'Mostrar resposta'}</button>${micTog()}</div><p id="cm-msg" class="note"></p>`}
-  else if(mode==='V'){const sc=SCN[scnK];h+=`<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">${Object.entries(SCN).map(([k,v])=>`<button data-scn="${k}" class="${scnK===k?'on':''}">${x(v.name)}</button>`).join('')}</div>
-   <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><span>${L==='en'?'Your role:':'Seu papel:'}</span><button data-role="PF" class="${role==='PF'?'on':''}">PF</button><button data-role="PM" class="${role==='PM'?'on':''}">PM</button>${micTog()}<button class="pri" data-vgo="1">${run&&run.on?(L==='en'?'■ Stop':'■ Parar'):(L==='en'?'▶ Start':'▶ Começar')}</button></div>
-   ${!SR?`<p class="note" style="color:#ffb547">${L==='en'?'This browser has no speech recognition: use Chrome or Edge on a computer, or practise with the answer buttons.':'Este navegador não reconhece voz: use Chrome ou Edge no computador, ou pratique com os botões de resposta.'}</p>`:''}
-   <div class="nr-grid" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:10px"><div id="cm-pfd">${pfd(run?run.st:sc.st)}</div><div><div id="cm-turn" class="card" style="padding:12px 14px;min-height:90px"></div><div id="cm-log" style="max-height:300px;overflow:auto;margin-top:8px;font-size:14px"></div></div></div>`}
+  else if(mode==='V'){const sc=SCN[scnK];h+=`<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;justify-content:center">${Object.entries(SCN).map(([k,v])=>`<button data-scn="${k}" class="${scnK===k?'on':''}">${x(v.name)}</button>`).join('')}</div>
+   <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;justify-content:center"><span>${L==='en'?'Your role:':'Seu papel:'}</span><button data-role="PF" class="${role==='PF'?'on':''}">PF</button><button data-role="PM" class="${role==='PM'?'on':''}">PM</button>${micTog()}<button class="pri" data-vgo="1">${run&&run.on?(L==='en'?'■ Stop':'■ Parar'):(L==='en'?'▶ Start':'▶ Começar')}</button></div>
+   ${!SR?`<p class="note" style="color:#ffb547;text-align:center">${L==='en'?'This browser has no speech recognition: use Chrome or Edge on a computer, or practise with the answer buttons.':'Este navegador não reconhece voz: use Chrome ou Edge no computador, ou pratique com os botões de resposta.'}</p>`:''}
+   <div style="max-width:720px;margin:10px auto 0"><div id="cm-turn" class="card" style="padding:10px 14px;min-height:78px;margin-bottom:8px;text-align:center">${run?'':`<span class="note">${L==='en'?'Press Start. The other pilot and the automatic callouts are spoken; when it is your turn, say your callout.':'Aperte Começar. O outro piloto e os callouts automáticos são falados; na sua vez, fale o seu callout.'}</span>`}</div><div id="cm-pfd">${pfdNow()}</div><details id="cm-det" style="margin-top:8px"><summary>${L==='en'?'Log':'Registro'}</summary><div id="cm-log" style="max-height:260px;overflow:auto;font-size:14px"></div></details></div>`}
   else if(mode==='Q'){const q=QZ[quizI],ord=[0,1,2];h+=`<p><b>Quiz ${quizI+1}/${QZ.length}</b></p><p style="font-size:18px">${x(S(q[0],q[1]))}</p><div style="display:grid;gap:8px">${ord.map(i=>{const o=q[2+i];return `<button data-qa="${i}" style="text-align:left;${quizA!=null&&i===0?'outline:3px solid #7CFC9A':''}${quizA===i&&i!==0?';outline:3px solid #ff6b6b':''}">${esc(L==='en'?o[1]:o[0])}</button>`}).join('')}</div><p class="note">${quizA==null?'':(quizA===0?'<span class="ok">✔</span> ':'<span class="bad">✘</span> ')+(L==='en'?q[6]:q[5])}</p><div class="row" style="justify-content:space-between"><button data-qn="-1" ${quizI===0?'disabled':''}>‹</button><button class="pri" data-qn="1" ${quizI===QZ.length-1?'disabled':''}>›</button></div>`}
   else{h+=`<table class="tbl"><tbody>${[['PF','Piloto que voa','Pilot flying'],['PM','Piloto que monitora','Pilot monitoring'],['FMA','Anunciador de modos de voo','Flight mode annunciator'],['SRS','Sistema de referência de velocidade (subida inicial)','Speed reference system'],['RWY','Guiagem lateral pelo localizer na decolagem','Runway (LOC) lateral guidance'],['A/THR BLUE','Autothrust armado','Autothrust armed'],['THRUST SET','Potência de decolagem estabelecida','Takeoff thrust set'],['V1','Velocidade de decisão','Decision speed'],['VR','Velocidade de rotação','Rotation speed'],['F / S speed','Velocidades mínimas para recolher flaps 1 / 0','Minimum speeds to retract to flaps 1 / 0'],['LVR CLB','Leve as manetes para CL','Move levers to CL'],['GA TRK','Modo lateral da arremetida','Go-around track mode'],['STABILISED','Aproximação estabilizada','Stabilised approach'],['RETARD','Reduza as manetes para idle','Retard thrust levers'],['DECEL','Desaceleração do freio automático confirmada','Autobrake deceleration confirmed']].map(g=>`<tr><td><b>${g[0]}</b></td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join('')}</tbody></table>`}
   h+=`<p class="note" style="margin-top:14px">${t('note')}</p>`;
@@ -157,18 +209,26 @@ window.CALLOUT_NEO=(function(){
   if(useMic&&SR){try{rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.maxAlternatives=3;rec.continuous=true;rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){for(let a=0;a<e.results[i].length;a++){heard=e.results[i][a].transcript;const hb=root.querySelector('#cm-heard');if(hb)hb.textContent='“'+heard+'”';if(!acc||match(heard,acc)){fin(true);return}}}};rec.onend=()=>{if(!done&&rec){try{rec.start()}catch(e){}}};rec.onerror=ev=>{if(ev.error==='not-allowed'){useMic=false;const hb=root.querySelector('#cm-heard');if(hb)hb.textContent=L==='en'?'Microphone blocked — use the buttons.':'Microfone bloqueado — use os botões.'}};rec.start()}catch(e){}}
   return {fin,choose:i=>fin(i===0)}}
  /* ---------- treino com voz ---------- */
- function drawRun(){const p=root.querySelector('#cm-pfd');if(p)p.innerHTML=pfd(run.st);const lg=root.querySelector('#cm-log');if(lg)lg.innerHTML=run.log.map(l=>`<div style="padding:2px 0;color:${l[1]}">${l[0]}</div>`).join('');if(lg)lg.scrollTop=1e6}
- function vStart(){stopRun();const sc=SCN[scnK];run={on:true,i:0,st:JSON.parse(JSON.stringify(sc.st)),log:[],hit:0,miss:0,tot:sc.ev.filter(e=>e.who===role).length};render();setTimeout(step,700)}
- function stopRun(){if(run){run.on=false;run.cur&&run.cur.fin&&run.cur.fin(false)}stopRec();hush()}
+ const pfdNow=()=>{const sc=SCN[scnK];return run?pfd(run.st,run.d,run.tr||0,sc,run.ft):pfd(sc.st,dispFrom(sc.st),0,sc,{})};
+ function drawRun(){const p=root.querySelector('#cm-pfd');if(p)p.innerHTML=pfdNow();const lg=root.querySelector('#cm-log');if(lg){lg.innerHTML=run.log.map(l=>`<div style="padding:2px 0;color:${l[1]}">${l[0]}</div>`).join('');lg.scrollTop=1e6}}
+ function tick(){if(!run)return;const dt=0.05,d=run.d,t=run.st,sc=SCN[scnK];const mv=(c,g,r)=>Math.abs(g-c)<=r*dt?g:c+Math.sign(g-c)*r*dt;
+  const gnd=d.alt-(sc.elev||0)<5;d.ias=mv(d.ias,t.ias,t.ias<d.ias?(gnd?6:2.5):(gnd?4.5:2.5));d.alt=mv(d.alt,t.alt,90);d.pitch=mv(d.pitch,t.pitch||0,3);d.vs=mv(d.vs,t.vs||0,1500);
+  const now=Date.now();run.h.push([now,d.ias]);while(run.h.length&&now-run.h[0][0]>1000)run.h.shift();const h0=run.h[0];const el=(now-h0[0])/1000;run.tr=el>0.3?(d.ias-h0[1])/el*10:0;
+  const p=root&&root.querySelector('#cm-pfd');if(p)p.innerHTML=pfdNow()}
+ function waitConv(cb){const t0=Date.now();const chk=()=>{if(!run||!run.on)return;const d=run.d,t=run.st;if((Math.abs(d.ias-t.ias)<0.6&&Math.abs(d.alt-t.alt)<8)||Date.now()-t0>16000)cb();else setTimeout(chk,100)};chk()}
+ function vStart(){stopRun();const sc=SCN[scnK];run={on:true,i:0,st:JSON.parse(JSON.stringify(sc.st)),log:[],hit:0,miss:0,tot:sc.ev.filter(e=>e.who===role).length,ft:{},h:[],tr:0};run.d=dispFrom(run.st);run.iv=setInterval(tick,50);render();setTimeout(step,700)}
+ function stopRun(){if(run){run.on=false;clearInterval(run.iv);run.cur&&run.cur.fin&&run.cur.fin(false)}stopRec();hush()}
  function step(){if(!run||!run.on||mode!=='V')return;const sc=SCN[scnK],e=sc.ev[run.i];const turn=root.querySelector('#cm-turn');if(!turn)return;
-  if(!e){run.on=false;const pct=run.tot?Math.round(run.hit/run.tot*100):0;turn.innerHTML=`<h3 style="margin:0">${L==='en'?'Done':'Fim'} — ${run.hit}/${run.tot} (${pct}%)</h3><p class="note">${run.miss?(L==='en'?'Review the red callouts in the log.':'Revise os callouts em vermelho no registro.'):(L==='en'?'Perfect!':'Perfeito!')}</p>`;render();return}
-  if(e.st)Object.assign(run.st,e.st);drawRun();
+  if(!e){run.on=false;const pct=run.tot?Math.round(run.hit/run.tot*100):0;setTimeout(()=>run&&clearInterval(run.iv),4000);turn.innerHTML=`<h3 style="margin:0">${L==='en'?'Done':'Fim'} — ${run.hit}/${run.tot} (${pct}%)</h3><p class="note">${run.miss?(L==='en'?'Review the red callouts in the log.':'Revise os callouts em vermelho no registro.'):(L==='en'?'Perfect!':'Perfeito!')}</p>`;const dt=root.querySelector('#cm-det');if(dt)dt.open=true;drawRun();return}
+  if(e.st){const old=(run.st.fma||[]).slice();Object.assign(run.st,e.st);if(e.st.fma)e.st.fma.forEach((v,i)=>{if(v&&v!==old[i])run.ft[i]=Date.now()})}
+  drawRun();
+  waitConv(()=>{if(!run||!run.on||mode!=='V')return;
   const next=()=>{run.i++;setTimeout(step,500)};
-  if(e.who!==role){turn.innerHTML=`<b style="color:#9fb0c9">${e.who==='AUTO'?'🔈 AUTO':e.who}</b> <span style="font-size:20px">"${esc(e.say)}"</span>`;run.log.push([`${e.who}: ${esc(e.say)}`,'#9fb0c9']);say(e.say,next);return}
-  /* vez do aluno */
-  const sc2=SCN[scnK];const wrong=sc2.ev.filter(o=>o.who&&o.say!==e.say&&o.acc).map(o=>o.say);const opts=[e.say].concat([...new Set(wrong)].sort(()=>Math.random()-0.5).slice(0,2));const ord=[0,1,2].sort(()=>Math.random()-0.5);
-  turn.innerHTML=`<b style="color:${Y}">${L==='en'?'YOUR CALLOUT':'SEU CALLOUT'} (${role})</b> ${useMic&&SR?'🎤':''}<div id="cm-heard" class="note" style="min-height:22px;margin:4px 0"></div><div class="row" style="gap:6px;flex-wrap:wrap">${ord.filter(i=>opts[i]).map(i=>`<button data-ch="${i}">${esc(opts[i])}</button>`).join('')}</div>`;
-  run.cur=listen(e.acc,()=>{run.hit++;run.log.push([`✔ ${role}: ${esc(e.say)}`,'#7CFC9A']);turn.innerHTML=`<span class="ok" style="font-size:20px">✔ "${esc(e.say)}"</span>`;next()},(h)=>{if(!run||!run.on)return;run.miss++;run.log.push([`✘ ${role}: ${esc(e.say)}${h?` (${L==='en'?'heard':'ouvi'}: “${esc(h)}”)`:''}`,'#ff6b6b']);turn.innerHTML=`<span class="bad" style="font-size:18px">✘ ${L==='en'?'Correct callout':'Callout correto'}: "${esc(e.say)}"</span>`;say(e.say,next)},8000);run.cur.opts=opts}
+  const big=(who,txt,c)=>`<div style="font-size:14px;color:#9fb0c9;letter-spacing:1px">${who}</div><div style="font-size:26px;font-weight:800;color:${c||'#fff'}">“${esc(txt)}”</div>`;
+  if(e.who!==role){turn.innerHTML=big(e.who==='AUTO'?'🔈 AUTO CALLOUT':e.who,e.say);run.log.push([`${e.who}: ${esc(e.say)}`,'#9fb0c9']);say(e.say,next);return}
+  const wrong=sc.ev.filter(o=>o.who&&o.say!==e.say&&o.acc).map(o=>o.say);const opts=[e.say].concat([...new Set(wrong)].sort(()=>Math.random()-0.5).slice(0,2));const ord=[0,1,2].sort(()=>Math.random()-0.5);
+  turn.innerHTML=`<div style="font-size:16px;color:${Y};font-weight:800">${L==='en'?'YOUR CALLOUT':'SEU CALLOUT'} (${role}) ${useMic&&SR?'🎤':''}</div><div id="cm-heard" class="note" style="min-height:22px;margin:4px 0"></div><div class="row" style="gap:6px;flex-wrap:wrap;justify-content:center">${ord.filter(i=>opts[i]).map(i=>`<button data-ch="${i}">${esc(opts[i])}</button>`).join('')}</div>`;
+  run.cur=listen(e.acc,()=>{run.hit++;run.log.push([`✔ ${role}: ${esc(e.say)}`,'#7CFC9A']);turn.innerHTML=big(role+' ✔',e.say,'#7CFC9A');next()},(h)=>{if(!run||!run.on)return;run.miss++;run.log.push([`✘ ${role}: ${esc(e.say)}${h?` (${L==='en'?'heard':'ouvi'}: “${esc(h)}”)`:''}`,'#ff6b6b']);turn.innerHTML=big(role+' ✘ '+(L==='en'?'correct callout':'callout correto'),e.say,'#ff6b6b');say(e.say,next)},8000);run.cur.opts=opts})}
  /* ---------- checklist ---------- */
  function ckRun(){if(mode!=='C')return;const g=CK[ckSel][1];if(ckI>=g.length){ckI=0;render();return}const it=g[ckI];if(it[2]===0){ckI++;ckRun();return}render();const msg=root.querySelector('#cm-msg');
   msg.innerHTML=`<b>PM:</b> "${esc(it[0])}" — <b style="color:${Y}">${L==='en'?'your answer':'sua resposta'}</b> ${useMic&&SR?'🎤':''} <span id="cm-heard"></span> <button data-cks="1">${L==='en'?'I answered':'Respondi'}</button>`;
