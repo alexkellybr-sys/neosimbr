@@ -145,6 +145,7 @@ window.CALLOUT_NEO=(function(){
   if(s.ls){const dm=(x,y)=>`<path d="M${x} ${y-10} l8 10 l-8 10 l-8 -10 z" fill="none" stroke="${MG}" stroke-width="3"/>`;
    o+=`<line x1="458" x2="472" y1="${cy}" y2="${cy}" stroke="${Y}" stroke-width="3"/>`;[-2,-1,1,2].forEach(k=>{o+=`<circle cx="465" cy="${cy+k*30}" r="4" fill="none" stroke="#fff" stroke-width="2"/>`;o+=`<circle cx="${acx+k*40}" cy="376" r="4" fill="none" stroke="#fff" stroke-width="2"/>`});
    o+=`<line x1="${acx}" x2="${acx}" y1="366" y2="386" stroke="${Y}" stroke-width="3"/>`;
+   if(s.npa){if(s.vdev2!=null)o+=`<rect x="457" y="${cy-Math.max(-2.3,Math.min(2.3,s.vdev2))*30-6}" width="16" height="12" fill="none" stroke="${MG}" stroke-width="3"/>`;if(s.ldev!=null)o+=`<rect x="${acx+Math.max(-2.3,Math.min(2.3,s.ldev))*40-8}" y="370" width="16" height="12" fill="none" stroke="${MG}" stroke-width="3"/>`;o+=`<text x="465" y="${cy-80}" fill="${MG}" font-size="11" text-anchor="middle">V/DEV</text>`}
    if(s.gsd!=null)o+=dm(465,cy-Math.max(-2.3,Math.min(2.3,s.gsd))*30);if(s.locd!=null)o+=`<path d="M${acx+Math.max(-2.3,Math.min(2.3,s.locd))*40-10} 376 l10 -8 l10 8 l-10 8 z" fill="none" stroke="${MG}" stroke-width="3"/>`;
    if(s.ident)o+=`<text x="162" y="100" fill="${MG}" font-size="15">${s.ident}</text>${s.dme?`<text x="162" y="118" fill="${MG}" font-size="15">${s.dme}</text>`:''}`}
   /* fita de velocidade */
