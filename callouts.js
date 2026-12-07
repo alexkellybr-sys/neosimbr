@@ -153,6 +153,9 @@ window.CALLOUT_NEO=(function(){
   o+=`<clipPath id="cms"><rect x="${sx}" y="78" width="${sw+34}" height="310"/></clipPath><rect x="${sx}" y="78" width="${sw}" height="310" fill="${TP}"/><g clip-path="url(#cms)">`;
   for(let v=Math.ceil((vT-40)/5)*5;v<=vT+40;v+=5){if(v<30)continue;const y=yv(v);o+=`<line x1="${sx+sw-14}" x2="${sx+sw}" y1="${y}" y2="${y}" stroke="#fff" stroke-width="2"/>`;if(v%10===0)o+=`<text x="${sx+sw-20}" y="${y+7}" fill="#fff" font-size="20" text-anchor="end">${String(v).padStart(3,'0')}</text>`}
   const vfe=VFE[s.flaps]||999,yf=yv(vfe);if(yf>78){o+=`<rect x="${sx+sw-8}" y="70" width="8" height="${yf-70}" fill="#ff2a2a"/>`;for(let y=yf-6;y>70;y-=12)o+=`<rect x="${sx+sw-8}" y="${y-6}" width="8" height="6" fill="#000"/>`}
+  if(s.vls){const ya=yv(s.vls),yb=s.vap?yv(s.vap):400;if(yb>78)o+=`<rect x="${sx+sw-7}" y="${Math.max(78,ya)}" width="7" height="${Math.max(0,yb-Math.max(78,ya))}" fill="#ffb21f"/>`}
+  if(s.vap){const ya=yv(s.vap),yb=s.vmx?yv(s.vmx):400;if(yb>78){o+=`<rect x="${sx+sw-7}" y="${Math.max(78,ya)}" width="7" height="${Math.max(0,yb-Math.max(78,ya))}" fill="#ffb21f"/>`;for(let y=Math.max(78,ya)+4;y<yb;y+=10)o+=`<rect x="${sx+sw-7}" y="${y}" width="7" height="5" fill="#000"/>`}}
+  if(s.vmx){const ya=yv(s.vmx);if(ya<400)o+=`<rect x="${sx+sw-7}" y="${Math.max(78,ya)}" width="7" height="${400-Math.max(78,ya)}" fill="#ff2a2a"/>`}
   if(sc.v1&&ra<10&&d.ias<sc.v1+1){const y=yv(sc.v1);o+=`<text x="${sx+sw+4}" y="${y+8}" fill="${CY}" font-size="22">1</text>`}
   const fs=(s.flaps==='1'||s.flaps==='1+F')?['S',sc.S]:(s.flaps==='2'||s.flaps==='3')?['F',sc.F]:null;
   if(fs&&ra>20&&fs[1]){const y=yv(fs[1]);o+=`<line x1="${sx+sw-8}" x2="${sx+sw}" y1="${y}" y2="${y}" stroke="${GR}" stroke-width="3"/><text x="${sx+sw+4}" y="${y+8}" fill="${GR}" font-size="20">${fs[0]}</text>`}
