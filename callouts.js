@@ -129,7 +129,7 @@ window.CALLOUT_NEO=(function(){
   let o=`<svg viewBox="0 0 640 560" style="width:100%;display:block;background:#000;border-radius:12px;font-family:'Courier New',monospace;font-weight:700">`;
   /* FMA */
   for(let i=0;i<4;i++){const x=6+i*125,ln=(fm[i]||'').split('\n');o+=`<rect x="${x}" y="4" width="121" height="62" fill="none" stroke="#555"/>`;
-   ln.forEach((t,j)=>{if(!t)return;const c=i===3?'#fff':(/^MAN/.test(ln[0])?'#fff':GR);o+=`<text x="${x+60}" y="${24+j*18}" fill="${c}" font-size="17" text-anchor="middle">${esc(t)}</text>`});
+   ln.forEach((t,j)=>{if(!t)return;const c=i===3?'#fff':(/^(MAN|LVR)/.test(ln[0])?'#fff':GR);o+=`<text x="${x+60}" y="${24+j*18}" fill="${c}" font-size="17" text-anchor="middle">${esc(t)}</text>`});
    if(ar[i])o+=`<text x="${x+60}" y="${ln.length>1?60:44}" fill="${CY}" font-size="17" text-anchor="middle">${esc(ar[i])}</text>`;
    if(ft&&ft[i]&&now-ft[i]<10000&&fm[i])o+=`<rect x="${x+5}" y="8" width="111" height="${ln.length>1?40:22}" fill="none" stroke="#fff" stroke-width="2"/>`}
   o+=`<rect x="506" y="4" width="128" height="62" fill="none" stroke="#555"/>${s.ap?`<text x="570" y="22" fill="#fff" font-size="17" text-anchor="middle">${s.ap}</text>`:''}<text x="570" y="40" fill="#fff" font-size="15" text-anchor="middle">1 FD 2</text>${s.athr?`<text x="570" y="59" fill="${s.athr==='blue'?CY:'#fff'}" font-size="17" text-anchor="middle">A/THR</text>`:''}`;
@@ -249,5 +249,5 @@ window.CALLOUT_NEO=(function(){
   if(el=g('data-qa')){quizA=+el.dataset.qa;render();return}
   if(el=g('data-qn')){quizI+=+el.dataset.qn;quizA=null;render();return}}
  function open(c,lang){L=lang;root=c;mode='T';tab=0;run=null;root.addEventListener('click',onClick);root.addEventListener('change',e=>{if(e.target.id==='cm-mic')useMic=e.target.checked});render()}
- return {open,hush:()=>{stopRun();ck.cur&&ck.cur.fin&&ck.cur.fin(false)},title:l=>l==='en'?'Airbus standard callouts and checklist — NEOSIMBR':'Callouts e checklist padrão Airbus — NEOSIMBR',_match:match,_scn:SCN};
+ return {open,hush:()=>{stopRun();ck.cur&&ck.cur.fin&&ck.cur.fin(false)},title:l=>l==='en'?'Airbus standard callouts and checklist — NEOSIMBR':'Callouts e checklist padrão Airbus — NEOSIMBR',_match:match,_pfd:(a,b,c,d,e)=>pfd(a,b,c,d,e),_scn:SCN};
 })();
