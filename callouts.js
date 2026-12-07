@@ -140,7 +140,12 @@ window.CALLOUT_NEO=(function(){
   o+=`</g><path d="M${acx} 84 l-9 14 h18 z" fill="${Y}"/>`;
   if(fm[1])o+=`<line x1="${acx}" x2="${acx}" y1="${cy-70}" y2="${cy+70}" stroke="${GR}" stroke-width="3"/><line x1="${acx-70}" x2="${acx+70}" y1="${cy}" y2="${cy}" stroke="${GR}" stroke-width="3"/>`;
   o+=`<path d="M${acx-118} ${cy} h52 v16 M${acx+118} ${cy} h-52 v16" stroke="#000" stroke-width="10" fill="none"/><path d="M${acx-118} ${cy} h52 v16 M${acx+118} ${cy} h-52 v16" stroke="${Y}" stroke-width="5" fill="none"/><rect x="${acx-6}" y="${cy-6}" width="12" height="12" fill="#000" stroke="${Y}" stroke-width="3"/>`;
-  const ra=d.alt-elev;if(ra<2500){const r=ra<10?Math.max(0,Math.round(ra)):ra<50?Math.round(ra/5)*5:Math.round(ra/10)*10;o+=`<text x="${acx}" y="372" fill="${ra<=200&&s.gear==='DN'&&sc.elev===0?'#ffb21f':GR}" font-size="26" text-anchor="middle">${r}</text>`}
+  const ra=d.alt-elev;if(ra<2500){const r=ra<10?Math.max(0,Math.round(ra)):ra<50?Math.round(ra/5)*5:Math.round(ra/10)*10;o+=`<text x="${acx}" y="${s.ls?346:372}" fill="${ra<=200&&s.gear==='DN'&&sc.elev===0?'#ffb21f':GR}" font-size="26" text-anchor="middle">${r}</text>`}
+  if(s.ls){const dm=(x,y)=>`<path d="M${x} ${y-10} l8 10 l-8 10 l-8 -10 z" fill="none" stroke="${MG}" stroke-width="3"/>`;
+   o+=`<line x1="458" x2="472" y1="${cy}" y2="${cy}" stroke="${Y}" stroke-width="3"/>`;[-2,-1,1,2].forEach(k=>{o+=`<circle cx="465" cy="${cy+k*30}" r="4" fill="none" stroke="#fff" stroke-width="2"/>`;o+=`<circle cx="${acx+k*40}" cy="376" r="4" fill="none" stroke="#fff" stroke-width="2"/>`});
+   o+=`<line x1="${acx}" x2="${acx}" y1="366" y2="386" stroke="${Y}" stroke-width="3"/>`;
+   if(s.gsd!=null)o+=dm(465,cy-Math.max(-2.3,Math.min(2.3,s.gsd))*30);if(s.locd!=null)o+=`<path d="M${acx+Math.max(-2.3,Math.min(2.3,s.locd))*40-10} 376 l10 -8 l10 8 l-10 8 z" fill="none" stroke="${MG}" stroke-width="3"/>`;
+   if(s.ident)o+=`<text x="162" y="100" fill="${MG}" font-size="15">${s.ident}</text>${s.dme?`<text x="162" y="118" fill="${MG}" font-size="15">${s.dme}</text>`:''}`}
   /* fita de velocidade */
   const sx=18,sw=100,vT=Math.max(d.ias,30),kp=4.2,yv=v=>cy-(v-vT)*kp;
   o+=`<clipPath id="cms"><rect x="${sx}" y="78" width="${sw+34}" height="310"/></clipPath><rect x="${sx}" y="78" width="${sw}" height="310" fill="${TP}"/><g clip-path="url(#cms)">`;
@@ -149,6 +154,7 @@ window.CALLOUT_NEO=(function(){
   if(sc.v1&&ra<10&&d.ias<sc.v1+1){const y=yv(sc.v1);o+=`<text x="${sx+sw+4}" y="${y+8}" fill="${CY}" font-size="22">1</text>`}
   const fs=(s.flaps==='1'||s.flaps==='1+F')?['S',sc.S]:(s.flaps==='2'||s.flaps==='3')?['F',sc.F]:null;
   if(fs&&ra>20&&fs[1]){const y=yv(fs[1]);o+=`<line x1="${sx+sw-8}" x2="${sx+sw}" y1="${y}" y2="${y}" stroke="${GR}" stroke-width="3"/><text x="${sx+sw+4}" y="${y+8}" fill="${GR}" font-size="20">${fs[0]}</text>`}
+  if(s.gdot){const y=yv(s.gdot);if(y>=84&&y<=384)o+=`<circle cx="${sx+sw+9}" cy="${y}" r="7" fill="none" stroke="${GR}" stroke-width="3"/>`}
   if(s.tgt){const y=yv(s.tgt);if(y>=80&&y<=386)o+=`<path d="M${sx+sw} ${y} l14 -9 v18 z" fill="none" stroke="${MG}" stroke-width="3"/>`}
   if(Math.abs(tr)>=2){const y2=Math.max(84,Math.min(380,cy-tr*kp)),dir=y2<cy?1:-1;o+=`<line x1="${sx+sw-4}" x2="${sx+sw-4}" y1="${cy}" y2="${y2+dir*8}" stroke="${Y}" stroke-width="3"/><path d="M${sx+sw-4} ${y2} l-7 ${dir*12} h14 z" fill="${Y}"/>`}
   o+=`</g>`;
