@@ -264,5 +264,5 @@ window.CALLOUT_NEO=(function(){
   if(el=g('data-qa')){quizA=+el.dataset.qa;render();return}
   if(el=g('data-qn')){quizI+=+el.dataset.qn;quizA=null;render();return}}
  function open(c,lang){L=lang;root=c;mode='T';tab=0;run=null;root.addEventListener('click',onClick);root.addEventListener('change',e=>{if(e.target.id==='cm-mic')useMic=e.target.checked});render()}
- return {open,hush:()=>{stopRun();ck.cur&&ck.cur.fin&&ck.cur.fin(false)},title:l=>l==='en'?'Airbus standard callouts and checklist — NEOSIMBR':'Callouts e checklist padrão Airbus — NEOSIMBR',_match:match,_pfd:(a,b,c,d,e)=>pfd(a,b,c,d,e),_scn:SCN};
+ return {open,hush:()=>{stopRun();ck.cur&&ck.cur.fin&&ck.cur.fin(false)},title:l=>l==='en'?'Airbus standard callouts and checklist — NEOSIMBR':'Callouts e checklist padrão Airbus — NEOSIMBR',_match:match,_qz:()=>QZ.map(q=>({q:{pt:q[0],en:q[1]},o:[q[2],q[3],q[4]].map(o=>({pt:o[0],en:o[1]})),a:0,e:{pt:q[5],en:q[6]}})),_pfd:(a,b,c,d,e)=>pfd(a,b,c,d,e),_scn:SCN};
 })();
