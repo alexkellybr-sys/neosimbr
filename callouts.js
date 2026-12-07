@@ -154,6 +154,8 @@ window.CALLOUT_NEO=(function(){
   o+=`</g>`;
   if(s.tgt){const y=yv(s.tgt);if(y<80)o+=`<text x="${sx+sw/2}" y="74" fill="${MG}" font-size="18" text-anchor="middle">${s.tgt}</text>`;else if(y>386)o+=`<text x="${sx+sw/2}" y="404" fill="${MG}" font-size="18" text-anchor="middle">${s.tgt}</text>`}
   if(s.mach)o+=`<text x="${sx+sw/2}" y="424" fill="${GR}" font-size="22" text-anchor="middle">${s.mach}</text>`;
+  if(s.baro)o+=`<text x="536" y="412" fill="${s.baro==='STD'?CY:CY}" font-size="18" text-anchor="middle">${s.baro==='STD'?'STD':'QNH '+s.baro}</text>`+(s.baro==='STD'?`<rect x="512" y="396" width="48" height="22" fill="none" stroke="${Y}" stroke-width="2"/>`:'');
+  if(s.vdev!=null){const yd=cy+Math.max(-2,Math.min(2,s.vdev))*40;o+=`<line x1="488" x2="496" y1="${cy-80}" y2="${cy-80}" stroke="#fff"/><line x1="488" x2="496" y1="${cy+80}" y2="${cy+80}" stroke="#fff"/><circle cx="490" cy="${yd}" r="7" fill="none" stroke="${MG}" stroke-width="3"/>`}
   if(s.altT)o+=`<text x="538" y="74" fill="${CY}" font-size="18" text-anchor="middle">${s.altT}</text>`;
   o+=`<line x1="${sx-4}" x2="${sx+sw+8}" y1="${cy}" y2="${cy}" stroke="${Y}" stroke-width="4"/><path d="M${sx+sw+8} ${cy} l12 -8 v16 z" fill="${Y}"/>`;
   /* fita de altitude */
