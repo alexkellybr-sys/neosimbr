@@ -299,7 +299,8 @@ const renderGate=()=>{$('#gate').innerHTML=`<div class="card" style="max-width:4
  <label for="lp" style="font-weight:600;display:block;margin:10px 0 4px">${ta('pass')}</label><input id="lp" type="password" autocomplete="current-password" required>
  <button class="pri" style="width:100%;margin-top:16px">${ta('login')}</button><p id="lmsg" class="bad" aria-live="polite" style="min-height:1.4em;margin:8px 0 0"></p></form>
  <button id="fg" style="border:0;background:none;padding:0;min-height:36px;text-decoration:underline;color:var(--acc)">${ta('forgot')}</button><p id="fgm" class="note"></p></div>`;
- $('#lf').addEventListener('submit',async e=>{e.preventDefault();const em=$('#le').value.trim().toLowerCase(),h=await sha($('#lp').value);const u=(S.users||[]).find(u=>u.email.toLowerCase()===em&&u.ph===h&&u.active);
+ $('#lf').addEventListener('submit',async e=>{e.preventDefault();const em=$('#le').value.trim().toLowerCase(),pw=$('#lp').value,h=await sha(pw),h2=await sha(pw.trim());let u=(S.users||[]).find(u=>u.email.toLowerCase()===em&&(u.ph===h||u.ph===h2)&&u.active);
+  if(!u&&em===OWNER.email&&(h===OWNER.ph||h2===OWNER.ph)){S.users=S.users||[];u=S.users.find(x=>x.email.toLowerCase()===OWNER.email);if(!u){u={id:Math.max(0,...S.users.map(x=>x.id))+1,...OWNER,active:1,pk:null,pair:null,seat:null};S.users.push(u)}u.role='admin';u.active=1;u.ph=OWNER.ph;delete u.pwSet}
   if(!u){$('#lmsg').textContent=ta('badLogin');return}S.sess=u.id;if(u.role==='aluno'&&u.pair)S.me=u.pair;save();renderWho();renderAll();location.hash=gateTarget==='admin'&&u.role!=='admin'?'aluno':gateTarget;route()});
  $('#fg').addEventListener('click',()=>{$('#fgm').textContent=ta('forgotMsg')})};
 document.addEventListener('click',e=>{if(e.target.closest('#li')){gateTarget='aluno';location.hash='entrar'}if(e.target.closest('#lo')){S.sess=null;save();renderWho();renderAll();location.hash='inicio'}});
