@@ -41,7 +41,7 @@ window.NOR_NEO=(function(){
  const curScene=()=>D.M[mi].scenes[si];
  function enter(i){const m=D.M[mi];if(i<0||i>=m.scenes.length)return;si=i;const sc=m.scenes[si];
   if(si===0){st=Object.assign({},D.base||{},m.base||{})}
-  if(sc.s)Object.assign(st,sc.s);hl=sc.hl||[];need=sc.need||[];done=[];msg='';render();if(autoSay)speak(x(sc.t))}
+  if(sc.s)Object.assign(st,sc.s);hl=sc.hl||[];need=sc.need||[];done=[];msg='';render();if(typeof sc.onEnter==='function'){try{sc.onEnter(st)}catch(e){}}if(autoSay)speak(x(sc.t))}
  function head(){const b=(k,l,on)=>`<button data-mod="${k}" class="${on?'on':''}">${l}</button>`;
   return `<div class="seg" style="margin-bottom:10px;flex-wrap:wrap">${D.M.map((m,i)=>b(i,x(m.name),mode==='C'&&mi===i)).join('')}${b('P',t('prac'),mode==='P')}${b('E',t('ex'),mode==='E')}${b('S',t('sum'),mode==='S')}${b('G',t('gl'),mode==='G')}${b('F',t('man'),mode==='F')}</div>`}
  function roleTag(r){if(!r)return '';return r.split('+').map(z=>`<span style="display:inline-block;padding:2px 9px;border-radius:12px;font-weight:800;font-size:13px;background:${ROLEC[z]||'#ccc'};color:#0a1c3a;margin-right:4px">${z}</span>`).join('')}
