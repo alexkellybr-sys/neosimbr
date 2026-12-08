@@ -72,7 +72,7 @@ window.NOR_NEO=(function(){
   if(h){const a=h.dataset.h;if(a==='say')speak(x(curScene().t));if(a==='hush')hush();if(a==='next')enter(si+1);if(a==='prev')enter(si-1);if(a==='enext'){ex++;eAns=null;render()}if(a==='eprev'){ex--;eAns=null;render()}if(a==='preset'){pIdx=0;pErr=0;pT0=Date.now();st=Object.assign({},D.base||{},D.flow.base||{});msg='';render()}return}
   if(el){const id=el.dataset.id;
    if(mode==='C'){const sc=curScene();if(need.length){const nx=need.find(n=>!done.includes(n));if(id===nx||(sc.any&&need.includes(id)&&!done.includes(id))){act(id);done.push(id);msg=`<span class="ok">${t('okstep')}</span>`;if(done.length===need.length&&sc.after)Object.assign(st,sc.after)}else{msg=`<span class="bad">${t('wrong')}</span>${x(sc.hint)||''}`}render();return}act(id);render();return}
-   if(mode==='P'){const s=D.flow.steps[pIdx];if(!s)return;if(id===s.id){act(id);pIdx++;msg=`<span class="ok">${x(s.lab)}</span>`}else{pErr++;msg=`<span class="bad">${t('wrong')}</span>`}render();return}}}
+   if(mode==='P'){const s=D.flow.steps[pIdx];if(!s)return;if(id===s.id){act(id);pIdx++;msg=`<span class="ok">${x(s.lab)}</span>`;if(pIdx>=D.flow.steps.length&&typeof window.NOR_DONE==='function'){try{window.NOR_DONE(K)}catch(e){}}}else{pErr++;msg=`<span class="bad">${t('wrong')}</span>`}render();return}}}
  let tmr=null;
  function open(container,lang,key){L=lang;root=container;K=key;D=window.NOR_DATA[K];mode='C';mi=0;ex=0;eAns=null;
   root.addEventListener('click',onClick);clearInterval(tmr);tmr=setInterval(()=>{if(mode==='P'&&root){const e=root.querySelector('#nr-tm');if(e&&pIdx<D.flow.steps.length)e.textContent=Math.round((Date.now()-pT0)/1000)+'s'}},1000);enter(0)}
